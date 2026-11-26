@@ -6,14 +6,19 @@ const { title } = Astro.props;
 ---
 
 <div
-  class="group flex flex-col justify-start items-start gap-10 w-full
-   duration-500 relative rounded-lg p-4 bg-gray-100 hover:-translate-y-2 hover:shadow-xl shadow-gray-300 md:mt-10 rg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-30 border border-gray-100">
+  class="group relative flex w-full flex-col items-start gap-4 rounded-lg border border-gray-100 bg-gray-100/30 p-4 shadow-gray-300 backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:shadow-xl">
   <h2
-    class="absolute duration-300 shadow-md group-hover:-translate-y-4 group-hover:-translate-x-4 md:-right-5 font-bold text-xl text-center w-[200px] bg-[#3c5546] text-white px-4 py-2 rounded-xl -mt-10">
+    class="flex min-h-14 w-full max-w-full items-center justify-center break-words rounded-xl bg-[#3c5546] px-4 py-3 text-center text-lg font-bold leading-snug text-white shadow-md sm:text-xl">
     {title}
   </h2>
 
-  <div class="">
+  <div class="includes-content w-full">
     <slot name="description" />
   </div>
 </div>
+
+<style>
+  .includes-content :global(svg) {
+    flex-shrink: 0;
+  }
+</style>

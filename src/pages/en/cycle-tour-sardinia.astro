@@ -18,11 +18,12 @@ import ReviewsCompt from "@/components/ui/reviewsCompt.astro";
 import { getI18N } from "@/i18n/";
 import NewFaq from "@/components/newFaq.astro";
 import AccordionProducts from "@/components/accordionProducts.astro";
-import BookButton from "@/components/book-button.astro";
 import SardiniaDifficultyModal from "@/components/sardinia-difficulty-modal.astro";
 import SardiniaExperiencesModal from "@/components/sardinia-experiences-modal.astro";
 const { currentLocale } = Astro;
 const i18n = getI18N({ currentLocale });
+const SARDINIA_BOOKING_URL = "https://tri.ps/EwXTP";
+const SARDINIA_BOOKING_DATE = "07.05.27 – 16.05.27";
 
 // Duplica y cambia las rutas para añadir o modificar las fotos
 
@@ -73,20 +74,15 @@ type ReviewsProps = {
     <main class="sardinia-product-main mt-8">
       <!-- Foto, nombre y destino -->
 
-      <section
-        class="sardinia-hero relative isolate mt-6 flex min-h-[34rem] items-end overflow-hidden rounded-3xl md:min-h-[42rem]">
+      <section class="sardinia-hero relative isolate mt-6 flex min-h-[34rem] items-end overflow-hidden rounded-3xl md:min-h-[42rem]">
         <img
           class="sardinia-kenburns absolute inset-0 -z-20 h-full w-full object-cover"
           src="/cycle-tour/leisure-cycling/italia/sardinia/sardinia-principal.webp"
           alt="Coastal landscape in Sardinia"
           fetchpriority="high"
         />
-        <div
-          class="absolute inset-0 -z-10 bg-gradient-to-t from-[#1d2b23]/90 via-[#3c5546]/50 to-[#3c5546]/10">
-        </div>
-        <div
-          class="sardinia-orb absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full bg-[#ff5e00]/25 blur-3xl">
-        </div>
+        <div class="absolute inset-0 -z-10 bg-gradient-to-t from-[#1d2b23]/90 via-[#3c5546]/50 to-[#3c5546]/10"></div>
+        <div class="sardinia-orb absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full bg-[#ff5e00]/25 blur-3xl"></div>
         <div class="w-full p-6 md:p-12 lg:p-16">
           <div
             class="sardinia-hero-in inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 text-sm font-semibold uppercase tracking-wider text-white backdrop-blur"
@@ -99,8 +95,7 @@ type ReviewsProps = {
             style="--d:250ms">
             Sardinia E-Bike Tour | 10 Days
           </h1>
-          <p
-            class="text-3xl font-extrabold tracking-tight leading-none text-[#ff5e00] md:text-4xl lg:text-5xl [text-shadow:_0_2px_4px_rgb(0_0_0_/_0.8)]">
+          <p class="text-3xl font-extrabold tracking-tight leading-none text-[#ff5e00] md:text-4xl lg:text-5xl [text-shadow:_0_2px_4px_rgb(0_0_0_/_0.8)]">
             Discover Sardinia at a slower pace
           </p>
         </div>
@@ -108,11 +103,12 @@ type ReviewsProps = {
 
       <!-- Informacion general de los viajes -->
 
-      <div
-        class="sardinia-stat-grid mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
+      <div class="sardinia-stat-grid mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
         <InformationProducts
+          class="col-span-2 sm:col-span-1"
           title={i18n.INFO_PRODUCTS.PRICE}
-          subtitle="2.810 € shared room 3.185 € single room">
+          subtitle="2.810 € shared room"
+          subtitle2="3.185 € single room">
           <div slot="icon">
             <Icon icon="price-logo" size="1.6rem" color="#ff5e00" />
           </div>
@@ -146,6 +142,7 @@ type ReviewsProps = {
           </div>
         </InformationProducts>
         <InformationProducts
+          class="col-span-2 sm:col-span-1"
           title={i18n.INFO_PRODUCTS.SEASON}
           subtitle2="Spring Autumn">
           <div slot="icon">
@@ -157,8 +154,7 @@ type ReviewsProps = {
 
       <!-- Informacion tecnica -->
 
-      <div
-        class="sardinia-stat-grid mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
+      <div class="sardinia-stat-grid mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
         <InformationProducts
           title={i18n.INFO_PRODUCTS.TOTAL_DISTANCE}
           subtitle="373 km">
@@ -202,19 +198,40 @@ type ReviewsProps = {
               width="45"
               height="30"
               fill="#ff5e00"
-              viewBox="80 90 330 330"
-              ><path
-                d="M83.172,319.817Q85.646,320,88.1,320A64,64,0,0,0,136.544,214.29a64.376,64.376,0,0,0-11.981-10.841l9.59-17.982,46.293,46.293A31.986,31.986,0,1,0,235.7,264h20.823a64.023,64.023,0,1,0,42.47-68.439l-10.025-19.605L300.944,152H316a20,20,0,0,0,0-40H276a20,20,0,0,0,0,40h7.053l-8,16H143.469l16.49-30.918L160,137l4.8-9H200a8,8,0,0,0,0-16H166.624A24.039,24.039,0,0,0,144,96H120a8,8,0,0,0-8,8v32a8,8,0,0,0,8,8h18.136l-27.748,52.028a64.045,64.045,0,0,0-86.2,55.141h0A64.072,64.072,0,0,0,83.172,319.817ZM312,256a8,8,0,1,1,8,8A8.009,8.009,0,0,1,312,256Zm-20-38.953L303.183,238.9a24.037,24.037,0,0,0-5.8,9.1h-24.7A48.052,48.052,0,0,1,292.007,217.047Zm-14.122-27.618,6.775,13.25A64.062,64.062,0,0,0,256.521,248H240a31.8,31.8,0,0,0-4.446-16.244ZM260.686,184l-36.443,36.443a31.9,31.9,0,0,0-32.483,0L155.314,184ZM96,256a8,8,0,1,1-8-8A8.009,8.009,0,0,1,96,256Z"
-              ></path><path
-                d="M380,168H344v16h36a92,92,0,0,1,0,184H327.324a47.991,47.991,0,0,0-94.642,0H190.99A32.057,32.057,0,0,0,160,344H120a8,8,0,0,0-8,8H96a8,8,0,1,0,0,16h16v16H96a8,8,0,1,0,0,16h16a8,8,0,0,0,8,8h40a32.057,32.057,0,0,0,30.987-24h41.692a47.991,47.991,0,0,0,94.642,0H380a108,108,0,0,0,0-216ZM294.659,380.438l-16,24-13.312-8.876L273.055,384H272a8,8,0,0,1-6.653-12.438l16-24,13.312,8.876L286.951,368H288a8,8,0,0,1,6.656,12.438Z"
-              ></path></svg
-            >
+              viewBox="80 90 330 330">
+              <path d="M83.172,319.817Q85.646,320,88.1,320A64,64,0,0,0,136.544,214.29a64.376,64.376,0,0,0-11.981-10.841l9.59-17.982,46.293,46.293A31.986,31.986,0,1,0,235.7,264h20.823a64.023,64.023,0,1,0,42.47-68.439l-10.025-19.605L300.944,152H316a20,20,0,0,0,0-40H276a20,20,0,0,0,0,40h7.053l-8,16H143.469l16.49-30.918L160,137l4.8-9H200a8,8,0,0,0,0-16H166.624A24.039,24.039,0,0,0,144,96H120a8,8,0,0,0-8,8v32a8,8,0,0,0,8,8h18.136l-27.748,52.028a64.045,64.045,0,0,0-86.2,55.141h0A64.072,64.072,0,0,0,83.172,319.817ZM312,256a8,8,0,1,1,8,8A8.009,8.009,0,0,1,312,256Zm-20-38.953L303.183,238.9a24.037,24.037,0,0,0-5.8,9.1h-24.7A48.052,48.052,0,0,1,292.007,217.047Zm-14.122-27.618,6.775,13.25A64.062,64.062,0,0,0,256.521,248H240a31.8,31.8,0,0,0-4.446-16.244ZM260.686,184l-36.443,36.443a31.9,31.9,0,0,0-32.483,0L155.314,184ZM96,256a8,8,0,1,1-8-8A8.009,8.009,0,0,1,96,256Z"></path>
+              <path d="M380,168H344v16h36a92,92,0,0,1,0,184H327.324a47.991,47.991,0,0,0-94.642,0H190.99A32.057,32.057,0,0,0,160,344H120a8,8,0,0,0-8,8H96a8,8,0,1,0,0,16h16v16H96a8,8,0,1,0,0,16h16a8,8,0,0,0,8,8h40a32.057,32.057,0,0,0,30.987-24h41.692a47.991,47.991,0,0,0,94.642,0H380a108,108,0,0,0,0-216ZM294.659,380.438l-16,24-13.312-8.876L273.055,384H272a8,8,0,0,1-6.653-12.438l16-24,13.312,8.876L286.951,368H288a8,8,0,0,1,6.656,12.438Z"></path>
+            </svg>
           </div>
         </InformationProducts>
       </div>
       <div class="sardinia-actions mt-10 grid gap-5 md:grid-cols-3 lg:gap-8">
-        <div>
-          <BookButton />
+        <div class="relative w-full">
+          <details class="group w-full">
+            <summary class="flex min-h-12 w-full cursor-pointer list-none items-center justify-center gap-2 rounded-lg border-2 border-transparent bg-[#ff5e00] px-5 py-3 text-center text-lg font-bold text-white shadow-lg shadow-[#ff5e00]/25 transition-colors hover:bg-[#3c5546] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3c5546]">
+              Book this tour
+              <svg
+                class="h-5 w-5 transition-transform group-open:rotate-180"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                aria-hidden="true">
+                <path
+                  fill-rule="evenodd"
+                  d="M5.22 7.47a.75.75 0 0 1 1.06 0L10 11.19l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 8.53a.75.75 0 0 1 0-1.06Z"
+                  clip-rule="evenodd"></path>
+              </svg>
+            </summary>
+            <div class="absolute left-0 right-0 top-full z-30 mt-2 overflow-hidden rounded-lg border border-[#3c5546]/15 bg-white shadow-xl">
+              <a
+                href={SARDINIA_BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="block px-4 py-3 text-center font-semibold text-[#3c5546] transition-colors hover:bg-[#edf2ee] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#3c5546]">
+                {SARDINIA_BOOKING_DATE}
+              </a>
+            </div>
+          </details>
         </div>
         <div>
           <SardiniaExperiencesModal />
@@ -225,12 +242,12 @@ type ReviewsProps = {
       </div>
 
       <!--  Include, exclude, complementaries  -->
-      <div
-        class="sardinia-inclusions mt-10 grid gap-12 md:mt-16 md:grid-cols-2 md:gap-10">
+      <div class="sardinia-inclusions mt-10 grid gap-12 md:mt-16 md:grid-cols-2 md:gap-10">
         <!-- Include -->
         <Includes
-          title={i18n.PRODUCTS.LEISURE_CYCLING.CYCLE_RONDA_CORDOBA.INCLUDED
-            .TITLE}>
+          title={
+            i18n.PRODUCTS.LEISURE_CYCLING.CYCLE_RONDA_CORDOBA.INCLUDED.TITLE
+          }>
           <ul slot="description" class="mt-4 flex flex-col gap-2">
             <li class="flex gap-2">
               <Icon icon="check-logo" size="1.6rem" color="#ff5e00" />
@@ -296,8 +313,9 @@ type ReviewsProps = {
         </Includes>
         <!-- Exclude -->
         <Includes
-          title={i18n.PRODUCTS.LEISURE_CYCLING.CYCLE_RONDA_CORDOBA.NOT_INCLUDED
-            .TITLE}>
+          title={
+            i18n.PRODUCTS.LEISURE_CYCLING.CYCLE_RONDA_CORDOBA.NOT_INCLUDED.TITLE
+          }>
           <div slot="description" class="flex flex-col gap-2 mt-4">
             <li class="flex gap-2">
               <Icon icon="uncheck-logo" size="1.6rem" color="#ff5e00" />
@@ -352,12 +370,9 @@ type ReviewsProps = {
       </div>
     </main>
 
-    <div
-      class="grid gap-10 py-10 md:grid-cols-2 md:items-center md:gap-16 md:py-24">
-      <div
-        class="hidden min-h-[22rem] grid-cols-[1.1fr_0.9fr] grid-rows-2 gap-3 md:grid lg:min-h-[30rem] lg:gap-4">
-        <figure
-          class="group relative row-span-2 min-h-[22rem] overflow-hidden rounded-3xl shadow-xl">
+    <div class="grid gap-10 py-10 md:grid-cols-2 md:items-center md:gap-16 md:py-24">
+      <div class="hidden min-h-[22rem] grid-cols-[1.1fr_0.9fr] grid-rows-2 gap-3 md:grid lg:min-h-[30rem] lg:gap-4">
+        <figure class="group relative row-span-2 min-h-[22rem] overflow-hidden rounded-3xl shadow-xl">
           <img
             class="h-full w-full object-cover transition duration-700 group-hover:scale-105"
             src="/cycle-tour/leisure-cycling/italia/sardinia/sardinia-3.webp"
@@ -365,8 +380,7 @@ type ReviewsProps = {
             loading="lazy"
           />
         </figure>
-        <figure
-          class="group relative min-h-[10rem] overflow-hidden rounded-3xl shadow-lg">
+        <figure class="group relative min-h-[10rem] overflow-hidden rounded-3xl shadow-lg">
           <img
             class="h-full w-full object-cover transition duration-700 group-hover:scale-105"
             src="/cycle-tour/leisure-cycling/italia/sardinia/sardinia-1.webp"
@@ -374,8 +388,7 @@ type ReviewsProps = {
             loading="lazy"
           />
         </figure>
-        <figure
-          class="group relative min-h-[10rem] overflow-hidden rounded-3xl shadow-lg">
+        <figure class="group relative min-h-[10rem] overflow-hidden rounded-3xl shadow-lg">
           <img
             class="h-full w-full object-cover transition duration-700 group-hover:scale-105"
             src="/cycle-tour/leisure-cycling/italia/sardinia/sardinia-5.webp"
@@ -387,8 +400,7 @@ type ReviewsProps = {
 
       <div class="grid gap-5">
         <div>
-          <h2
-            class="mb-4 inline-block rounded-lg bg-[#3c5546] px-6 py-4 text-2xl font-bold text-white md:text-4xl xl:text-5xl">
+          <h2 class="mb-4 inline-block rounded-lg bg-[#3c5546] px-6 py-4 text-2xl font-bold text-white md:text-4xl xl:text-5xl">
             {i18n.PRODUCTS.LEISURE_CYCLING.CYCLE_RONDA_CORDOBA.AVAILABILITY}
           </h2>
           <p>
@@ -396,54 +408,46 @@ type ReviewsProps = {
             know your availability. For private tours, we are happy to offer a
             tailor-made solution.
           </p>
-          <div
-            class="mt-6 rounded-2xl border border-[#3c5546]/15 bg-[#edf2ee] p-4 sm:p-5">
-            <div
-              class="mb-4 flex items-center gap-3 border-b border-[#3c5546]/15 pb-3">
-              <span
-                class="rounded-lg bg-[#3c5546] px-3 py-1 text-lg font-bold text-white"
-                >2027</span
-              >
-              <span
-                class="text-sm font-semibold uppercase tracking-wider text-[#3c5546]"
-                >Available dates</span
-              >
+          <div class="mt-6 rounded-2xl border border-[#3c5546]/15 bg-[#edf2ee] p-4 sm:p-5">
+            <div class="mb-4 flex items-center gap-3 border-b border-[#3c5546]/15 pb-3">
+              <span class="rounded-lg bg-[#3c5546] px-3 py-1 text-lg font-bold text-white">
+                2027
+              </span>
+              <span class="text-sm font-semibold uppercase tracking-wider text-[#3c5546]">
+                Available dates
+              </span>
             </div>
             <div class="grid gap-4 sm:grid-cols-2">
               <section class="rounded-xl bg-white p-4 shadow-sm">
-                <h3
-                  class="mb-3 flex items-center gap-2 font-bold text-[#3c5546]">
+                <h3 class="mb-3 flex items-center gap-2 font-bold text-[#3c5546]">
                   <Icon icon="spring-logo" size="1.4rem" color="#ff5e00" />
                   Spring
                 </h3>
                 <ul class="grid gap-2">
-                  <li
-                    class="rounded-lg bg-[#edf2ee] px-3 py-2 text-sm font-medium">
-                    02.04.27 – 11.04.27
+                  <li class="rounded-lg bg-[#edf2ee] text-sm font-medium transition-colors hover:bg-[#dce6dd]">
+                    <a
+                      href={SARDINIA_BOOKING_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="block rounded-lg px-3 py-2 text-[#3c5546] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3c5546]">
+                      {SARDINIA_BOOKING_DATE}
+                    </a>
                   </li>
-                  <li
-                    class="rounded-lg bg-[#edf2ee] px-3 py-2 text-sm font-medium">
-                    16.04.27 – 25.04.27
-                  </li>
-                  <li
-                    class="rounded-lg bg-[#edf2ee] px-3 py-2 text-sm font-medium">
-                    07.05.27 – 16.05.27
+                  <li class="rounded-lg bg-[#edf2ee] px-3 py-2 text-sm font-medium">
+                    21.05.27 – 30.05.27
                   </li>
                 </ul>
               </section>
               <section class="rounded-xl bg-white p-4 shadow-sm">
-                <h3
-                  class="mb-3 flex items-center gap-2 font-bold text-[#3c5546]">
+                <h3 class="mb-3 flex items-center gap-2 font-bold text-[#3c5546]">
                   <Icon icon="autumn-logo" size="1.4rem" color="#ff5e00" />
                   Autumn
                 </h3>
                 <ul class="grid gap-2">
-                  <li
-                    class="rounded-lg bg-[#edf2ee] px-3 py-2 text-sm font-medium">
+                  <li class="rounded-lg bg-[#edf2ee] px-3 py-2 text-sm font-medium">
                     10.09.27 – 19.09.27
                   </li>
-                  <li
-                    class="rounded-lg bg-[#edf2ee] px-3 py-2 text-sm font-medium">
+                  <li class="rounded-lg bg-[#edf2ee] px-3 py-2 text-sm font-medium">
                     24.09.27 – 03.10.27
                   </li>
                 </ul>
@@ -454,11 +458,9 @@ type ReviewsProps = {
       </div>
     </div>
 
-    <div
-      class="sardinia-content-section sardinia-bike-section mt-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-16">
+    <div class="sardinia-content-section sardinia-bike-section mt-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-16">
       <div class="sardinia-bike-details">
-        <h2
-          class="mb-4 inline-block rounded-lg bg-[#3c5546] px-6 py-4 text-2xl font-bold text-white md:text-4xl xl:text-5xl">
+        <h2 class="mb-4 inline-block rounded-lg bg-[#3c5546] px-6 py-4 text-2xl font-bold text-white md:text-4xl xl:text-5xl">
           Bicycle
         </h2>
         <p>🔶 Scott</p>
@@ -470,9 +472,7 @@ type ReviewsProps = {
         <p>🔶 Weight: 22kg</p>
       </div>
       <div class="w-full overflow-x-auto">
-        <ol class="w-full">
-          {(<SliderReact IMG={BIKES} client:visible />)}
-        </ol>
+        <ol class="w-full">{<SliderReact IMG={BIKES} client:visible />}</ol>
       </div>
     </div>
 
@@ -483,11 +483,9 @@ type ReviewsProps = {
       />
     </section>
 
-    <div
-      class="sardinia-content-section sardinia-pack-section grid items-center gap-6 lg:grid-cols-2 lg:gap-10">
+    <div class="sardinia-content-section sardinia-pack-section grid items-center gap-6 lg:grid-cols-2 lg:gap-10">
       <div class="sardinia-pack-copy">
-        <h2
-          class="mb-4 inline-block rounded-lg bg-[#3c5546] px-6 py-4 text-2xl font-bold text-white md:text-4xl xl:text-5xl">
+        <h2 class="mb-4 inline-block rounded-lg bg-[#3c5546] px-6 py-4 text-2xl font-bold text-white md:text-4xl xl:text-5xl">
           What to Pack for Your Cycling Holiday
         </h2>
         <p class="mb-2">
@@ -547,11 +545,9 @@ type ReviewsProps = {
       </div>
     </div>
 
-    <div
-      class="sardinia-content-section sardinia-requirements-section mt-10 mb-10 grid items-start gap-6 lg:mt-20 lg:grid-cols-2">
+    <div class="sardinia-content-section sardinia-requirements-section mt-10 mb-10 grid items-start gap-6 lg:mt-20 lg:grid-cols-2">
       <div class="sardinia-requirements-card">
-        <h2
-          class="mb-4 inline-block rounded-lg bg-[#3c5546] px-6 py-4 text-2xl font-bold text-white md:text-4xl xl:text-5xl">
+        <h2 class="mb-4 inline-block rounded-lg bg-[#3c5546] px-6 py-4 text-2xl font-bold text-white md:text-4xl xl:text-5xl">
           Requirements
         </h2>
         <p>🔶 Valid travel insurance</p>
@@ -571,8 +567,7 @@ type ReviewsProps = {
       </div>
 
       <div class="sardinia-terms-card">
-        <h2
-          class="mb-4 inline-block rounded-lg bg-[#3c5546] px-6 py-4 text-2xl font-bold text-white md:text-4xl xl:text-5xl">
+        <h2 class="mb-4 inline-block rounded-lg bg-[#3c5546] px-6 py-4 text-2xl font-bold text-white md:text-4xl xl:text-5xl">
           Terms & Conditions
         </h2>
         <p class="max-w-2xl mb-6 md:px-0">
@@ -584,16 +579,12 @@ type ReviewsProps = {
     </div>
 
     <!-- Slider Photos -->
-    <section
-      class="sardinia-content-section sardinia-gallery-section m-auto rounded-3xl md:w-full md:px-8 md:py-12">
-      <ol class="relative mt-16">
-        {(<SliderReact IMG={IMG} client:visible />)}
-      </ol>
+    <section class="sardinia-content-section sardinia-gallery-section m-auto rounded-3xl md:w-full md:px-8 md:py-12">
+      <ol class="relative mt-16">{<SliderReact IMG={IMG} client:visible />}</ol>
     </section>
 
     <div class="sardinia-content-section sardinia-welcome-section mt-10">
-      <h2
-        class="mb-4 inline-block rounded-lg bg-[#3c5546] px-6 py-4 text-2xl font-bold text-white md:text-4xl xl:text-5xl">
+      <h2 class="mb-4 inline-block rounded-lg bg-[#3c5546] px-6 py-4 text-2xl font-bold text-white md:text-4xl xl:text-5xl">
         Welcome to SARDINIA
       </h2>
       <p class="max-w-2xl mb-6 md:px-0 font-bold">
@@ -635,8 +626,7 @@ type ReviewsProps = {
     <section class="sardinia-content-section sardinia-itinerary-section">
       <!--  TimeLine per days  -->
       <div class="sardinia-itinerary-content mt-10">
-        <h2
-          class="mb-4 inline-block rounded-lg bg-[#3c5546] px-6 py-4 text-2xl font-bold text-white md:text-4xl xl:text-5xl">
+        <h2 class="mb-4 inline-block rounded-lg bg-[#3c5546] px-6 py-4 text-2xl font-bold text-white md:text-4xl xl:text-5xl">
           {
             i18n.PRODUCTS.LEISURE_CYCLING.CYCLE_RONDA_CORDOBA.WHAT_TO_EXPECT
               .TITLE
@@ -1340,8 +1330,7 @@ type ReviewsProps = {
       </div>
     </section>
 
-    <section
-      class="sardinia-content-section sardinia-reviews-section mt-10 flex w-auto justify-center">
+    <section class="sardinia-content-section sardinia-reviews-section mt-10 flex w-auto justify-center">
       <NewFaq title="Reviews Sardinia </br> E-Bike Tour" faqs={faqs} />
     </section>
 
