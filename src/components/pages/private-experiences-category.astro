@@ -1,0 +1,50 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Container from "../container.astro";
+import Sectionhead from "../sectionhead.astro";
+import { getI18N } from "@/i18n/";
+import { getLangFromUrl } from "../../i18n/utils.js";
+import type { categories } from "./private-experiences-data";
+
+interface Props {
+  category: (typeof categories)[number];
+}
+
+const { category } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const i18n = getI18N({ currentLocale: Astro.currentLocale });
+---
+
+<Layout title={`${category.title[lang]} - ${i18n.NAV.PRIVATE_EXPERIENCES}`} description={category.subtitle[lang]}>
+  <Container>
+    <main>
+      <Sectionhead>
+        <Fragment slot="title">{category.title[lang]}</Fragment>
+        <Fragment slot="desc">{category.subtitle[lang]}</Fragment>
+      </Sectionhead>
+
+      <ul class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          category.experiences.map((experience) => (
+            <li class="overflow-hidden rounded-2xl border border-[#3c5546]/10 bg-white shadow-md">
+              <img
+                src={experience.image}
+                alt=""
+                class="aspect-[4/3] w-full object-cover"
+                loading="lazy"
+              />
+              <div class="p-6">
+                <h2 class="text-xl font-bold text-[#3c5546]">
+                  {experience.title[lang]}
+                </h2>
+                <p class="mt-2 leading-relaxed text-gray-600">
+                  {experience.description[lang]}
+                </p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </main>
+  </Container>
+</Layout>

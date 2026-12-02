@@ -5,10 +5,8 @@ interface Props {
 const { title } = Astro.props;
 ---
 
-<div
-  class="group relative flex w-full flex-col items-start gap-4 rounded-lg border border-gray-100 bg-gray-100/30 p-4 shadow-gray-300 backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:shadow-xl">
-  <h2
-    class="flex min-h-14 w-full max-w-full items-center justify-center break-words rounded-xl bg-[#3c5546] px-4 py-3 text-center text-lg font-bold leading-snug text-white shadow-md sm:text-xl">
+<div class="group relative flex w-full flex-col items-start gap-4 rounded-lg border border-gray-100 bg-gray-100/30 p-4 shadow-gray-300 backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+  <h2 class="flex min-h-14 w-full max-w-full items-center justify-center break-words rounded-xl bg-[#3c5546] px-4 py-3 text-center text-lg font-bold leading-snug text-white shadow-md sm:text-xl">
     {title}
   </h2>
 

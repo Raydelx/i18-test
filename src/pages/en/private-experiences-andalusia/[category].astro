@@ -1,0 +1,15 @@
+---
+import PrivateExperiencesCategory from "../../../components/pages/private-experiences-category.astro";
+import { categories } from "../../../components/pages/private-experiences-data";
+
+export function getStaticPaths() {
+  return categories.map((category) => ({
+    params: { category: category.slug },
+    props: { category },
+  }));
+}
+
+const { category } = Astro.props;
+---
+
+<PrivateExperiencesCategory category={category} />

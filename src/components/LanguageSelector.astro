@@ -1,14 +1,11 @@
 ---
-import { LANGUAGES } from "../i18n/ui";
+import { LANGUAGES, ui } from "../i18n/ui";
 import {
-  getRouteFromUrl,
-  useTranslatedPath,
   getLangFromUrl,
+  getLocalizedPathname,
 } from "../i18n/utils";
 
-const route = getRouteFromUrl(Astro.url);
 const lang = getLangFromUrl(Astro.url);
-const translatePath = useTranslatedPath(lang);
 
 const currentLocaleData = LANGUAGES[lang];
 const otherLocales = Object.values(LANGUAGES).filter(
@@ -39,7 +36,11 @@ const allLocales = [currentLocaleData, ...otherLocales];
       {
         allLocales.map((locale) => (
           <a
-            href={translatePath(`/${route ? route : ""}`, locale.code)}
+            href={getLocalizedPathname(
+              Astro.url.pathname,
+              lang,
+              locale.code as keyof typeof ui,
+            )}
             aria-current={locale.code === lang ? "page" : undefined}
             class:list={[
               "flex items-center rounded-sm px-3 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#4f6658]",
