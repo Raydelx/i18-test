@@ -204,7 +204,7 @@ type ReviewsProps = {
           </div>
         </InformationProducts>
       </div>
-      <div class="sardinia-actions mt-10 grid gap-5 md:grid-cols-3 lg:gap-8">
+      <div class="sardinia-actions mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
         <div class="relative w-full">
           <details class="group w-full">
             <summary class="flex min-h-12 w-full cursor-pointer list-none items-center justify-center gap-2 rounded-lg border-2 border-transparent bg-[#ff5e00] px-5 py-3 text-center text-lg font-bold text-white shadow-lg shadow-[#ff5e00]/25 transition-colors hover:bg-[#3c5546] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3c5546]">
@@ -237,6 +237,18 @@ type ReviewsProps = {
         </div>
         <div>
           <SardiniaDifficultyModal />
+        </div>
+        <div>
+          <a
+            href="/terms-and-conditions-sardinia-en.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex min-h-12 w-full items-center justify-center gap-2 rounded-lg border-2 border-[#3c5546] bg-white px-5 py-3 text-center text-lg font-bold text-[#3c5546] shadow-lg transition-colors hover:bg-[#3c5546] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3c5546]">
+            Terms and conditions
+            <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M4 2a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.414a2 2 0 0 0-.586-1.414l-3.414-3.414A2 2 0 0 0 12.586 2H4Zm6 5a1 1 0 0 1 1 1v3.586l1.293-1.293a1 1 0 1 1 1.414 1.414l-3 3a1 1 0 0 1-1.414 0l-3-3a1 1 0 1 1 1.414-1.414L9 11.586V8a1 1 0 0 1 1-1Z"></path>
+            </svg>
+          </a>
         </div>
       </div>
 
