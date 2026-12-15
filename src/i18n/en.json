@@ -30,6 +30,16 @@
     "ROAD_DESTINATIONS": "Road Trips Destinations",
     "TREKKING_DESTINATIONS": "Hiking & Trekking Destinations",
 
+    "HOME_EXPERIENCES": {
+        "TITLE": "Our Experiences",
+        "CYCLING": { "TITLE": "Cycling Holidays", "DESCRIPTION": "Explore scenic routes, local culture and the outdoors at your own pace." },
+        "HIKING": { "TITLE": "Hiking Holidays", "DESCRIPTION": "Discover mountain landscapes, villages and countryside on foot." },
+        "TAILOR": { "TITLE": "Tailor-made Tours", "DESCRIPTION": "Combine hiking, cycling, culture and relaxation on a trip designed around you." },
+        "PRIVATE": { "TITLE": "Private Experiences", "DESCRIPTION": "Discover Andalusia through private experiences in nature, culture and local traditions." },
+        "SHORT": { "TITLE": "Short Escapes", "DESCRIPTION": "Take a few days to explore, unwind and enjoy Andalusia." },
+        "SHORT_TEXT": "Whether you're looking for a few days of adventure, a relaxing break surrounded by nature or a chance to discover local culture, our short escapes are a wonderful way to experience Andalusia. Take a little time for yourself, explore somewhere new, enjoy good food and beautiful landscapes, and make the most of every moment."
+    },
+
     "CARDS_HOME":{
 
         "SHOW_MORE": "More Info ⬇",
@@ -864,7 +874,8 @@
         "QUESTION_34": "What can I expect?",
         "TEXT_34": "Group travel gives you the flexibility to explore on your own on our pre-designed tours accompanied by other travelers, a great blend of personal freedom and to meet new people. The average group size is 8 with couples, friends, and individual travelers."
     },
-    "HERO_H1_1": "Premium active small-group trips focused on slow travel, local culture, and authentic experiences in Southern Europe",
+    "HERO_WELCOME": "WELCOME TO MONTARAZ OUTDOORS & CULTURE",
+    "HERO_H1_1": "Premium active small-group tours focused on slow travel, local culture, and authentic experiences in Andalusia",
     "HERO_H1_COLOR": "True Outdoor Travel Experiences",
     "HERO_H1_2": "suitable for anyone who enjoys an active way of traveling",
     "HERO_A": "Click here to Book my Tour",

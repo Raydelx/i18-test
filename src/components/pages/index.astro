@@ -1,6 +1,5 @@
 ---
 import NewFaq from "@/components/newFaq.astro";
-import Container from "@/components/container.astro";
 import faqs from "@/data_files/faqs.json";
 import Layout from "@/layouts/Layout.astro";
 import CardHome from "@/components/cardHome.astro";
@@ -14,7 +13,6 @@ import {
 } from "../../i18n/utils.js";
 import { getI18N } from "@/i18n/";
 
-import WelcomeCard from "../welcome-card.astro";
 import InfiniteCarousel from "../InfiniteCarousel.astro";
 
 const lang = getLangFromUrl(Astro.url);
@@ -31,34 +29,13 @@ const homeSeo =
         description:
           "Begeleide fiets-, wandel- en avontuurlijke reizen in Spanje en Italie met Montaraz Outdoors & Culture.",
         imageAlt: "Begeleide outdoorervaring met Montaraz Outdoors & Culture",
-        videoTitle: "Ontdek Spanje en Italie met Montaraz Outdoors & Culture",
-        videoDescription:
-          "Bekijk hoe onze begeleide fiets-, wandel- en avontuurlijke reizen je verbinden met de landschappen en culturen van Spanje en Italie.",
-        videoPlayLabel: "Speel de Montaraz Outdoors video af",
-        videoThumbnailAlt: "Voorbeeld van de Montaraz Outdoors video",
       }
     : {
         title: "Guided Cycling, Hiking & Adventure Tours in Spain & Italy",
         description:
           "Guided cycling, hiking, road trips and tailor-made adventure holidays across Spain and Italy with Montaraz Outdoors & Culture.",
         imageAlt: "Guided outdoor adventure with Montaraz Outdoors & Culture",
-        videoTitle: "Discover Spain and Italy with Montaraz Outdoors & Culture",
-        videoDescription:
-          "See how our guided cycling, hiking and adventure tours connect you with the landscapes and cultures of Spain and Italy.",
-        videoPlayLabel: "Play the Montaraz Outdoors video",
-        videoThumbnailAlt: "Montaraz Outdoors video preview",
       };
-
-const videoSchema = {
-  "@type": "VideoObject",
-  name: homeSeo.videoTitle,
-  description: homeSeo.videoDescription,
-  thumbnailUrl: "https://montarazoutdoors.com/video/thumbnail.png",
-  contentUrl: "https://www.youtube.com/watch?v=YpukuwdUOhI",
-  embedUrl: "https://www.youtube-nocookie.com/embed/YpukuwdUOhI",
-  inLanguage: lang,
-  publisher: { "@id": "https://montarazoutdoors.com/#organization" },
-};
 
 const ROADBIKEPRODUCTS = [
   {
@@ -105,8 +82,7 @@ const ROADBIKEPRODUCTS = [
   title={homeSeo.title}
   description={homeSeo.description}
   image="/og-home.jpg"
-  imageAlt={homeSeo.imageAlt}
-  structuredData={videoSchema}>
+  imageAlt={homeSeo.imageAlt}>
   <main>
     <section class="w-full overflow-hidden bg-black">
       <video
@@ -129,89 +105,266 @@ const ROADBIKEPRODUCTS = [
       </video>
     </section>
 
-    <section class="mb-10 px-4 md:mb-28 lg:px-40">
+    <div class="mx-auto w-full max-w-screen-2xl px-5">
+    <section
+      class="py-12 md:py-20"
+      aria-labelledby="mike-introduction-title"
+      lang="en">
+      <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#eef3ed] via-[#f9faf7] to-[#f6ede5] p-5 sm:p-8 lg:p-12">
+        <div class="pointer-events-none absolute -left-20 top-0 h-64 w-64 rounded-full bg-[#b8d3c0]/40 blur-3xl" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute -right-20 bottom-0 h-72 w-72 rounded-full bg-[#f7caaa]/30 blur-3xl" aria-hidden="true"></div>
+        <div class="relative grid items-start gap-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-10 xl:gap-16">
+        <figure class="mx-auto w-full max-w-lg md:max-w-none">
+          <img
+            class="aspect-[4/5] w-full rounded-2xl object-cover object-[center_30%] shadow-xl shadow-[#3c5546]/20"
+            src="/mike-index.webp"
+            alt="Michael in the mountains"
+            loading="lazy"
+            width="4016"
+            height="6016"
+          />
+          <figcaption class="mx-auto mt-4 max-w-md text-center text-sm leading-relaxed text-[#3c5546]">
+            Mountain Sport Technician / Socio nº1945 AEGM / UIMLA
+          </figcaption>
+        </figure>
+
+        <div class="rounded-2xl border border-white/80 bg-white/75 p-6 shadow-lg shadow-[#3c5546]/5 backdrop-blur-md sm:p-8 lg:p-10">
+          <span class="mb-5 block h-1 w-16 rounded-full bg-[#ff5e00]" aria-hidden="true"></span>
+          <h2
+            id="mike-introduction-title"
+            class="text-3xl font-bold tracking-tight text-[#263e30] md:text-4xl xl:text-5xl">
+            Hola, I'm Michael!
+          </h2>
+          <div class="mt-5 space-y-4 text-base leading-relaxed text-neutral-700">
+            <p class="text-lg italic text-[#55705e]">Although most people call me Mike.</p>
+            <p>
+              I'm originally from Belgium, but Granada, in the heart of
+              Andalusia, has been home for quite some time now. I'm a father of
+              three boys, an outdoor enthusiast, a curious traveller who has
+              always been curious about the world and eager to explore it.
+            </p>
+            <p>
+              My journey started at 19, when I decided to set off on my own to
+              discover the world. What was supposed to be an adventure became
+              more than twelve years of travelling, living in different
+              countries and collecting experiences along the way.
+            </p>
+            <p>
+              I've crossed countries by bicycle, walked long-distance trails of
+              more than 1,000 kilometres, worked on farms, helped build natural
+              homes, joined volunteer projects and taken on countless different
+              jobs to keep my travels going. I've met incredible people,
+              listened to countless stories, learned new skills and challenged
+              myself in ways I could never have imagined.
+            </p>
+            <p>
+              All these experiences have shaped the way I see the world and,
+              perhaps more importantly, the way I connect with people.
+            </p>
+            <p>
+              For the past eight years, I've been working as a professional
+              mountain guide, leading hiking, trekking and cycling adventures.
+              Somewhere along the way, I realised that I had managed to turn my
+              passion into my profession – and I couldn't be happier about it.
+            </p>
+            <p>
+              Today, I'm still happiest outdoors, whether exploring the
+              mountains, taking on a new sporting challenge, heading off on
+              another adventure or simply enjoying time outside with my family.
+              I guess that adventurous spirit has never really left me!
+            </p>
+            <p>
+              Through Montaraz, I get to share a little piece of my world with
+              others. For me, guiding is about much more than following a route
+              or showing people beautiful places. It's about making people feel
+              welcome, sharing local knowledge and little discoveries, enjoying
+              good conversations and creating a relaxed atmosphere where
+              everyone feels part of the journey.
+            </p>
+            <p>
+              I like things to be well organised, but I also believe the best
+              moments are often the unexpected ones. A good laugh, a beautiful
+              hidden spot, a local meal or a conversation that makes you forget
+              about the time.
+            </p>
+            <p>
+              Ultimately, I want people to feel that they're not just joining a
+              tour, but travelling with someone who genuinely loves what he does
+              and cares about making their experience special.
+            </p>
+            <p>I look forward to welcoming you to Andalusia!</p>
+            <p class="border-t border-[#3c5546]/20 pt-4 text-lg font-semibold text-[#3c5546]">Michael (Mike)</p>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-10 md:mb-28">
       <Hero />
     </section>
 
-    <section
-      class="mx-auto w-full max-w-6xl px-4 md:px-8"
-      aria-labelledby="home-video-title">
-      <div class="mb-5 text-center">
-        <h2
-          id="home-video-title"
-          class="text-2xl font-bold text-neutral-800 md:text-4xl">
-          {homeSeo.videoTitle}
-        </h2>
-        <p class="mt-3 text-base text-neutral-700 md:text-lg">
-          {homeSeo.videoDescription}
-        </p>
-      </div>
+    <div>
       <div
-        class="overflow-hidden rounded-lg border-4 border-[#ff5e00] bg-black shadow-lg">
-        <button
-          class="group relative block aspect-video w-full overflow-hidden"
-          type="button"
-          data-youtube-poster
-          aria-label={homeSeo.videoPlayLabel}>
-          <img
-            class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-            src="/video/thumbnail.png"
-            alt={homeSeo.videoThumbnailAlt}
-            width="1280"
-            height="720"
-            loading="lazy"
-          />
-          <span
-            class="absolute inset-0 bg-black/20 transition-colors duration-300 group-hover:bg-black/35"
-          ></span>
-          <span
-            class="absolute left-1/2 top-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-red-600 text-white shadow-lg transition-transform duration-300 group-hover:scale-110"
-            aria-hidden="true">
-            <svg viewBox="0 0 24 24" class="ml-1 size-8 fill-current"
-              ><path d="M8 5v14l11-7z"></path></svg
-            >
-          </span>
-        </button>
-        <iframe
-          class="hidden aspect-video w-full"
-          data-youtube-player
-          title={homeSeo.videoTitle}
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen></iframe>
+        class="m-auto grid lg:grid w-full lg:grid-flow-col-dense lg:grid-cols-3 lg:gap-0 bg-center bg-no-repeat bg-[url('/bg_montaraz.webp')] bg-cover min-h-[400px] lg:min-h-full">
+        <div
+          class="sm:mt-2 lg:mt-0 lg:order-none flex justify-center items-center col-span-3 md:col-span-2">
+          <div
+            class="md:max-w-sm lg:max-w-none lg:h-full lg:px-0 flex justify-center">
+            <img
+              loading="lazy"
+              class="object-cover h-60 w-full md:w-80 md:h-60 lg:h-full lg:w-full"
+              style="color:transparent"
+              src="/andalucia.webp"
+              alt="andalucia"
+            />
+          </div>
+        </div>
+        <div
+          class="mx-auto max-w-xl lg:mx-0 lg:max-w-none lg:py-16 col-span-3 lg:px-10 p-4 flex flex-col justify-center h-full overflow-y-auto max-h-[60vh] lg:max-h-none">
+          <div class="p-6 flex flex-col justify-center h-full">
+            <div
+              class="mt-6 flex flex-col justify-center items-center lg:items-center text-center">
+              <p
+                class="max-w-2xl mb-4 text-2xl t font-bold tracking-tight leading-none md:text-3xl text-white italic m-auto">
+                {i18n.ABOUT.HERO_1}
+              </p>
+            </div>
+            <div
+              class="mt-6 flex flex-col justify-center items-center lg:items-center text-center">
+              <p class="max-w-2xl text-xl text-white italic m-auto">
+                {i18n.ABOUT.HERO_1_1}
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
-    </section>
+    </div>
+    <div>
+      <div
+        class="m-auto grid lg:grid w-full lg:grid-flow-col-dense lg:grid-cols-3 lg:gap-0 bg-center bg-no-repeat bg-[url('/bg_montaraz.webp')] bg-cover">
+        <div
+          class="mx-auto max-w-xl lg:mx-0 lg:max-w-none lg:py-16 lg:px-10 p-4 flex flex-col justify-center h-full col-start-1 col-span-1">
+          <div class="p-6 flex flex-col justify-center h-full">
+            <div
+              class="mt-6 flex flex-col justify-center items-center text-center">
+              <p
+                class="max-w-2xl mb-4 text-2xl t font-bold tracking-tight leading-none md:text-3xl text-white italic m-auto">
+                {i18n.ABOUT.HERO_5}
+              </p>
+            </div>
+            <div
+              class="mt-6 flex flex-col justify-center items-center lg:items-center text-center">
+              <p class="max-w-2xl text-xl text-white italic m-auto">
+                {i18n.ABOUT.HERO_5_1}
+              </p>
+            </div>
+          </div>
+        </div>
+        <div
+          class="sm:mt-2 lg:mt-0 justify-center items-center lg:col-start-2 col-span-3 md:col-span-2">
+          <div
+            class="w-full md:max-w-sm lg:max-w-none lg:h-full lg:px-0 justify-center">
+            <img
+              loading="lazy"
+              class="object-cover w-full h-60 sm:w-full sm:h-48 md:w-80 md:h-60 lg:h-full lg:w-full"
+              style="color:transparent"
+              src="/local-experts-guides.webp"
+              alt="guias"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
 
-    <script>
-      const poster = document.querySelector<HTMLButtonElement>(
-        "[data-youtube-poster]",
-      );
-      const player = document.querySelector<HTMLIFrameElement>(
-        "[data-youtube-player]",
-      );
+    <div>
+      <div
+        class="m-auto grid lg:grid w-full lg:grid-flow-col-dense lg:grid-cols-3 lg:gap-0 bg-center bg-no-repeat bg-[url('/bg_montaraz.webp')] bg-cover">
+        <div
+          class="sm:mt-2 lg:mt-0 lg:order-none flex justify-center items-center col-span-3 md:col-span-2">
+          <div
+            class="relative w-full md:max-w-sm lg:max-w-none lg:h-full lg:px-0 flex justify-center">
+            <img
+              loading="lazy"
+              class="object-cover w-full h-60 sm:w-full sm:h-48 md:w-80 md:h-60 lg:h-full lg:w-full"
+              style="color:transparent"
+              src="/small-groups.webp"
+              alt="small groups"
+            />
+          </div>
+        </div>
+        <div
+          class="mx-auto max-w-xl lg:mx-0 lg:max-w-none lg:py-16 col-span-3 lg:px-10 p-4 flex flex-col justify-center h-full">
+          <div class="p-6 flex flex-col justify-center h-full">
+            <div
+              class="mt-6 flex flex-col justify-center items-center lg:items-center text-center">
+              <p
+                class="max-w-2xl mb-4 text-2xl t font-bold tracking-tight leading-none md:text-3xl text-white italic m-auto">
+                {i18n.ABOUT.HERO_7}
+              </p>
+            </div>
+            <div
+              class="mt-6 flex flex-col justify-center items-center lg:items-center text-center">
+              <p class="max-w-2xl text-xl text-white italic m-auto">
+                {i18n.ABOUT.HERO_7_1}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div
+        class="m-auto grid lg:grid w-full lg:grid-flow-col-dense lg:gap-0 bg-center bg-no-repeat bg-[url('/bg_montaraz.webp')] bg-cover rounded-2xl mt-8">
+        <div
+          class="mx-auto max-w-xl lg:mx-0 lg:max-w-none lg:py-16 lg:px-10 p-4 flex flex-col justify-center h-full">
+          <div class="p-6 flex flex-col justify-center h-full">
+            <div
+              class="mt-6 flex flex-col justify-center items-center lg:items-center text-center">
+              <p
+                class="max-w-2xl mb-4 text-2xl t font-bold tracking-tight leading-none md:text-3xl text-white italic m-auto">
+                {i18n.ABOUT.HERO_2}
+              </p>
+            </div>
+            <div
+              class="mt-6 flex flex-col justify-center items-center lg:items-center text-center">
+              <p class="max-w-2xl text-xl text-white italic m-auto">
+                {i18n.ABOUT.HERO_2_1}
+              </p>
+            </div>
+          </div>
+        </div>
+        <div
+          class="mx-auto max-w-xl lg:mx-0 lg:max-w-none lg:py-16 lg:px-10 p-4 flex flex-col justify-center h-full">
+          <div class="p-6 flex flex-col justify-center h-full">
+            <div
+              class="mt-6 flex flex-col justify-center items-center lg:items-center text-center">
+              <p
+                class="max-w-2xl mb-4 text-2xl t font-bold tracking-tight leading-none md:text-3xl text-white italic m-auto">
+                {i18n.ABOUT.HERO_4}
+              </p>
+            </div>
+            <div
+              class="mt-6 flex flex-col justify-center items-center lg:items-center text-center">
+              <p class="max-w-2xl text-xl text-white italic m-auto">
+                {i18n.ABOUT.HERO_4_1}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
-      poster?.addEventListener("click", () => {
-        if (!player) return;
-
-        player.src =
-          "https://www.youtube-nocookie.com/embed/YpukuwdUOhI?autoplay=1&controls=1&rel=0&modestbranding=1";
-        poster.remove();
-        player.classList.remove("hidden");
-      });
-    </script>
-
-    <section class="mt-12 lg:mt-26"><WelcomeCard /></section>
-
-    <Container class="w-full">
-      <section>
+    <div class="w-full">
+      <section class="pt-16 md:pt-24" aria-labelledby="home-experiences-title">
         <CardHome />
       </section>
 
-      <section class="mt-10 flex w-auto justify-center">
+      <section class="mt-16 flex w-full justify-center md:mt-24">
         <NewFaq title="What our clients<br />said about us?" faqs={faqs} />
       </section>
 
-      <section class="mt-10 md:mt-16" aria-labelledby="exclusive-trips-title">
+      <section class="mt-16 md:mt-24" aria-labelledby="exclusive-trips-title">
         <h2
           id="exclusive-trips-title"
           class="text-2xl font-bold text-neutral-800 md:text-4xl md:leading-tight">
@@ -221,7 +374,8 @@ const ROADBIKEPRODUCTS = [
           <InfiniteCarousel items={ROADBIKEPRODUCTS} speed={30} />
         </div>
       </section>
-    </Container>
+    </div>
+    </div>
   </main>
 </Layout>
 
@@ -261,7 +415,7 @@ const ROADBIKEPRODUCTS = [
 
   if (main && "IntersectionObserver" in window && !reduceMotion) {
     const targets = main.querySelectorAll<HTMLElement>(
-      ":scope > section:not(:first-child), :scope > div > section",
+      ":scope > div > section, :scope > div > div > section",
     );
     const observer = new IntersectionObserver(
       (entries) => {

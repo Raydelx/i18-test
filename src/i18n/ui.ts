@@ -49,6 +49,7 @@ export const routes = {
 		faq: 'faq',
 		'rock-climbing-products': 'rock-climbing-products',
 		'private-experiences': 'private-experiences',
+		'short-escapes': 'short-escapes',
 		'private-experiences-andalusia': 'private-experiences-andalusia',
 		'nature-adventure': 'nature-adventure',
 		'culture-heritage': 'culture-heritage',
@@ -125,6 +126,7 @@ export const routes = {
 		
 		'rock-climbing-products': 'rock-climbing-products',
 		'private-experiences': 'private-experiences',
+		'short-escapes': 'short-escapes',
 		'private-experiences-andalusia': 'private-experiences-andalusia',
 		'nature-adventure': 'nature-adventure',
 		'culture-heritage': 'culture-heritage',

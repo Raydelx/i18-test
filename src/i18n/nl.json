@@ -30,6 +30,16 @@
     "ROAD_DESTINATIONS": "Roadtrip Bestemmingen",
     "TREKKING_DESTINATIONS": "Wandel- & Trekkingbestemmingen",
 
+    "HOME_EXPERIENCES": {
+        "TITLE": "Onze ervaringen",
+        "CYCLING": { "TITLE": "Fietsvakanties", "DESCRIPTION": "Ontdek mooie routes, lokale cultuur en de natuur op je eigen tempo." },
+        "HIKING": { "TITLE": "Wandelvakanties", "DESCRIPTION": "Ontdek te voet berglandschappen, dorpen en het platteland." },
+        "TAILOR": { "TITLE": "Reizen op maat", "DESCRIPTION": "Combineer wandelen, fietsen, cultuur en ontspanning op een reis die bij je past." },
+        "PRIVATE": { "TITLE": "Privé-ervaringen", "DESCRIPTION": "Ontdek Andalusië met privé-ervaringen in de natuur, cultuur en lokale tradities." },
+        "SHORT": { "TITLE": "Korte uitjes", "DESCRIPTION": "Neem een paar dagen de tijd om Andalusië te ontdekken en te ontspannen." },
+        "SHORT_TEXT": "Of je nu op zoek bent naar een paar dagen avontuur, een ontspannen verblijf midden in de natuur of een kennismaking met de lokale cultuur, onze korte uitjes zijn een prachtige manier om Andalusië te beleven. Neem tijd voor jezelf, ontdek een nieuwe plek, geniet van lekker eten en mooie landschappen en haal het beste uit elk moment."
+    },
+
     "CARDS_HOME":{
 
         
@@ -847,7 +857,8 @@
     },
     
 
-    "HERO_H1_1": "Premium actieve reizen in kleine groepen, gericht op slow travel, lokale cultuur en authentieke ervaringen in Zuid-Europa",
+    "HERO_WELCOME": "WELKOM BIJ MONTARAZ OUTDOORS & CULTURE",
+    "HERO_H1_1": "Premium actieve reizen in kleine groepen, gericht op slow travel, lokale cultuur en authentieke ervaringen in Andalusië",
     "HERO_H1_COLOR": "Echte Outdoor Reiservaringen",
     "HERO_H1_2": "Geschikt voor iedereen die geniet van een actieve manier van reizen",
     "HERO_A": "Klik hier om mijn tour te boeken",

@@ -1,409 +1,79 @@
 ---
-import Icon from "../components/Icon.astro";
-
 import { getI18N } from "@/i18n/";
+import { getLangFromUrl, useTranslatedPath } from "@/i18n/utils";
 
-const { currentLocale } = Astro;
-const i18n = getI18N({ currentLocale });
+const i18n = getI18N({ currentLocale: Astro.currentLocale });
+const translatePath = useTranslatedPath(getLangFromUrl(Astro.url));
+const cards = [
+  {
+    ...i18n.HOME_EXPERIENCES.CYCLING,
+    image: "/home/bicicleta.webp",
+    path: "cycling",
+  },
+  {
+    ...i18n.HOME_EXPERIENCES.HIKING,
+    image: "/home/hiking.webp",
+    path: "trekking-destinations",
+  },
+  {
+    ...i18n.HOME_EXPERIENCES.TAILOR,
+    image: "/home/tailor-made.webp",
+    path: "tailor-made-travel",
+  },
+  {
+    ...i18n.HOME_EXPERIENCES.PRIVATE,
+    image: "/cycle-tour/montainbike/sierra-nevada-desert/snd-product.webp",
+    path: "private-experiences",
+  },
+  {
+    ...i18n.HOME_EXPERIENCES.SHORT,
+    image: "/home/custom-made.webp",
+    path: "short-escapes",
+  },
+];
 ---
 
-<div class="relative overflow-hidden">
-  <div class="relative overflow-hidden lg:mt-16">
-    <div class="relative">
-      <div
-        class="lg:mx-auto grid lg:grid lg:max-w-7xl lg:grid-flow-col-dense lg:grid-cols-2 lg:gap-24 lg:px-8">
-        <div
-          class="mx-auto max-w-xl lg:mx-0 lg:max-w-none lg:py-16 lg:px-0 lg:col-start-2">
-          <div>
-            <div>
-              <img
-                class="h-36 -ml-6 object-cover"
-                src="/family.webp"
-                alt="family photo"
-              />
-            </div>
-            <div class="mt-2">
-              <h2 class="text-3xl font-bold tracking-tight mb-2">
-                {i18n.CARDS_HOME.CARD_2.TITLE}
-              </h2>
-              <h2 class="text-3xl font-bold tracking-tight mb-2">
-                {i18n.CARDS_HOME.CARD_2.SUBTITLE}
-              </h2>
-              <p
-                class="max-w-2xl mb-6 font-light text-gray-500 lg:mb-8 md:text-lg lg:text-xl">
-                {i18n.CARDS_HOME.CARD_2.TEXT_1}
-              </p>
-              <p
-                class="max-w-2xl mb-6 font-light text-gray-500 lg:mb-8 md:text-lg lg:text-xl">
-                {i18n.CARDS_HOME.CARD_2.TEXT_2}
-              </p>
-            </div>
-          </div>
-        </div>
-        <div class="mt-12 sm:mt-2 lg:mt-0 order-first lg:order-none">
-          <div class="md:-ml-16 lg:relative lg:m-0 lg:h-full lg:px-0">
+<div class="relative w-full overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#eef3ed] via-[#f8faf7] to-[#e1ebe4] px-4 py-12 sm:px-8 md:py-16 lg:px-12">
+  <div class="pointer-events-none absolute -left-20 top-0 h-64 w-64 rounded-full bg-[#b8d3c0]/40 blur-3xl" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute -right-20 bottom-0 h-72 w-72 rounded-full bg-[#f7caaa]/30 blur-3xl" aria-hidden="true"></div>
+  <div class="relative">
+    <div class="mb-10 text-center md:mb-12">
+      <h2 id="home-experiences-title" class="text-3xl font-bold tracking-tight text-[#263e30] md:text-5xl">
+        {i18n.HOME_EXPERIENCES.TITLE}
+      </h2>
+      <span class="mx-auto mt-5 block h-1 w-16 rounded-full bg-[#ff5e00]" aria-hidden="true"></span>
+    </div>
+    <div class="grid gap-6 sm:grid-cols-2 xl:grid-cols-6">
+      {cards.map((card, index) => (
+        <article class:list={[
+          "group flex h-full flex-col overflow-hidden rounded-2xl border border-white/80 bg-white/80 shadow-lg shadow-[#3c5546]/10 backdrop-blur-md motion-safe:transition-all motion-safe:duration-300 motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-xl xl:col-span-2",
+          index === 3 && "xl:col-start-2",
+        ]}>
+          <div class="aspect-[4/3] overflow-hidden">
             <img
-              alt="Inbox user interface"
+              class="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
+              src={card.image}
+              alt=""
               loading="lazy"
               width="800"
-              height="486"
-              class="w-full rounded-xl shadow-xl ring-1 ring-black ring-opacity-5 lg:absolute lg:right-0 lg:h-full lg:w-[540px] lg:max-w-none hover:scale-105 duration-200 object-cover mb-6"
-              style="color:transparent"
-              src="/home/familia.webp"
+              height="600"
             />
           </div>
-        </div>
-      </div>
-
-      <div
-        class="showMoreContent border-blue-400 grid lg:grid-cols-2 gap-8 lg:gap-30 lg:mt-16 lg:px-34 transition-all duration-500 ease-in-out overflow-hidden max-h-0 opacity-0 bg-gradient-to-r from-slate-200 to-[#B1BBB5] rounded-2xl py-6 px-2">
-        <div>
-          <h2 class="text-3xl font-bold tracking-tight mb-2">
-            {i18n.CARDS_HOME.CARD_2.EXP_TITLE}
-          </h2>
-          <p
-            class="max-w-2xl mb-4 font-light text-gray-500 lg:mb-2 md:text-lg lg:text-xl">
-            - {i18n.CARDS_HOME.CARD_2.EXP_TEXT_1}
-          </p>
-          <p
-            class="max-w-2xl mb-4 font-light text-gray-500 lg:mb-2 md:text-lg lg:text-xl">
-            - {i18n.CARDS_HOME.CARD_2.EXP_TEXT_2}
-          </p>
-          <p
-            class="max-w-2xl mb-4 font-light text-gray-500 lg:mb-2 md:text-lg lg:text-xl">
-            - {i18n.CARDS_HOME.CARD_2.EXP_TEXT_3}
-          </p>
-          <p
-            class="max-w-2xl mb-4 font-light text-gray-500 lg:mb-2 md:text-lg lg:text-xl">
-            - {i18n.CARDS_HOME.CARD_2.EXP_TEXT_4}
-          </p>
-          <p
-            class="max-w-2xl mb-4 font-light text-gray-500 lg:mb-2 md:text-lg lg:text-xl">
-            - {i18n.CARDS_HOME.CARD_2.EXP_TEXT_5}
-          </p>
-          <p
-            class="max-w-2xl mb-4 font-light text-gray-500 lg:mb-2 md:text-lg lg:text-xl">
-            - {i18n.CARDS_HOME.CARD_2.EXP_TEXT_6}
-          </p>
-        </div>
-        <div>
-          <h2 class="text-3xl font-bold tracking-tight mb-2">
-            {i18n.CARDS_HOME.CARD_2.PRACTICAL_INFO}
-          </h2>
-          <p
-            class="max-w-2xl mb-4 font-light text-gray-500 lg:mb-2 md:text-lg lg:text-xl">
-            - {i18n.CARDS_HOME.CARD_2.PRACTICAL_INFO_TEXT_1}
-          </p>
-          <p
-            class="max-w-2xl mb-4 font-light text-gray-500 lg:mb-2 md:text-lg lg:text-xl">
-            - {i18n.CARDS_HOME.CARD_2.PRACTICAL_INFO_TEXT_2}
-          </p>
-          <p
-            class="max-w-2xl mb-4 font-light text-gray-500 lg:mb-2 md:text-lg lg:text-xl">
-            - {i18n.CARDS_HOME.CARD_2.PRACTICAL_INFO_TEXT_3}
-          </p>
-        </div>
-      </div>
-    </div>
-    <!-- ------------------------------- -->
-    <div class="relative mt-4 lg:mt-16">
-      <div
-        class="lg:mx-auto grid lg:max-w-7xl lg:grid-flow-col-dense lg:grid-cols-2 lg:gap-24 lg:px-8">
-        <div class="mx-auto max-w-xl lg:mx-0 lg:max-w-none lg:py-16 lg:px-0">
-          <div>
-            <div>
-              <img
-                class="h-36 object-cover"
-                src="/cycling.webp"
-                alt="cycling photo"
-              />
-            </div>
-            <div class="mt-2">
-              <h2 class="text-3xl font-bold tracking-tight mb-2">
-                {i18n.CARDS_HOME.CARD_3.TITLE}
-              </h2>
-              <h2 class="text-3xl font-bold tracking-tight mb-2">
-                {i18n.CARDS_HOME.CARD_3.SUBTITLE}
-              </h2>
-              <p
-                class="max-w-2xl mb-6 font-light text-gray-500 lg:mb-8 md:text-lg lg:text-xl">
-                {i18n.CARDS_HOME.CARD_3.TEXT_1}
-              </p>
-              <p
-                class="max-w-2xl mb-6 font-light text-gray-500 lg:mb-8 md:text-lg lg:text-xl">
-                {i18n.CARDS_HOME.CARD_3.TEXT_2}
-              </p>
-              <p
-                class="max-w-2xl mb-6 font-light text-gray-500 lg:mb-8 md:text-lg lg:text-xl">
-                {i18n.CARDS_HOME.CARD_3.TEXT_3}
-              </p>
-            </div>
+          <div class="flex flex-1 flex-col items-start p-6">
+            <h3 class="text-2xl font-bold text-[#263e30]">{card.TITLE}</h3>
+            <p class="mt-3 flex-1 leading-relaxed text-neutral-700">{card.DESCRIPTION}</p>
+            <a
+              class="mt-6 inline-flex rounded-full bg-[#3c5546] px-5 py-3 font-semibold text-white transition-colors hover:bg-[#304538] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff5e00]"
+              href={translatePath(card.path)}
+              aria-label={`${i18n.MORE_INFO}: ${card.TITLE}`}>
+              {i18n.MORE_INFO}
+            </a>
           </div>
-        </div>
-        <div class="mt-12 sm:mt-16 lg:mt-0 order-first lg:order-none">
-          <div
-            class="md:-mr-16 lg:relative lg:m-0 lg:h-full lg:px-0 order-first lg:order-none mb-6">
-            <img
-              loading="lazy"
-              width="647"
-              height="300"
-              class="w-full rounded-xl shadow-2xl ring-1 ring-black ring-opacity-5 lg:absolute lg:left-0 lg:h-full lg:w-[540px] lg:max-w-none hover:scale-105 duration-200 object-cover"
-              style="color:transparent"
-              src="/home/bicicleta.webp"
-            />
-          </div>
-        </div>
-      </div>
-      <div
-        class="showMoreContent border-blue-400 grid lg:grid-cols-2 gap-8 lg:gap-30 lg:mt-16 lg:px-34 transition-all duration-500 ease-in-out overflow-hidden max-h-0 opacity-0 bg-gradient-to-r from-slate-200 to-[#B1BBB5] rounded-2xl py-6 px-2 mb-6">
-        <div>
-          <h2 class="text-3xl font-bold tracking-tight mb-2">
-            {i18n.CARDS_HOME.CARD_3.WHAT_DO_WE_OFFER}
-          </h2>
-          <p
-            class="max-w-2xl mb-4 font-light text-gray-500 lg:mb-2 md:text-lg lg:text-xl">
-            - {i18n.CARDS_HOME.CARD_3.WHAT_DO_WE_OFFER_1}
-          </p>
-          <p
-            class="max-w-2xl mb-4 font-light text-gray-500 lg:mb-2 md:text-lg lg:text-xl">
-            - {i18n.CARDS_HOME.CARD_3.WHAT_DO_WE_OFFER_2}
-          </p>
-          <p
-            class="max-w-2xl mb-4 font-light text-gray-500 lg:mb-2 md:text-lg lg:text-xl">
-            - {i18n.CARDS_HOME.CARD_3.WHAT_DO_WE_OFFER_3}
-          </p>
-          <p
-            class="max-w-2xl mb-4 font-light text-gray-500 lg:mb-2 md:text-lg lg:text-xl">
-            - {i18n.CARDS_HOME.CARD_3.WHAT_DO_WE_OFFER_4}
-          </p>
-        </div>
-
-        <div>
-          <h2 class="text-3xl font-bold tracking-tight mb-2">
-            {i18n.CARDS_HOME.CARD_3.BIKE_RENTAL}
-          </h2>
-          <h2 class="text-xl font-bold tracking-tight mb-2">
-            {i18n.CARDS_HOME.CARD_3.RENTAL_1}
-          </h2>
-          <p
-            class="max-w-2xl mb-4 font-light text-gray-500 lg:mb-2 md:text-lg lg:text-xl">
-            - {i18n.CARDS_HOME.CARD_3.RENTAL_2}
-          </p>
-          <p
-            class="max-w-2xl mb-4 font-light text-gray-500 lg:mb-2 md:text-lg lg:text-xl">
-            - {i18n.CARDS_HOME.CARD_3.RENTAL_3}
-          </p>
-          <p
-            class="max-w-2xl mb-4 font-light text-gray-500 lg:mb-2 md:text-lg lg:text-xl">
-            - {i18n.CARDS_HOME.CARD_3.RENTAL_4}
-          </p>
-          <p
-            class="max-w-2xl mb-4 font-light text-gray-500 lg:mb-2 md:text-lg lg:text-xl">
-            - {i18n.CARDS_HOME.CARD_3.RENTAL_5}
-          </p>
-          <p
-            class="max-w-2xl mb-4 font-light text-gray-500 lg:mb-2 md:text-lg lg:text-xl">
-            - {i18n.CARDS_HOME.CARD_3.RENTAL_6}
-          </p>
-          <p
-            class="max-w-2xl mb-4 font-semibold text-gray-500 lg:mb-2 md:text-lg lg:text-xl">
-            {i18n.CARDS_HOME.CARD_3.RENTAL_7}
-          </p>
-        </div>
-      </div>
+        </article>
+      ))}
     </div>
+    <p class="mx-auto mt-10 max-w-4xl border-t border-[#3c5546]/20 pt-8 text-center text-lg leading-relaxed text-[#344b3c] md:mt-12">
+      {i18n.HOME_EXPERIENCES.SHORT_TEXT}
+    </p>
   </div>
-
-  <div class="relative lg:mt-8">
-    <div
-      class="lg:mx-auto grid lg:max-w-7xl lg:grid-flow-col-dense lg:grid-cols-2 lg:gap-24 lg:px-8">
-      <div
-        class="mx-auto max-w-xl lg:mx-0 lg:max-w-none lg:py-16 lg:px-0 lg:col-start-2">
-        <div>
-          <div>
-            <img
-              class="h-36 object-cover"
-              src="/hiking.webp"
-              alt="hiking photo"
-            />
-          </div>
-          <div class="mt-2">
-            <h2 class="text-3xl font-bold tracking-tight mb-2">
-              {i18n.CARDS_HOME.CARD_4.TITLE}
-            </h2>
-            <h2 class="text-3xl font-bold tracking-tight mb-2">
-              {i18n.CARDS_HOME.CARD_4.SUBTITLE}
-            </h2>
-            <p
-              class="max-w-2xl mb-6 font-light text-gray-500 lg:mb-8 md:text-lg lg:text-xl">
-              {i18n.CARDS_HOME.CARD_4.TEXT_1}
-            </p>
-          </div>
-        </div>
-      </div>
-      <div class="mt-12 sm:mt-16 lg:mt-0 order-first lg:order-none">
-        <div
-          class="md:-ml-16 lg:relative lg:m-0 lg:h-full lg:px-0 order-first lg:order-none">
-          <img
-            alt="Inbox user interface"
-            loading="lazy"
-            width="800"
-            height="486"
-            class="w-full rounded-xl shadow-xl ring-1 ring-black ring-opacity-5 object-cover lg:absolute lg:right-0 lg:h-full lg:w-[540px] lg:max-w-none hover:scale-105 duration-200"
-            style="color:transparent"
-            src="/home/hiking.webp"
-          />
-        </div>
-      </div>
-    </div>
-    <div
-      class="showMoreContent grid lg:grid-cols-3 gap-8 lg:gap-30 mt-16 lg:px-34 transition-all duration-500 ease-in-out overflow-hidden max-h-0 opacity-0 bg-gradient-to-r from-slate-200 to-[#B1BBB5] rounded-2xl py-6 px-2">
-      <div>
-        <h2 class="text-3xl font-bold tracking-tight mb-2">
-          {i18n.CARDS_HOME.CARD_4.WHAT_DO_WE_EXPECT}
-        </h2>
-        <p
-          class="max-w-2xl mb-4 font-light text-gray-500 lg:mb-2 md:text-lg lg:text-xl">
-          {i18n.CARDS_HOME.CARD_4.WHAT_DO_WE_EXPECT_1}
-        </p>
-        <p
-          class="max-w-2xl mb-4 font-light text-gray-500 lg:mb-2 md:text-lg lg:text-xl">
-          {i18n.CARDS_HOME.CARD_4.WHAT_DO_WE_EXPECT_2}
-        </p>
-        <p
-          class="max-w-2xl mb-4 font-light text-gray-500 lg:mb-2 md:text-lg lg:text-xl">
-          {i18n.CARDS_HOME.CARD_4.WHAT_DO_WE_EXPECT_3}
-        </p>
-        <p
-          class="max-w-2xl mb-4 font-light text-gray-500 lg:mb-2 md:text-lg lg:text-xl">
-          {i18n.CARDS_HOME.CARD_4.WHAT_DO_WE_EXPECT_4}
-        </p>
-        <p
-          class="max-w-2xl mb-4 font-light text-gray-500 lg:mb-2 md:text-lg lg:text-xl">
-          {i18n.CARDS_HOME.CARD_4.WHAT_DO_WE_EXPECT_5}
-        </p>
-      </div>
-
-      <div>
-        <h2 class="text-3xl font-bold tracking-tight mb-2">
-          {i18n.CARDS_HOME.CARD_4.TYPE_OF_HIKES}
-        </h2>
-        <p
-          class="max-w-2xl mb-4 font-light text-gray-500 lg:mb-2 md:text-lg lg:text-xl">
-          {i18n.CARDS_HOME.CARD_4.TYPE_OF_HIKES_1}
-        </p>
-        <p
-          class="max-w-2xl mb-4 font-light text-gray-500 lg:mb-2 md:text-lg lg:text-xl">
-          {i18n.CARDS_HOME.CARD_4.TYPE_OF_HIKES_2}
-        </p>
-        <p
-          class="max-w-2xl mb-4 font-light text-gray-500 lg:mb-2 md:text-lg lg:text-xl">
-          {i18n.CARDS_HOME.CARD_4.TYPE_OF_HIKES_3}
-        </p>
-        <p
-          class="max-w-2xl mb-4 font-light text-gray-500 lg:mb-2 md:text-lg lg:text-xl">
-          {i18n.CARDS_HOME.CARD_4.TYPE_OF_HIKES_4}
-        </p>
-      </div>
-      <div>
-        <h2 class="text-3xl font-bold tracking-tight mb-2">
-          {i18n.CARDS_HOME.CARD_4.LUGGAGE}
-        </h2>
-        <p
-          class="max-w-2xl mb-4 font-light text-gray-500 lg:mb-2 md:text-lg lg:text-xl">
-          {i18n.CARDS_HOME.CARD_4.LUGGAGE_1}
-        </p>
-        <p
-          class="max-w-2xl mb-4 font-light text-gray-500 lg:mb-2 md:text-lg lg:text-xl">
-          {i18n.CARDS_HOME.CARD_4.LUGGAGE_2}
-        </p>
-        <p
-          class="max-w-2xl mb-4 font-light text-gray-500 lg:mb-2 md:text-lg lg:text-xl">
-          {i18n.CARDS_HOME.CARD_4.LUGGAGE_3}
-        </p>
-      </div>
-    </div>
-  </div>
-
-  <div class="relative overflow-hidden mt-6 lg:mt-16">
-    <div
-      class="lg:mx-auto grid lg:max-w-7xl lg:grid-flow-col-dense lg:grid-cols-2 lg:gap-24 lg:px-8">
-      <div class="mx-auto max-w-xl lg:mx-0 lg:max-w-none lg:py-16 lg:px-0">
-        <div>
-          <div>
-            <img
-              class="h-36 object-cover"
-              src="/tailor.webp"
-              alt="tailor photo"
-            />
-          </div>
-
-          <div class="mt-6">
-            <h2 class="text-3xl font-bold tracking-tight mb-2">
-              {i18n.CARDS_HOME.CARD_5.TITLE}
-            </h2>
-            <h2 class="text-3xl font-bold tracking-tight mb-2">
-              {i18n.CARDS_HOME.CARD_5.SUBTITLE}
-            </h2>
-            <p
-              class="max-w-2xl mb-6 font-light text-gray-500 lg:mb-8 md:text-lg lg:text-xl">
-              {i18n.CARDS_HOME.CARD_5.TEXT_1}
-            </p>
-            <p
-              class="max-w-2xl mb-4 font-light text-gray-500 lg:mb-2 md:text-lg lg:text-xl">
-              {i18n.CARDS_HOME.CARD_5.TEXT_2}
-            </p>
-            <p
-              class="max-w-2xl mb-4 font-light text-gray-500 lg:mb-2 md:text-lg lg:text-xl">
-              {i18n.CARDS_HOME.CARD_5.TEXT_3}
-            </p>
-            <p
-              class="max-w-2xl mb-4 font-light text-gray-500 lg:mb-2 md:text-lg lg:text-xl">
-              {i18n.CARDS_HOME.CARD_5.TEXT_4}
-            </p>
-            <p
-              class="max-w-2xl mb-4 mt-8 font-semibold text-gray-500 lg:mb-2 md:text-lg lg:text-xl">
-              {i18n.CARDS_HOME.CARD_5.TEXT_5}
-            </p>
-            <p
-              class="max-w-2xl mb-4 font-light text-gray-500 lg:mb-2 md:text-lg lg:text-xl">
-              {i18n.CARDS_HOME.CARD_5.TEXT_6}
-            </p>
-          </div>
-        </div>
-      </div>
-      <div class="mt-12 sm:mt-16 lg:mt-16">
-        <div class="md:-mr-16 lg:relative lg:m-0 lg:h-full lg:px-0">
-          <img
-            loading="lazy"
-            width="647"
-            height="300"
-            class="w-full rounded-xl shadow-2xl ring-1 object-cover ring-black ring-opacity-5 lg:absolute lg:left-0 lg:h-full lg:w-[540px] lg:max-w-none hover:scale-105 duration-200"
-            style="color:transparent"
-            src="/home/tailor-made.webp"
-          />
-        </div>
-      </div>
-    </div>
-  </div>
-  <script is:inline>
-    const buttons = document.querySelectorAll(".showMoreBtn");
-    const contents = document.querySelectorAll(".showMoreContent");
-    buttons.forEach((btn, idx) => {
-      let show = false;
-      btn.addEventListener("click", () => {
-        show = !show;
-        const content = contents[idx];
-        if (show) {
-          content.classList.remove("max-h-0", "opacity-0");
-          content.classList.add("max-h-[2000px]", "opacity-100");
-          btn.textContent = "Less info ⬆";
-        } else {
-          content.classList.remove("max-h-[2000px]", "opacity-100");
-          content.classList.add("max-h-0", "opacity-0");
-          btn.textContent = "More info ⬇";
-        }
-      });
-    });
-  </script>
 </div>

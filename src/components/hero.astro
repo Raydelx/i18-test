@@ -1,134 +1,57 @@
 ---
 import Icon from "../components/Icon.astro";
-
 import { getI18N } from "@/i18n/";
 
 const { currentLocale } = Astro;
 const i18n = getI18N({ currentLocale });
-
-import {
-  getLangFromUrl,
-  useTranslations,
-  useTranslatedPath,
-} from "../i18n/utils.js";
-
-import BookButton from "./book-button.astro";
-
-const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
-const translatePath = useTranslatedPath(lang);
 ---
 
-<div class="grid md:grid-cols-2 md:p-6 mt-10">
-  <div>
-    <h1
-      class="text-3xl lg:text-4xl xl:text-6xl font-bold lg:tracking-tight xl:tracking-tighter text-center md:pt-16 pb-5 md:pb-10">
-      {i18n.HERO_H1_1}
+<div class="grid items-center gap-8 py-8 md:grid-cols-[3fr_2fr] md:gap-12 md:py-12">
+  <div class="text-center md:text-left">
+    <h1 class="text-3xl font-bold leading-tight text-neutral-800 md:text-4xl xl:text-5xl">
+      {i18n.HERO_WELCOME}
     </h1>
-    <BookButton />
+    <p class="mt-5 text-lg leading-relaxed text-neutral-700 md:text-xl">
+      {i18n.HERO_H1_1}
+    </p>
 
-    <div class="flex gap-3 m-auto mt-10">
+    <div class="mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
       <a
-        class="bg-[#ff5e00] grid justify-center content-center rounded-full size-12 hover:scale-110 duration-200 active:scale-90"
+        class="grid size-12 place-items-center rounded-full bg-[#ff5e00] transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff5e00]"
         href="https://wa.me/34665311314?text=Hello, welcome to Montaraz Outdoors and Culture! How can we help you?"
-        target="_blank"><Icon icon="whatsap-logo" size="2rem" color="#fff" /></a
-      >
-
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="WhatsApp"><Icon icon="whatsap-logo" size="2rem" color="#fff" /></a>
       <a
-        class="bg-[#ff5e00] grid justify-center content-center rounded-full size-12 hover:scale-110 duration-200"
+        class="grid size-12 place-items-center rounded-full bg-[#ff5e00] transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff5e00]"
         href="https://www.instagram.com/montaraz_outdoors_culture/"
         target="_blank"
-        ><Icon icon="instagram-logo" size="2rem" color="#fff" /></a
-      >
+        rel="noopener noreferrer"
+        aria-label="Instagram"><Icon icon="instagram-logo" size="2rem" color="#fff" /></a>
       <a
-        class="bg-[#ff5e00] grid justify-center content-center rounded-full size-12 hover:scale-110 duration-200"
+        class="grid size-12 place-items-center rounded-full bg-[#ff5e00] transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff5e00]"
         href="https://www.tiktok.com/@montarazoutdoors?_r=1&_t=ZG-98ZPOFDtN0D"
-        target="_blank"><Icon icon="tiktok-logo" size="2rem" color="#fff" /></a
-      >
-
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="TikTok"><Icon icon="tiktok-logo" size="2rem" color="#fff" /></a>
       <a
-        class="bg-[#ff5e00] grid justify-center content-center rounded-full size-12 hover:scale-110 duration-200"
+        class="grid size-12 place-items-center rounded-full bg-[#ff5e00] transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff5e00]"
         href="mailto:montarazoutdoors@gmail.com"
-        target="_blank"><Icon icon="mail-logo" size="2rem" color="#fff" /></a
-      >
+        aria-label="Email"><Icon icon="mail-logo" size="2rem" color="#fff" /></a>
       <a
-        class="bg-[#ff5e00] grid justify-center content-center rounded-full size-12 hover:scale-110 duration-200"
+        class="grid size-12 place-items-center rounded-full bg-[#ff5e00] transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff5e00]"
         href="https://www.youtube.com/@montarazoutdoors"
-        target="_blank"><Icon icon="youtube-logo" size="2rem" color="#fff" /></a
-      >
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="YouTube"><Icon icon="youtube-logo" size="2rem" color="#fff" /></a>
     </div>
   </div>
-  <div class="rotate-12 md:-mr-32">
-    <img
-      class="md:mt-10 mt-6 m-auto hidden md:block wobble-hor-bottom"
-      src="/logo.svg"
-      alt=""
-    />
-  </div>
+  <img
+    class="mx-auto w-full max-w-56 md:max-w-sm"
+    src="/logo.svg"
+    alt="Montaraz Outdoors & Culture"
+    width="500"
+    height="500"
+    loading="lazy"
+  />
 </div>
-
-<style>
-  .wobble-hor-bottom {
-    -webkit-animation: wobble-hor-bottom 7s infinite both;
-    animation: wobble-hor-bottom 7s infinite both;
-  }
-
-  @-webkit-keyframes wobble-hor-bottom {
-    0%,
-    100% {
-      -webkit-transform: translateX(0%);
-      transform: translateX(0%);
-      -webkit-transform-origin: 50% 50%;
-      transform-origin: 50% 50%;
-    }
-    15% {
-      -webkit-transform: translateX(-30px) rotate(-6deg);
-      transform: translateX(-30px) rotate(-6deg);
-    }
-    30% {
-      -webkit-transform: translateX(15px) rotate(6deg);
-      transform: translateX(15px) rotate(6deg);
-    }
-    45% {
-      -webkit-transform: translateX(-15px) rotate(-3.6deg);
-      transform: translateX(-15px) rotate(-3.6deg);
-    }
-    60% {
-      -webkit-transform: translateX(9px) rotate(2.4deg);
-      transform: translateX(9px) rotate(2.4deg);
-    }
-    75% {
-      -webkit-transform: translateX(-6px) rotate(-1.2deg);
-      transform: translateX(-6px) rotate(-1.2deg);
-    }
-  }
-  @keyframes wobble-hor-bottom {
-    0%,
-    100% {
-      -webkit-transform: translateX(0%);
-      transform: translateX(0%);
-      -webkit-transform-origin: 50% 50%;
-      transform-origin: 50% 50%;
-    }
-    15% {
-      -webkit-transform: translateX(-30px) rotate(-6deg);
-      transform: translateX(-30px) rotate(-6deg);
-    }
-    30% {
-      -webkit-transform: translateX(15px) rotate(6deg);
-      transform: translateX(15px) rotate(6deg);
-    }
-    45% {
-      -webkit-transform: translateX(-15px) rotate(-3.6deg);
-      transform: translateX(-15px) rotate(-3.6deg);
-    }
-    60% {
-      -webkit-transform: translateX(9px) rotate(2.4deg);
-      transform: translateX(9px) rotate(2.4deg);
-    }
-    75% {
-      -webkit-transform: translateX(-6px) rotate(-1.2deg);
-      transform: translateX(-6px) rotate(-1.2deg);
-    }
-  }
-</style>
