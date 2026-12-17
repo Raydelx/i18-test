@@ -30,13 +30,16 @@
     "ROAD_DESTINATIONS": "Road Trips Destinations",
     "TREKKING_DESTINATIONS": "Hiking & Trekking Destinations",
 
+    "MIKE_READ_MORE": "Read more",
+    "MIKE_READ_LESS": "Read less",
+    "HOME_NEW_TOURS": "New Tours",
     "HOME_EXPERIENCES": {
         "TITLE": "Our Experiences",
         "CYCLING": { "TITLE": "Cycling Holidays", "DESCRIPTION": "Explore scenic routes, local culture and the outdoors at your own pace." },
         "HIKING": { "TITLE": "Hiking Holidays", "DESCRIPTION": "Discover mountain landscapes, villages and countryside on foot." },
         "TAILOR": { "TITLE": "Tailor-made Tours", "DESCRIPTION": "Combine hiking, cycling, culture and relaxation on a trip designed around you." },
-        "PRIVATE": { "TITLE": "Private Experiences", "DESCRIPTION": "Discover Andalusia through private experiences in nature, culture and local traditions." },
-        "SHORT": { "TITLE": "Short Escapes", "DESCRIPTION": "Take a few days to explore, unwind and enjoy Andalusia." },
+        "PRIVATE": { "TITLE": "Private Experiences", "DESCRIPTION": "Explore Andalusia at your own pace, discovering its landscapes, culture and local traditions." },
+        "SHORT": { "TITLE": "Short Escapes", "DESCRIPTION": "Escape for a few days and discover new places, enjoy unique experiences and take time to unwind." },
         "SHORT_TEXT": "Whether you're looking for a few days of adventure, a relaxing break surrounded by nature or a chance to discover local culture, our short escapes are a wonderful way to experience Andalusia. Take a little time for yourself, explore somewhere new, enjoy good food and beautiful landscapes, and make the most of every moment."
     },
 

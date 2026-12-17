@@ -161,6 +161,17 @@ const ROADBIKEPRODUCTS = [
               All these experiences have shaped the way I see the world and,
               perhaps more importantly, the way I connect with people.
             </p>
+            <details class="group">
+              <summary
+                lang={lang}
+                class="inline-flex cursor-pointer list-none items-center gap-2 rounded-full bg-[#3c5546] px-5 py-3 font-semibold text-white transition-colors hover:bg-[#304538] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff5e00] [&::-webkit-details-marker]:hidden">
+                <span class="group-open:hidden">{i18n.MIKE_READ_MORE}</span>
+                <span class="hidden group-open:inline">{i18n.MIKE_READ_LESS}</span>
+                <svg class="h-4 w-4 group-open:rotate-180 motion-safe:transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </summary>
+              <div class="mt-4 space-y-4">
             <p>
               For the past eight years, I've been working as a professional
               mountain guide, leading hiking, trekking and cycling adventures.
@@ -194,6 +205,8 @@ const ROADBIKEPRODUCTS = [
             </p>
             <p>I look forward to welcoming you to Andalusia!</p>
             <p class="border-t border-[#3c5546]/20 pt-4 text-lg font-semibold text-[#3c5546]">Michael (Mike)</p>
+              </div>
+            </details>
           </div>
         </div>
         </div>
@@ -360,19 +373,23 @@ const ROADBIKEPRODUCTS = [
         <CardHome />
       </section>
 
-      <section class="mt-16 flex w-full justify-center md:mt-24">
-        <NewFaq title="What our clients<br />said about us?" faqs={faqs} />
-      </section>
-
-      <section class="mt-16 md:mt-24" aria-labelledby="exclusive-trips-title">
-        <h2
-          id="exclusive-trips-title"
-          class="text-2xl font-bold text-neutral-800 md:text-4xl md:leading-tight">
-          Exclusive Trips
-        </h2>
-        <div class="mt-10 md:mt-16">
+      <section class="relative mt-16 overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#f7f4ed] via-[#f9faf7] to-[#e6eee8] py-10 md:mt-24 md:py-14" aria-labelledby="exclusive-trips-title">
+        <div class="pointer-events-none absolute -right-20 top-0 h-64 w-64 rounded-full bg-[#b8d3c0]/40 blur-3xl" aria-hidden="true"></div>
+        <div class="relative text-center">
+          <h2
+            id="exclusive-trips-title"
+            class="text-3xl font-bold tracking-tight text-[#263e30] md:text-5xl">
+            {i18n.HOME_NEW_TOURS}
+          </h2>
+          <span class="mx-auto mt-5 block h-1 w-16 rounded-full bg-[#ff5e00]" aria-hidden="true"></span>
+        </div>
+        <div class="relative mt-3 md:mt-5">
           <InfiniteCarousel items={ROADBIKEPRODUCTS} speed={30} />
         </div>
+      </section>
+
+      <section class="mt-16 flex w-full justify-center md:mt-24">
+        <NewFaq title="What our clients<br />said about us?" faqs={faqs} />
       </section>
     </div>
     </div>

@@ -25,7 +25,7 @@ const duplicatedItems = [...items, ...items];
     style={`--duration: ${speed}s`}>
     {
       duplicatedItems.map((item, index) => (
-        <div class="w-[380px] flex-shrink-0 px-8 md:w-[440px]">
+        <div class="w-[300px] flex-shrink-0 px-3 sm:w-[360px] md:w-[400px]">
           <Card {...item} />
         </div>
       ))
@@ -37,17 +37,10 @@ const duplicatedItems = [...items, ...items];
   .carousel-track {
     animation: scroll var(--duration) linear infinite;
     animation-play-state: running;
-    padding-top: 8rem;
   }
 
   .carousel-track:hover {
     animation-play-state: paused;
-  }
-
-  @media (min-width: 768px) {
-    .carousel-track {
-      padding-top: 6rem;
-    }
   }
 
   @keyframes scroll {
