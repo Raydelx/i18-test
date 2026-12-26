@@ -1,0 +1,246 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import BookButton from "../book-button.astro";
+import ExperiencePhotoCarousel from "../experience-photo-carousel.astro";
+import { getLangFromUrl, useTranslatedPath } from "../../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const translatePath = useTranslatedPath(lang);
+const image = "/cycle-tour/montainbike/sierra-nevada-desert/snd-product.webp";
+const content = {
+  en: {
+    back: "Nature & Adventure",
+    location: "Gorafe Desert",
+    title: "Sierra Nevada Desert E-MTB Tour",
+    subtitle: "Ride through the wild landscapes of Granada.",
+    imageAlt: "Mountain biking in the desert landscapes of Granada",
+    intro: [
+      "Discover one of Granada's most extraordinary landscapes on a private mountain e-bike adventure. Explore the spectacular Gorafe Badlands, ride along ancient trails and discover the remarkable geological formations of the Granada Geopark.",
+      "A unique outdoor experience combining adventure, nature and breathtaking landscapes, accompanied by a professional local guide.",
+    ],
+    galleryTitle: "The desert tour in pictures",
+    galleryLabel: "Sierra Nevada desert tour photo carousel",
+    previousPhoto: "Previous photo",
+    nextPhoto: "Next photo",
+    photoAlts: [
+      "Cyclists riding mountain bikes on a rural trail",
+      "Tour vehicle and trailer carrying mountain bikes",
+      "Two cyclists with their bikes in the desert",
+      "A group of mountain bikers taking a break",
+      "A group of cyclists with their mountain bikes",
+      "Cyclists riding towards snow-covered mountains",
+      "A photographer overlooking a mountainous landscape",
+    ],
+    itineraryTitle: "Day trip itinerary",
+    itinerary: [
+      { title: "Hotel pick-up in Granada", text: "Private pick-up from your hotel. Approximately 1 hour and 15 minutes' drive each way." },
+      { title: "Arrival and Preparation", text: "Meet your guide, adjust your bikes, check your equipment and receive a briefing about the route." },
+      { title: "Guided E-MTB Adventure", text: "Explore the desert landscapes, trails and spectacular viewpoints of the Granada Geopark." },
+      { title: "Post-ride snack", text: "Enjoy a well-deserved snack after the ride, relax and take in the beautiful surroundings before heading back." },
+      { title: "Return to Granada", text: "Private transfer back to your hotel." },
+    ],
+    requirementsTitle: "Participation requirements",
+    requirementsIntro: "The route can be adapted to the participants' abilities and cycling experience. The final suitability of the route will be assessed before the booking is confirmed.",
+    requirements: [
+      { title: "Helmet", text: "Wearing a helmet is compulsory throughout the entire ride." },
+      { title: "Personal Responsibility", text: "Participants must take responsibility for their own health, fitness level and any pre-existing medical conditions." },
+      { title: "Emergency contact", text: "Participants must provide the details of an emergency contact before departure." },
+      { title: "Bike handling", text: "Participants must be able to control the speed and direction of the bicycle correctly." },
+      { title: "Braking and gear changing", text: "Participants should feel confident and comfortable braking and changing gears." },
+      { title: "Physical fitness", text: "A basic level of physical fitness is required." },
+      { title: "Age & height", text: "Minimum age: 11 years. Minimum height: 1.50 m." },
+      { title: "Clothing", text: "Comfortable sportswear and closed-toe sports shoes are required." },
+      { title: "Sun protection", text: "" },
+      { title: "Sweater or fleece", text: "Extra layers for cooler conditions." },
+    ],
+    privateTitle: "Private tours for individuals and small groups",
+    privateText: "All visits are exclusively private and personalised. Groups are never combined with other visitors.",
+    availability: "Availability: Spring, autumn and winter.",
+    includedTitle: "What's included",
+    included: [
+      "Civil liability and accident insurance.",
+      "Professional local guide.",
+      "Mountain e-bike.",
+      "Transfers to and from your hotel.",
+      "Snack and water during the activity.",
+      "Helmet and cycling equipment.",
+    ],
+    extras: "Meals, drinks and other additional services can be arranged depending on the selected package.",
+    infoTitle: "Tour information",
+    info: [
+      { label: "Location", value: "Gorafe Badlands, Granada Geopark." },
+      { label: "Languages", value: "English / Spanish / Dutch / French" },
+      { label: "Duration", value: "Approximately 8 hours" },
+      { label: "Private transfer", value: "Available for groups of 2 to 7 people" },
+      { label: "Group size", value: "Minimum 2 participants" },
+      { label: "Distance", value: "45 km" },
+      { label: "Ascent", value: "650 m" },
+      { label: "Descent", value: "550 m" },
+      { label: "Difficulty", value: "Easy (S1)" },
+    ],
+  },
+  nl: {
+    back: "Natuur & Avontuur",
+    location: "Gorafewoestijn",
+    title: "Sierra Nevada Woestijntocht per E-MTB",
+    subtitle: "Fiets door de ruige landschappen van Granada.",
+    imageAlt: "Mountainbiken door de woestijnlandschappen van Granada",
+    intro: [
+      "Ontdek een van de meest bijzondere landschappen van Granada tijdens een privéavontuur op een elektrische mountainbike. Verken de spectaculaire badlands van Gorafe, fiets over oude paden en ontdek de bijzondere geologische formaties van het Geopark van Granada.",
+      "Een unieke buitenervaring vol avontuur, natuur en adembenemende landschappen, onder begeleiding van een professionele lokale gids.",
+    ],
+    galleryTitle: "De woestijntocht in beeld",
+    galleryLabel: "Fotocarrousel van de Sierra Nevada woestijntocht",
+    previousPhoto: "Vorige foto",
+    nextPhoto: "Volgende foto",
+    photoAlts: [
+      "Fietsers op mountainbikes op een landelijk pad",
+      "Tourvoertuig met een aanhanger vol mountainbikes",
+      "Twee fietsers met hun fietsen in de woestijn",
+      "Een groep mountainbikers tijdens een pauze",
+      "Een groep fietsers met hun mountainbikes",
+      "Fietsers op weg naar besneeuwde bergen",
+      "Een fotograaf kijkt uit over een berglandschap",
+    ],
+    itineraryTitle: "Programma van de dag",
+    itinerary: [
+      { title: "Ophalen bij je hotel in Granada", text: "Je wordt privé opgehaald bij je hotel. De rit duurt ongeveer 1 uur en 15 minuten per enkele reis." },
+      { title: "Aankomst en voorbereiding", text: "Ontmoet je gids, stel de fietsen af, controleer je uitrusting en krijg uitleg over de route." },
+      { title: "Begeleid E-MTB-avontuur", text: "Verken de woestijnlandschappen, paden en spectaculaire uitzichtpunten van het Geopark van Granada." },
+      { title: "Een hapje na het fietsen", text: "Geniet na de fietstocht van een welverdiend hapje, ontspan en neem de prachtige omgeving in je op voordat je terugkeert." },
+      { title: "Terug naar Granada", text: "Privétransfer terug naar je hotel." },
+    ],
+    requirementsTitle: "Deelnamevoorwaarden",
+    requirementsIntro: "De route kan worden aangepast aan de vaardigheden en fietservaring van de deelnemers. Voordat de boeking wordt bevestigd, wordt beoordeeld of de route geschikt is.",
+    requirements: [
+      { title: "Helm", text: "Het dragen van een helm is tijdens de hele fietstocht verplicht." },
+      { title: "Eigen verantwoordelijkheid", text: "Deelnemers zijn zelf verantwoordelijk voor hun gezondheid, conditie en eventuele bestaande medische aandoeningen." },
+      { title: "Contactpersoon voor noodgevallen", text: "Deelnemers moeten vóór vertrek de gegevens van een contactpersoon voor noodgevallen opgeven." },
+      { title: "Fietsbeheersing", text: "Deelnemers moeten de snelheid en richting van de fiets goed kunnen beheersen." },
+      { title: "Remmen en schakelen", text: "Deelnemers moeten vertrouwd zijn met remmen en schakelen." },
+      { title: "Conditie", text: "Een basisconditie is vereist." },
+      { title: "Leeftijd en lengte", text: "Minimumleeftijd: 11 jaar. Minimumlengte: 1,50 m." },
+      { title: "Kleding", text: "Comfortabele sportkleding en gesloten sportschoenen zijn verplicht." },
+      { title: "Bescherming tegen de zon", text: "" },
+      { title: "Trui of fleece", text: "Extra kledinglagen voor koelere omstandigheden." },
+    ],
+    privateTitle: "Privétours voor individuen en kleine groepen",
+    privateText: "Alle tours zijn uitsluitend privé en persoonlijk. Groepen worden nooit gecombineerd met andere bezoekers.",
+    availability: "Beschikbaarheid: lente, herfst en winter.",
+    includedTitle: "Wat is inbegrepen",
+    included: [
+      "Aansprakelijkheids- en ongevallenverzekering.",
+      "Professionele lokale gids.",
+      "Elektrische mountainbike.",
+      "Transfers van en naar je hotel.",
+      "Een hapje en water tijdens de activiteit.",
+      "Helm en fietsuitrusting.",
+    ],
+    extras: "Maaltijden, dranken en andere aanvullende diensten kunnen worden geregeld afhankelijk van het gekozen arrangement.",
+    infoTitle: "Praktische informatie",
+    info: [
+      { label: "Locatie", value: "Badlands van Gorafe, Geopark van Granada." },
+      { label: "Talen", value: "Engels / Spaans / Nederlands / Frans" },
+      { label: "Duur", value: "Ongeveer 8 uur" },
+      { label: "Privétransfer", value: "Beschikbaar voor groepen van 2 tot 7 personen" },
+      { label: "Groepsgrootte", value: "Minimaal 2 deelnemers" },
+      { label: "Afstand", value: "45 km" },
+      { label: "Stijging", value: "650 m" },
+      { label: "Daling", value: "550 m" },
+      { label: "Moeilijkheid", value: "Gemakkelijk (S1)" },
+    ],
+  },
+}[lang];
+const photos = [4, 1, 2, 3, 5, 6, 7].map((number, index) => ({
+  src: `/sierra-nevada-desert-experience/desert-${number}.webp`,
+  alt: content.photoAlts[index],
+}));
+---
+
+<Layout title={content.title} description={content.intro[0]} image={image} imageAlt={content.imageAlt}>
+  <main>
+    <section class="relative isolate flex min-h-[460px] items-end overflow-hidden bg-[#263e30] text-white md:min-h-[560px]">
+      <img src={image} alt={content.imageAlt} class="absolute inset-0 -z-20 h-full w-full object-cover" />
+      <div class="absolute inset-0 -z-10 bg-gradient-to-t from-[#17271d]/95 via-[#17271d]/65 to-[#17271d]/20"></div>
+      <div class="mx-auto w-full max-w-screen-xl px-5 pb-12 pt-20 md:pb-16">
+        <a href={translatePath("private-experiences-andalusia/nature-adventure")} class="inline-block text-sm font-bold text-white underline underline-offset-4 hover:text-[#ffc7a6]">← {content.back}</a>
+        <p class="mt-10 text-sm font-bold uppercase tracking-[0.18em] text-[#ffd0b5]">{content.location}</p>
+        <h1 class="mt-4 max-w-4xl text-4xl font-bold leading-tight md:text-6xl">{content.title}</h1>
+        <p class="mt-4 max-w-3xl text-xl leading-relaxed md:text-2xl">{content.subtitle}</p>
+      </div>
+    </section>
+
+    <div class="mx-auto max-w-screen-xl px-5 py-12 md:py-20">
+      <div class="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-16">
+        <div class="min-w-0">
+          <section aria-label={content.title}>
+            <div class="space-y-4 text-lg leading-relaxed text-neutral-700">
+              {content.intro.map((paragraph) => <p>{paragraph}</p>)}
+            </div>
+          </section>
+
+          <ExperiencePhotoCarousel
+            id="desert-gallery"
+            title={content.galleryTitle}
+            galleryLabel={content.galleryLabel}
+            previousPhoto={content.previousPhoto}
+            nextPhoto={content.nextPhoto}
+            photos={photos}
+          />
+
+          <section class="mt-14 md:mt-20" aria-labelledby="desert-itinerary-title">
+            <h2 id="desert-itinerary-title" class="text-3xl font-bold text-[#263e30]">{content.itineraryTitle}</h2>
+            <ol class="mt-8 space-y-8">
+              {content.itinerary.map((step, index) => (
+                <li class="flex gap-5">
+                  <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#3c5546] font-bold text-white">{index + 1}</span>
+                  <div>
+                    <h3 class="pt-1 text-xl font-bold text-[#263e30]">{step.title}</h3>
+                    <p class="mt-3 leading-relaxed text-neutral-700">{step.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <section class="mt-14 rounded-3xl bg-[#eef3ed] p-6 md:mt-20 md:p-10" aria-labelledby="desert-requirements-title">
+            <h2 id="desert-requirements-title" class="text-2xl font-bold text-[#263e30]">{content.requirementsTitle}</h2>
+            <p class="mt-4 leading-relaxed text-neutral-700">{content.requirementsIntro}</p>
+            <ul class="mt-6 grid gap-5 sm:grid-cols-2">
+              {content.requirements.map((item) => (
+                <li>
+                  <h3 class="font-bold text-[#263e30]">{item.title}</h3>
+                  {item.text && <p class="mt-1 leading-relaxed text-neutral-700">{item.text}</p>}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section class="mt-14" aria-labelledby="desert-private-title">
+            <h2 id="desert-private-title" class="text-2xl font-bold text-[#263e30]">{content.privateTitle}</h2>
+            <p class="mt-4 leading-relaxed text-neutral-700">{content.privateText}</p>
+            <p class="mt-4 font-semibold text-[#3c5546]">{content.availability}</p>
+          </section>
+        </div>
+
+        <aside class="rounded-3xl border border-[#3c5546]/10 bg-[#f7f8f5] p-6 shadow-lg shadow-[#3c5546]/10 md:p-8 lg:sticky lg:top-6">
+          <h2 class="text-2xl font-bold text-[#263e30]">{content.infoTitle}</h2>
+          <dl class="mt-6 space-y-4">
+            {content.info.map((item) => (
+              <div class="border-b border-[#3c5546]/15 pb-4">
+                <dt class="text-sm font-bold text-[#3c5546]">{item.label}</dt>
+                <dd class="mt-1 text-neutral-700">{item.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <h2 class="mt-7 text-xl font-bold text-[#263e30]">{content.includedTitle}</h2>
+          <ul class="mt-4 space-y-3 text-neutral-700">
+            {content.included.map((item) => <li class="flex gap-3"><span class="font-bold text-[#ff5e00]" aria-hidden="true">✓</span><span>{item}</span></li>)}
+          </ul>
+          <p class="mt-4 leading-relaxed text-neutral-700">{content.extras}</p>
+          <div class="mt-8"><BookButton /></div>
+        </aside>
+      </div>
+    </div>
+  </main>
+</Layout>

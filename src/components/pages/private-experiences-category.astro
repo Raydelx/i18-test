@@ -3,7 +3,7 @@ import Layout from "../../layouts/Layout.astro";
 import Container from "../container.astro";
 import Sectionhead from "../sectionhead.astro";
 import { getI18N } from "@/i18n/";
-import { getLangFromUrl } from "../../i18n/utils.js";
+import { getLangFromUrl, useTranslatedPath } from "../../i18n/utils.js";
 import type { categories } from "./private-experiences-data";
 
 interface Props {
@@ -12,6 +12,7 @@ interface Props {
 
 const { category } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
+const translatePath = useTranslatedPath(lang);
 const i18n = getI18N({ currentLocale: Astro.currentLocale });
 ---
 
@@ -40,6 +41,14 @@ const i18n = getI18N({ currentLocale: Astro.currentLocale });
                 <p class="mt-2 leading-relaxed text-gray-600">
                   {experience.description[lang]}
                 </p>
+                {"path" in experience && (
+                  <a
+                    href={translatePath(experience.path)}
+                    class="mt-5 inline-flex font-bold text-[#3c5546] underline decoration-[#ff5e00] underline-offset-4 hover:text-[#ff5e00] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff5e00]"
+                    aria-label={`${i18n.MORE_INFO}: ${experience.title[lang]}`}>
+                    {i18n.MORE_INFO} →
+                  </a>
+                )}
               </div>
             </li>
           ))

@@ -1,0 +1,280 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import BookButton from "../book-button.astro";
+import ExperiencePhotoCarousel from "../experience-photo-carousel.astro";
+import { getLangFromUrl, useTranslatedPath } from "../../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const translatePath = useTranslatedPath(lang);
+const image = "/hot-air-balloon-experience/balloon-4.jpg";
+const content = {
+  en: {
+    back: "Nature & Adventure",
+    location: "Gorafe Desert",
+    title: "Hot air balloon flight over the Gorafe Desert",
+    subtitle: "Discover the extraordinary landscapes of Gorafe from the sky",
+    imageAlt: "A hot air balloon above the Gorafe landscape",
+    galleryTitle: "The balloon flight in pictures",
+    galleryLabel: "Gorafe balloon flight photo carousel",
+    previousPhoto: "Previous photo",
+    nextPhoto: "Next photo",
+    photoAlts: [
+      "A hot air balloon above snow-covered mountains",
+      "A hot air balloon over the Gorafe landscape",
+      "A hot air balloon above the badlands and clouds",
+      "Two hot air balloons above a town and mountains",
+      "A hot air balloon flying over the badlands",
+    ],
+    intro: [
+      "Discover one of Andalusia's most remarkable landscapes from a unique perspective: the air.",
+      "We invite you to enjoy an unforgettable experience above the spectacular landscapes of the Granada Geopark, where extraordinary geological formations, deep ravines and the vast badlands of Gorafe create a truly breathtaking setting.",
+      "Accompanied by a professional team, you will enjoy a sunrise hot air balloon flight, watching as the first light of day illuminates this extraordinary landscape.",
+      "An experience combining nature, adventure and tranquillity, offering a wonderful way to discover the beauty of Granada's inland landscapes from a different perspective.",
+      "After landing, we will celebrate the experience with the traditional baptism of the air, the presentation of a commemorative flight certificate and breakfast before returning to the starting point.",
+      "A special experience for those looking to discover Granada in a truly different way.",
+    ],
+    itineraryTitle: "Day trip itinerary",
+    itinerary: [
+      { title: "Early hotel pick-up and transfer", paragraphs: ["The experience begins early in the morning. Your private driver will meet you at your hotel or an agreed meeting point in Granada and transfer you to the launch area.", "Departure is scheduled well in advance to ensure arrival at the launch site before sunrise."] },
+      { title: "Arrival and balloon preparation", paragraphs: ["Upon arrival, you will meet the professional team and have the opportunity to watch the preparations and inflation of the hot air balloon before take-off."] },
+      { title: "Flight over the Gorafe Desert", paragraphs: ["Enjoy approximately one hour of flight over the spectacular landscapes of the Granada Geopark, taking in its extraordinary geological formations and the natural surroundings of Gorafe from above."] },
+      { title: "Landing and the traditional balloon flight ceremony", paragraphs: ["After landing, the team will pack away the balloon and celebrate the traditional baptism of the air, presenting you with a commemorative certificate as a souvenir of your experience."] },
+      { title: "Traditional breakfast", paragraphs: ["Enjoy breakfast after your flight, sharing impressions and memories of this very special experience."] },
+      { title: "Return Transfer", paragraphs: ["After breakfast, we will transfer you back to the original meeting point or to Granada, depending on the service booked."] },
+    ],
+    optionsTitle: "Flight options",
+    options: [
+      { title: "Shared flight", paragraphs: ["Share the experience of flying in a hot air balloon with your family, friends and other passengers.", "An ideal option for couples, individual travellers and small groups who would like to enjoy this activity without booking the entire balloon exclusively."] },
+      { title: "Private flight", paragraphs: ["An exclusive experience for a truly special occasion.", "Book the entire balloon exclusively for yourself and your companion, without sharing the experience with other passengers.", "An ideal choice for couples, anniversaries, celebrations and other special moments."] },
+      { title: "Group flights", paragraphs: ["For groups wishing to enjoy this experience together, we offer special rates on request."] },
+    ],
+    seasonTitle: "The best time of year to fly",
+    season: [
+      "Although flights operate throughout the year, winter is a particularly wonderful time to discover the Gorafe Desert from the air.",
+      "Lower temperatures allow the balloon to reach greater altitudes, while the air is often clearer and visibility is generally better.",
+      "During the winter months, the snow-capped peaks of Sierra Nevada also create a spectacular contrast with the ochre and reddish tones of the ravines and geological formations of the Granada Geopark.",
+      "An extraordinary landscape that makes this experience truly special.",
+    ],
+    conditionsTitle: "Participation conditions",
+    conditions: [
+      "The activity is subject to weather conditions and the safety criteria established by the pilot and operator.",
+      "The launch site and flight route may vary depending on wind conditions and the weather.",
+      "If conditions do not allow the flight to take place safely, the activity may be postponed or cancelled.",
+    ],
+    recommendationsTitle: "We recommend",
+    recommendations: [
+      "Wearing comfortable clothing appropriate for the early morning temperatures.",
+      "Wearing comfortable, closed-toe footwear.",
+      "Following the instructions of the pilot and ground crew at all times.",
+    ],
+    includedTitle: "What's included?",
+    included: [
+      "Approximately one-hour hot air balloon flight.",
+      "Professional pilot and specialist equipment.",
+      "Activity preparation and organisation.",
+      "Traditional baptism of the air ceremony.",
+      "Commemorative flight certificate.",
+      "Breakfast after landing.",
+      "Transfers between the meeting point and the launch area, depending on the option booked.",
+    ],
+    infoTitle: "Tour information",
+    info: [
+      { label: "Destination", value: "Granada Geopark – Gorafe Desert." },
+      { label: "Activity", value: "Hot air balloon sightseeing flight." },
+      { label: "Total duration", value: "Approximately 4 hours." },
+      { label: "Flight duration", value: "Approximately 1 hour." },
+      { label: "Schedule", value: "At sunrise. Departure times vary depending on the time of year, ranging from approximately 6:30 am in summer to around 7:45–8:00 am during other seasons." },
+      { label: "Transfer", value: "The journey from Granada takes approximately 45 minutes." },
+      { label: "Season", value: "Available throughout the year, subject to weather conditions." },
+      { label: "Bookings", value: "We recommend booking at least two weeks in advance. For larger groups, a minimum of one month's notice is recommended." },
+    ],
+  },
+  nl: {
+    back: "Natuur & Avontuur",
+    location: "Gorafewoestijn",
+    title: "Ballonvaart boven de Gorafewoestijn",
+    subtitle: "Ontdek de bijzondere landschappen van Gorafe vanuit de lucht",
+    imageAlt: "Een luchtballon boven het landschap van Gorafe",
+    galleryTitle: "De ballonvaart in beeld",
+    galleryLabel: "Fotocarrousel van de ballonvaart in Gorafe",
+    previousPhoto: "Vorige foto",
+    nextPhoto: "Volgende foto",
+    photoAlts: [
+      "Een luchtballon boven besneeuwde bergen",
+      "Een luchtballon boven het landschap van Gorafe",
+      "Een luchtballon boven de badlands en wolken",
+      "Twee luchtballonnen boven een stad en bergen",
+      "Een luchtballon boven de badlands",
+    ],
+    intro: [
+      "Ontdek een van de bijzonderste landschappen van Andalusië vanuit een uniek perspectief: de lucht.",
+      "Geniet van een onvergetelijke ervaring boven de spectaculaire landschappen van het Geopark van Granada, waar bijzondere geologische formaties, diepe ravijnen en de uitgestrekte badlands van Gorafe een adembenemend decor vormen.",
+      "Onder begeleiding van een professioneel team maak je een ballonvaart bij zonsopgang en zie je hoe het eerste daglicht dit bijzondere landschap verlicht.",
+      "Een ervaring die natuur, avontuur en rust combineert en een prachtige manier biedt om de schoonheid van het binnenland van Granada vanuit een ander perspectief te ontdekken.",
+      "Na de landing vieren we de ervaring met de traditionele luchtdoop, de uitreiking van een herinneringscertificaat en een ontbijt, voordat we terugkeren naar het vertrekpunt.",
+      "Een bijzondere ervaring voor wie Granada op een heel andere manier wil ontdekken.",
+    ],
+    itineraryTitle: "Programma van de dag",
+    itinerary: [
+      { title: "Vroeg ophalen en transfer", paragraphs: ["De ervaring begint vroeg in de ochtend. Je privéchauffeur ontmoet je bij je hotel of een afgesproken ontmoetingspunt in Granada en brengt je naar de opstijgplaats.", "We vertrekken ruim op tijd om vóór zonsopgang op de opstijgplaats aan te komen."] },
+      { title: "Aankomst en voorbereiding van de ballon", paragraphs: ["Bij aankomst ontmoet je het professionele team en kun je de voorbereidingen en het vullen van de luchtballon vóór het opstijgen bekijken."] },
+      { title: "Ballonvaart boven de Gorafewoestijn", paragraphs: ["Geniet van een vlucht van ongeveer een uur boven de spectaculaire landschappen van het Geopark van Granada en bekijk de bijzondere geologische formaties en natuurlijke omgeving van Gorafe vanuit de lucht."] },
+      { title: "Landing en traditionele ballonvaartceremonie", paragraphs: ["Na de landing pakt het team de ballon in en vieren we de traditionele luchtdoop. Je ontvangt een herinneringscertificaat van de vlucht."] },
+      { title: "Traditioneel ontbijt", paragraphs: ["Geniet na de vlucht van een ontbijt en deel je indrukken en herinneringen aan deze bijzondere ervaring."] },
+      { title: "Terugtransfer", paragraphs: ["Na het ontbijt brengen we je terug naar het oorspronkelijke ontmoetingspunt of naar Granada, afhankelijk van de geboekte dienst."] },
+    ],
+    optionsTitle: "Vluchtopties",
+    options: [
+      { title: "Gedeelde vlucht", paragraphs: ["Deel de ballonvaartervaring met je familie, vrienden en andere passagiers.", "Een ideale keuze voor koppels, individuele reizigers en kleine groepen die de activiteit willen beleven zonder de hele ballon exclusief te boeken."] },
+      { title: "Privévlucht", paragraphs: ["Een exclusieve ervaring voor een heel bijzondere gelegenheid.", "Boek de hele ballon exclusief voor jezelf en je gezelschap, zonder de ervaring met andere passagiers te delen.", "Een ideale keuze voor koppels, jubilea, vieringen en andere bijzondere momenten."] },
+      { title: "Groepsvluchten", paragraphs: ["Voor groepen die deze ervaring samen willen beleven, bieden we op aanvraag speciale tarieven aan."] },
+    ],
+    seasonTitle: "De beste tijd van het jaar om te vliegen",
+    season: [
+      "Hoewel vluchten het hele jaar doorgaan, is de winter een bijzonder mooie tijd om de Gorafewoestijn vanuit de lucht te ontdekken.",
+      "Lagere temperaturen laten de ballon grotere hoogtes bereiken, terwijl de lucht vaak helderder is en het zicht meestal beter.",
+      "In de wintermaanden vormen de besneeuwde toppen van de Sierra Nevada bovendien een spectaculair contrast met de oker- en roodtinten van de ravijnen en geologische formaties van het Geopark van Granada.",
+      "Een buitengewoon landschap dat deze ervaring bijzonder maakt.",
+    ],
+    conditionsTitle: "Deelnamevoorwaarden",
+    conditions: [
+      "De activiteit is afhankelijk van de weersomstandigheden en de veiligheidscriteria van de piloot en de organisator.",
+      "De opstijgplaats en vliegroute kunnen veranderen afhankelijk van wind en weer.",
+      "Als de omstandigheden geen veilige vlucht toelaten, kan de activiteit worden uitgesteld of geannuleerd.",
+    ],
+    recommendationsTitle: "Wij raden aan",
+    recommendations: [
+      "Draag comfortabele kleding die geschikt is voor de temperatuur in de vroege ochtend.",
+      "Draag comfortabele, gesloten schoenen.",
+      "Volg altijd de aanwijzingen van de piloot en het grondteam op.",
+    ],
+    includedTitle: "Wat is inbegrepen?",
+    included: [
+      "Een ballonvaart van ongeveer een uur.",
+      "Een professionele piloot en gespecialiseerde uitrusting.",
+      "Voorbereiding en organisatie van de activiteit.",
+      "Traditionele luchtdoopceremonie.",
+      "Een herinneringscertificaat van de vlucht.",
+      "Ontbijt na de landing.",
+      "Transfers tussen het ontmoetingspunt en de opstijgplaats, afhankelijk van de geboekte optie.",
+    ],
+    infoTitle: "Praktische informatie",
+    info: [
+      { label: "Bestemming", value: "Geopark van Granada – Gorafewoestijn." },
+      { label: "Activiteit", value: "Panoramische ballonvaart." },
+      { label: "Totale duur", value: "Ongeveer 4 uur." },
+      { label: "Vluchtduur", value: "Ongeveer 1 uur." },
+      { label: "Tijdstip", value: "Bij zonsopgang. De vertrektijd varieert per seizoen, van ongeveer 6.30 uur in de zomer tot rond 7.45–8.00 uur in de andere seizoenen." },
+      { label: "Transfer", value: "De reis vanuit Granada duurt ongeveer 45 minuten." },
+      { label: "Seizoen", value: "Het hele jaar beschikbaar, afhankelijk van de weersomstandigheden." },
+      { label: "Reserveren", value: "Wij raden aan minstens twee weken vooraf te boeken. Voor grotere groepen wordt minstens één maand vooraf aanbevolen." },
+    ],
+  },
+}[lang];
+const photos = [5, 4, 3, 2, 1].map((number, index) => ({
+  src: `/hot-air-balloon-experience/balloon-${number}.jpg`,
+  alt: content.photoAlts[index],
+}));
+---
+
+<Layout title={content.title} description={content.subtitle} image={image} imageAlt={content.imageAlt}>
+  <main>
+    <section class="relative isolate flex min-h-[460px] items-end overflow-hidden bg-[#263e30] text-white md:min-h-[560px]">
+      <img src={image} alt={content.imageAlt} class="absolute inset-0 -z-20 h-full w-full object-cover" />
+      <div class="absolute inset-0 -z-10 bg-gradient-to-t from-[#17271d]/95 via-[#17271d]/65 to-[#17271d]/20"></div>
+      <div class="mx-auto w-full max-w-screen-xl px-5 pb-12 pt-20 md:pb-16">
+        <a href={translatePath("private-experiences-andalusia/nature-adventure")} class="inline-block text-sm font-bold text-white underline underline-offset-4 hover:text-[#ffc7a6]">← {content.back}</a>
+        <p class="mt-10 text-sm font-bold uppercase tracking-[0.18em] text-[#ffd0b5]">{content.location}</p>
+        <h1 class="mt-4 max-w-4xl text-4xl font-bold leading-tight md:text-6xl">{content.title}</h1>
+        <p class="mt-4 max-w-3xl text-xl leading-relaxed md:text-2xl">{content.subtitle}</p>
+      </div>
+    </section>
+
+    <div class="mx-auto max-w-screen-xl px-5 py-12 md:py-20">
+      <div class="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-16">
+        <div class="min-w-0">
+          <section aria-label={content.title}>
+            <div class="space-y-4 text-lg leading-relaxed text-neutral-700">
+              {content.intro.map((paragraph) => <p>{paragraph}</p>)}
+            </div>
+          </section>
+
+          <ExperiencePhotoCarousel
+            id="balloon-gallery"
+            title={content.galleryTitle}
+            galleryLabel={content.galleryLabel}
+            previousPhoto={content.previousPhoto}
+            nextPhoto={content.nextPhoto}
+            photos={photos}
+          />
+
+          <section class="mt-14 md:mt-20" aria-labelledby="balloon-itinerary-title">
+            <h2 id="balloon-itinerary-title" class="text-3xl font-bold text-[#263e30]">{content.itineraryTitle}</h2>
+            <ol class="mt-8 space-y-8">
+              {content.itinerary.map((step, index) => (
+                <li class="flex gap-5">
+                  <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#3c5546] font-bold text-white">{index + 1}</span>
+                  <div>
+                    <h3 class="pt-1 text-xl font-bold text-[#263e30]">{step.title}</h3>
+                    <div class="mt-3 space-y-3 leading-relaxed text-neutral-700">
+                      {step.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <section class="mt-14 md:mt-20" aria-labelledby="balloon-options-title">
+            <h2 id="balloon-options-title" class="text-3xl font-bold text-[#263e30]">{content.optionsTitle}</h2>
+            <div class="mt-8 grid gap-5 sm:grid-cols-2">
+              {content.options.map((option) => (
+                <article class="rounded-2xl bg-[#eef3ed] p-6">
+                  <h3 class="text-xl font-bold text-[#263e30]">{option.title}</h3>
+                  <div class="mt-3 space-y-3 leading-relaxed text-neutral-700">
+                    {option.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section class="mt-14" aria-labelledby="balloon-season-title">
+            <h2 id="balloon-season-title" class="text-2xl font-bold text-[#263e30]">{content.seasonTitle}</h2>
+            <div class="mt-4 space-y-4 leading-relaxed text-neutral-700">
+              {content.season.map((paragraph) => <p>{paragraph}</p>)}
+            </div>
+          </section>
+
+          <section class="mt-14 rounded-3xl bg-[#eef3ed] p-6 md:p-10" aria-labelledby="balloon-conditions-title">
+            <h2 id="balloon-conditions-title" class="text-2xl font-bold text-[#263e30]">{content.conditionsTitle}</h2>
+            <div class="mt-4 space-y-4 leading-relaxed text-neutral-700">
+              {content.conditions.map((paragraph) => <p>{paragraph}</p>)}
+            </div>
+            <h3 class="mt-7 text-xl font-bold text-[#263e30]">{content.recommendationsTitle}</h3>
+            <ul class="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-neutral-700">
+              {content.recommendations.map((item) => <li>{item}</li>)}
+            </ul>
+          </section>
+        </div>
+
+        <aside class="rounded-3xl border border-[#3c5546]/10 bg-[#f7f8f5] p-6 shadow-lg shadow-[#3c5546]/10 md:p-8 lg:sticky lg:top-6">
+          <h2 class="text-2xl font-bold text-[#263e30]">{content.infoTitle}</h2>
+          <dl class="mt-6 space-y-4">
+            {content.info.map((item) => (
+              <div class="border-b border-[#3c5546]/15 pb-4">
+                <dt class="text-sm font-bold text-[#3c5546]">{item.label}</dt>
+                <dd class="mt-1 text-neutral-700">{item.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <h2 class="mt-7 text-xl font-bold text-[#263e30]">{content.includedTitle}</h2>
+          <ul class="mt-4 space-y-3 text-neutral-700">
+            {content.included.map((item) => <li class="flex gap-3"><span class="font-bold text-[#ff5e00]" aria-hidden="true">✓</span><span>{item}</span></li>)}
+          </ul>
+          <div class="mt-8"><BookButton /></div>
+        </aside>
+      </div>
+    </div>
+  </main>
+</Layout>

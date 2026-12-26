@@ -1,0 +1,270 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import BookButton from "../book-button.astro";
+import ExperiencePhotoCarousel from "../experience-photo-carousel.astro";
+import { getLangFromUrl, useTranslatedPath } from "../../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const translatePath = useTranslatedPath(lang);
+const image = "/sierra-nevada-snow-experience/snow-exp-1.jpg";
+const content = {
+  en: {
+    back: "Nature & Adventure",
+    location: "Sierra Nevada",
+    title: "Sierra Nevada Snow Experience",
+    subtitle: "Private Snow Day Trip From Granada",
+    imageAlt: "Snow-covered mountains beneath a cloudy sky",
+    galleryTitle: "Sierra Nevada in pictures",
+    galleryLabel: "Sierra Nevada snow experience photo carousel",
+    previousPhoto: "Previous photo",
+    nextPhoto: "Next photo",
+    photoAlts: [
+      "Snow-covered mountains beneath a cloudy sky",
+      "People walking through snowy mountains above the clouds",
+    ],
+    intro: [
+      "Enjoying Sierra Nevada during your stay in Granada is a wonderful opportunity to discover the mountains and experience a different kind of day in one of Andalusia's most iconic winter destinations.",
+      "Through Montaraz Exclusive Experiences, we offer an organised service that allows guests to enjoy a day in Sierra Nevada without having to worry about driving, parking or arranging their ski equipment.",
+      "We take care of organising private return transport from Granada and, upon request, arranging equipment rental and ski passes, making the entire experience comfortable and hassle-free, from your hotel to the mountains.",
+      "An ideal option for guests who want to enjoy the snow with comfort, flexibility and personalised attention.",
+    ],
+    servicesTitle: "Our services",
+    services: [
+      { title: "Private Transport", paragraphs: ["Private return transfer from your hotel or an agreed meeting point in Granada to Sierra Nevada."] },
+      { title: "Equipment rental", paragraphs: ["We arrange ski or snowboard equipment rental, including boots, poles and helmet, subject to availability.", "Equipment fitting and collection are arranged the afternoon before your excursion."] },
+      { title: "Ski pass arrangements", paragraphs: ["We arrange and manage ski passes to access the resort's facilities."] },
+      { title: "Private ski instructor", paragraphs: ["Private ski lessons with a qualified instructor, tailored to the guests' experience and skill level. Available upon request and subject to availability."] },
+    ],
+    itineraryTitle: "Day trip itinerary",
+    itinerary: [
+      { title: "Early hotel pick-up in Granada", paragraphs: [
+        "Your private driver will meet you at your hotel or an agreed meeting point in Granada for your journey to Sierra Nevada.",
+        "Your private driver will meet you at your hotel in Granada early in the morning, usually between 7:00 and 07:30 am.",
+        "We plan an early departure to avoid traffic on the mountain road and ensure you arrive at Sierra Nevada in time to make the most of your skiing day.",
+        "The journey to Pradollano takes approximately 45–60 minutes, depending on traffic and weather conditions.",
+      ] },
+      { title: "Arrival in Sierra Nevada", paragraphs: ["Arrive at the resort in Pradollano and collect your pre-arranged ski or snowboard equipment and ski passes."] },
+      { title: "Skiing experience", paragraphs: ["Enjoy your day on the slopes. Private ski lessons with a qualified instructor can be arranged upon request, depending on your experience and ability."] },
+      { title: "Free time in the resort", paragraphs: ["Take a break, enjoy lunch or relax and explore the resort at your own pace."] },
+      { title: "Return to Granada", paragraphs: ["At the agreed time, meet your private driver for the return transfer to your hotel in Granada."] },
+    ],
+    rentalTitle: "Equipment rental",
+    rental: [
+      "We arrange ski or snowboard equipment rental.",
+      "For added convenience, your private driver will pick you up from your hotel the afternoon before your snow experience and take you to the rental shop, where you can try on and prepare your equipment in advance. This saves time on the day of your excursion and allows you to head straight to the slopes.",
+    ],
+    liftsTitle: "Ski lift operating hours",
+    lifts: [
+      "Ski lifts in Sierra Nevada generally operate from 8:30 am to 4:45 pm.",
+      "Please note that lift operating hours and availability may vary depending on weather conditions, snow conditions and the time of the season.",
+    ],
+    optionalTitle: "Optional Services",
+    optionalIntro: "The following services can be arranged according to your preferences and availability:",
+    optional: [
+      "Private ski lessons with a qualified instructor.",
+      "Ski or snowboard equipment rental (skis or snowboard, boots, poles and helmet).",
+    ],
+    includedTitle: "What's included?",
+    included: [
+      "Private return transport from your hotel in Granada to Sierra Nevada.",
+      "Personalised assistance with the organisation of your snow experience.",
+      "Coordination of ski or snowboard equipment rental.",
+      "Ski pass arrangements.",
+      "Flexible pick-up and return times, agreed in advance.",
+    ],
+    infoTitle: "Tour information",
+    info: [
+      { label: "Location", value: "Sierra Nevada Pradollano" },
+      { label: "Languages", value: "English / Spanish / Dutch / French" },
+      { label: "Duration", value: "Full-day excursion" },
+      { label: "Private transfer", value: "Available for groups of 2 to 7 people" },
+      { label: "Group size", value: "Minimum 1 participant" },
+      { label: "Booking", value: "Advance booking required" },
+    ],
+  },
+  nl: {
+    back: "Natuur & Avontuur",
+    location: "Sierra Nevada",
+    title: "Sneeuwervaring in de Sierra Nevada",
+    subtitle: "Privé-sneeuwdag vanuit Granada",
+    imageAlt: "Besneeuwde bergen onder een bewolkte hemel",
+    galleryTitle: "Sierra Nevada in beeld",
+    galleryLabel: "Fotocarrousel van de sneeuwervaring in de Sierra Nevada",
+    previousPhoto: "Vorige foto",
+    nextPhoto: "Volgende foto",
+    photoAlts: [
+      "Besneeuwde bergen onder een bewolkte hemel",
+      "Mensen wandelen door besneeuwde bergen boven de wolken",
+    ],
+    intro: [
+      "Een bezoek aan de Sierra Nevada tijdens je verblijf in Granada is een prachtige kans om de bergen te ontdekken en een bijzondere dag te beleven op een van de bekendste winterbestemmingen van Andalusië.",
+      "Via Montaraz Exclusive Experiences bieden we een georganiseerde service waarmee gasten een dag in de Sierra Nevada kunnen genieten zonder zich zorgen te maken over rijden, parkeren of het regelen van skiuitrusting.",
+      "Wij organiseren privévervoer heen en terug vanuit Granada en regelen op verzoek de huur van uitrusting en skipassen, zodat de hele ervaring comfortabel en zorgeloos verloopt, van je hotel tot in de bergen.",
+      "Een ideale keuze voor gasten die comfortabel, flexibel en met persoonlijke aandacht van de sneeuw willen genieten.",
+    ],
+    servicesTitle: "Onze diensten",
+    services: [
+      { title: "Privévervoer", paragraphs: ["Privétransfer heen en terug van je hotel of een afgesproken ontmoetingspunt in Granada naar de Sierra Nevada."] },
+      { title: "Uitrusting huren", paragraphs: ["Wij regelen de huur van ski- of snowboarduitrusting, inclusief schoenen, stokken en helm, onder voorbehoud van beschikbaarheid.", "Het passen en ophalen van de uitrusting wordt geregeld op de middag vóór je excursie."] },
+      { title: "Skipassen regelen", paragraphs: ["Wij regelen en beheren skipassen voor toegang tot de faciliteiten van het skigebied."] },
+      { title: "Privé-skileraar", paragraphs: ["Privéskilessen met een gekwalificeerde instructeur, afgestemd op de ervaring en het niveau van de gasten. Beschikbaar op aanvraag en onder voorbehoud van beschikbaarheid."] },
+    ],
+    itineraryTitle: "Programma van de dag",
+    itinerary: [
+      { title: "Vroeg ophalen bij je hotel in Granada", paragraphs: [
+        "Je privéchauffeur ontmoet je bij je hotel of een afgesproken ontmoetingspunt in Granada voor de reis naar de Sierra Nevada.",
+        "Je privéchauffeur haalt je vroeg in de ochtend op bij je hotel in Granada, gewoonlijk tussen 7.00 en 7.30 uur.",
+        "We vertrekken vroeg om verkeer op de bergweg te vermijden en op tijd aan te komen om optimaal van je skidag te genieten.",
+        "De rit naar Pradollano duurt ongeveer 45 tot 60 minuten, afhankelijk van verkeer en weersomstandigheden.",
+      ] },
+      { title: "Aankomst in de Sierra Nevada", paragraphs: ["Kom aan in het skigebied van Pradollano en haal je vooraf geregelde ski- of snowboarduitrusting en skipassen op."] },
+      { title: "Ski-ervaring", paragraphs: ["Geniet van je dag op de pistes. Op verzoek kunnen privéskilessen met een gekwalificeerde instructeur worden geregeld, afhankelijk van je ervaring en niveau."] },
+      { title: "Vrije tijd in het skigebied", paragraphs: ["Neem een pauze, geniet van een lunch of ontspan en ontdek het skigebied op je eigen tempo."] },
+      { title: "Terug naar Granada", paragraphs: ["Ontmoet je privéchauffeur op het afgesproken tijdstip voor de terugtransfer naar je hotel in Granada."] },
+    ],
+    rentalTitle: "Uitrusting huren",
+    rental: [
+      "Wij regelen de huur van ski- of snowboarduitrusting.",
+      "Voor extra gemak haalt je privéchauffeur je de middag vóór je sneeuwervaring op bij je hotel en brengt je naar de verhuurwinkel, waar je de uitrusting vooraf kunt passen en voorbereiden. Dit bespaart tijd op de dag van de excursie en laat je direct naar de pistes gaan.",
+    ],
+    liftsTitle: "Openingstijden van de skiliften",
+    lifts: [
+      "De skiliften in de Sierra Nevada zijn doorgaans geopend van 8.30 tot 16.45 uur.",
+      "De openingstijden en beschikbaarheid kunnen variëren afhankelijk van het weer, de sneeuwcondities en het moment in het seizoen.",
+    ],
+    optionalTitle: "Optionele diensten",
+    optionalIntro: "De volgende diensten kunnen worden geregeld volgens je voorkeuren en afhankelijk van de beschikbaarheid:",
+    optional: [
+      "Privéskilessen met een gekwalificeerde instructeur.",
+      "Huur van ski- of snowboarduitrusting (ski's of snowboard, schoenen, stokken en helm).",
+    ],
+    includedTitle: "Wat is inbegrepen?",
+    included: [
+      "Privévervoer heen en terug van je hotel in Granada naar de Sierra Nevada.",
+      "Persoonlijke ondersteuning bij de organisatie van je sneeuwervaring.",
+      "Coördinatie van de huur van ski- of snowboarduitrusting.",
+      "Het regelen van skipassen.",
+      "Flexibele ophaal- en terugkeertijden, vooraf afgesproken.",
+    ],
+    infoTitle: "Praktische informatie",
+    info: [
+      { label: "Locatie", value: "Sierra Nevada Pradollano" },
+      { label: "Talen", value: "Engels / Spaans / Nederlands / Frans" },
+      { label: "Duur", value: "Dagexcursie" },
+      { label: "Privétransfer", value: "Beschikbaar voor groepen van 2 tot 7 personen" },
+      { label: "Groepsgrootte", value: "Minimaal 1 deelnemer" },
+      { label: "Boeking", value: "Vooraf reserveren verplicht" },
+    ],
+  },
+}[lang];
+const photos = [1, 2].map((number, index) => ({
+  src: `/sierra-nevada-snow-experience/snow-exp-${number}.jpg`,
+  alt: content.photoAlts[index],
+}));
+---
+
+<Layout title={content.title} description={content.intro[0]} image={image} imageAlt={content.imageAlt}>
+  <main>
+    <section class="relative isolate flex min-h-[460px] items-end overflow-hidden bg-[#263e30] text-white md:min-h-[560px]">
+      <img src={image} alt={content.imageAlt} class="absolute inset-0 -z-20 h-full w-full object-cover" />
+      <div class="absolute inset-0 -z-10 bg-gradient-to-t from-[#17271d]/95 via-[#17271d]/65 to-[#17271d]/20"></div>
+      <div class="mx-auto w-full max-w-screen-xl px-5 pb-12 pt-20 md:pb-16">
+        <a href={translatePath("private-experiences-andalusia/nature-adventure")} class="inline-block text-sm font-bold text-white underline underline-offset-4 hover:text-[#ffc7a6]">← {content.back}</a>
+        <p class="mt-10 text-sm font-bold uppercase tracking-[0.18em] text-[#ffd0b5]">{content.location}</p>
+        <h1 class="mt-4 max-w-4xl text-4xl font-bold leading-tight md:text-6xl">{content.title}</h1>
+        <p class="mt-4 max-w-3xl text-xl leading-relaxed md:text-2xl">{content.subtitle}</p>
+      </div>
+    </section>
+
+    <div class="mx-auto max-w-screen-xl px-5 py-12 md:py-20">
+      <div class="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-16">
+        <div class="min-w-0">
+          <section aria-label={content.title}>
+            <div class="space-y-4 text-lg leading-relaxed text-neutral-700">
+              {content.intro.map((paragraph) => <p>{paragraph}</p>)}
+            </div>
+          </section>
+
+          <ExperiencePhotoCarousel
+            id="snow-gallery"
+            title={content.galleryTitle}
+            galleryLabel={content.galleryLabel}
+            previousPhoto={content.previousPhoto}
+            nextPhoto={content.nextPhoto}
+            photos={photos}
+          />
+
+          <section class="mt-14 md:mt-20" aria-labelledby="snow-services-title">
+            <h2 id="snow-services-title" class="text-3xl font-bold text-[#263e30]">{content.servicesTitle}</h2>
+            <div class="mt-8 grid gap-5 sm:grid-cols-2">
+              {content.services.map((service) => (
+                <article class="rounded-2xl bg-[#eef3ed] p-6">
+                  <h3 class="text-xl font-bold text-[#263e30]">{service.title}</h3>
+                  <div class="mt-3 space-y-3 leading-relaxed text-neutral-700">
+                    {service.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section class="mt-14 md:mt-20" aria-labelledby="snow-itinerary-title">
+            <h2 id="snow-itinerary-title" class="text-3xl font-bold text-[#263e30]">{content.itineraryTitle}</h2>
+            <ol class="mt-8 space-y-8">
+              {content.itinerary.map((step, index) => (
+                <li class="flex gap-5">
+                  <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#3c5546] font-bold text-white">{index + 1}</span>
+                  <div>
+                    <h3 class="pt-1 text-xl font-bold text-[#263e30]">{step.title}</h3>
+                    <div class="mt-3 space-y-3 leading-relaxed text-neutral-700">
+                      {step.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <section class="mt-14 rounded-3xl bg-[#eef3ed] p-6 md:mt-20 md:p-10" aria-labelledby="snow-rental-title">
+            <h2 id="snow-rental-title" class="text-2xl font-bold text-[#263e30]">{content.rentalTitle}</h2>
+            <div class="mt-4 space-y-4 leading-relaxed text-neutral-700">
+              {content.rental.map((paragraph) => <p>{paragraph}</p>)}
+            </div>
+          </section>
+
+          <section class="mt-14" aria-labelledby="snow-lifts-title">
+            <h2 id="snow-lifts-title" class="text-2xl font-bold text-[#263e30]">{content.liftsTitle}</h2>
+            <div class="mt-4 space-y-4 leading-relaxed text-neutral-700">
+              {content.lifts.map((paragraph) => <p>{paragraph}</p>)}
+            </div>
+          </section>
+
+          <section class="mt-14" aria-labelledby="snow-optional-title">
+            <h2 id="snow-optional-title" class="text-2xl font-bold text-[#263e30]">{content.optionalTitle}</h2>
+            <p class="mt-4 leading-relaxed text-neutral-700">{content.optionalIntro}</p>
+            <ul class="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-neutral-700">
+              {content.optional.map((item) => <li>{item}</li>)}
+            </ul>
+          </section>
+        </div>
+
+        <aside class="rounded-3xl border border-[#3c5546]/10 bg-[#f7f8f5] p-6 shadow-lg shadow-[#3c5546]/10 md:p-8 lg:sticky lg:top-6">
+          <h2 class="text-2xl font-bold text-[#263e30]">{content.infoTitle}</h2>
+          <dl class="mt-6 space-y-4">
+            {content.info.map((item) => (
+              <div class="border-b border-[#3c5546]/15 pb-4">
+                <dt class="text-sm font-bold text-[#3c5546]">{item.label}</dt>
+                <dd class="mt-1 text-neutral-700">{item.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <h2 class="mt-7 text-xl font-bold text-[#263e30]">{content.includedTitle}</h2>
+          <ul class="mt-4 space-y-3 text-neutral-700">
+            {content.included.map((item) => <li class="flex gap-3"><span class="font-bold text-[#ff5e00]" aria-hidden="true">✓</span><span>{item}</span></li>)}
+          </ul>
+          <div class="mt-8"><BookButton /></div>
+        </aside>
+      </div>
+    </div>
+  </main>
+</Layout>

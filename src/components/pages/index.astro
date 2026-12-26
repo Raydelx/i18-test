@@ -21,6 +21,12 @@ const translatePath = useTranslatedPath(lang);
 const { currentLocale } = Astro;
 const i18n = getI18N({ currentLocale });
 
+const mikeIntroduction = [
+  "My journey started at 19, when I decided to set off on my own to discover the world. What was supposed to be an adventure became more than twelve years of travelling, living in different countries and collecting experiences along the way.",
+  "I've crossed countries by bicycle, walked long-distance trails of more than 1,000 kilometres, worked on farms, helped build natural homes, joined volunteer projects and taken on countless different jobs to keep my travels going. I've met incredible people, listened to countless stories, learned new skills and challenged myself in ways I could never have imagined.",
+  "All these experiences have shaped the way I see the world and, perhaps more importantly, the way I connect with people.",
+];
+
 const homeSeo =
   lang === "nl"
     ? {
@@ -106,292 +112,281 @@ const ROADBIKEPRODUCTS = [
     </section>
 
     <div class="mx-auto w-full max-w-screen-2xl px-5">
-    <section
-      class="py-12 md:py-20"
-      aria-labelledby="mike-introduction-title"
-      lang="en">
-      <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#eef3ed] via-[#f9faf7] to-[#f6ede5] p-5 sm:p-8 lg:p-12">
-        <div class="pointer-events-none absolute -left-20 top-0 h-64 w-64 rounded-full bg-[#b8d3c0]/40 blur-3xl" aria-hidden="true"></div>
-        <div class="pointer-events-none absolute -right-20 bottom-0 h-72 w-72 rounded-full bg-[#f7caaa]/30 blur-3xl" aria-hidden="true"></div>
-        <div class="relative grid items-start gap-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-10 xl:gap-16">
-        <figure class="mx-auto w-full max-w-lg md:max-w-none">
-          <img
-            class="aspect-[4/5] w-full rounded-2xl object-cover object-[center_30%] shadow-xl shadow-[#3c5546]/20"
-            src="/mike-index.webp"
-            alt="Michael in the mountains"
-            loading="lazy"
-            width="4016"
-            height="6016"
-          />
-          <figcaption class="mx-auto mt-4 max-w-md text-center text-sm leading-relaxed text-[#3c5546]">
-            Mountain Sport Technician / Socio nº1945 AEGM / UIMLA
-          </figcaption>
-        </figure>
+      <section
+        class="py-12 md:py-20"
+        aria-labelledby="mike-introduction-title"
+        lang="en">
+        <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#eef3ed] via-[#f9faf7] to-[#f6ede5] p-5 sm:p-8 lg:p-12">
+          <div
+            class="pointer-events-none absolute -left-20 top-0 h-64 w-64 rounded-full bg-[#b8d3c0]/40 blur-3xl"
+            aria-hidden="true"></div>
+          <div
+            class="pointer-events-none absolute -right-20 bottom-0 h-72 w-72 rounded-full bg-[#f7caaa]/30 blur-3xl"
+            aria-hidden="true"></div>
+          <div class="relative grid items-start gap-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-10 xl:gap-16">
+            <figure class="mx-auto w-full max-w-lg md:max-w-none">
+              <img
+                class="aspect-[4/5] w-full rounded-2xl object-cover object-[center_30%] shadow-xl shadow-[#3c5546]/20"
+                src="/mike-index.webp"
+                alt="Michael in the mountains"
+                loading="lazy"
+                width="4016"
+                height="6016"
+              />
+              <figcaption class="mx-auto mt-4 max-w-md text-center text-sm leading-relaxed text-[#3c5546]">
+                Mountain Sport Technician / Socio nº1945 AEGM / UIMLA
+              </figcaption>
+            </figure>
 
-        <div class="rounded-2xl border border-white/80 bg-white/75 p-6 shadow-lg shadow-[#3c5546]/5 backdrop-blur-md sm:p-8 lg:p-10">
-          <span class="mb-5 block h-1 w-16 rounded-full bg-[#ff5e00]" aria-hidden="true"></span>
-          <h2
-            id="mike-introduction-title"
-            class="text-3xl font-bold tracking-tight text-[#263e30] md:text-4xl xl:text-5xl">
-            Hola, I'm Michael!
-          </h2>
-          <div class="mt-5 space-y-4 text-base leading-relaxed text-neutral-700">
-            <p class="text-lg italic text-[#55705e]">Although most people call me Mike.</p>
-            <p>
-              I'm originally from Belgium, but Granada, in the heart of
-              Andalusia, has been home for quite some time now. I'm a father of
-              three boys, an outdoor enthusiast, a curious traveller who has
-              always been curious about the world and eager to explore it.
-            </p>
-            <p>
-              My journey started at 19, when I decided to set off on my own to
-              discover the world. What was supposed to be an adventure became
-              more than twelve years of travelling, living in different
-              countries and collecting experiences along the way.
-            </p>
-            <p>
-              I've crossed countries by bicycle, walked long-distance trails of
-              more than 1,000 kilometres, worked on farms, helped build natural
-              homes, joined volunteer projects and taken on countless different
-              jobs to keep my travels going. I've met incredible people,
-              listened to countless stories, learned new skills and challenged
-              myself in ways I could never have imagined.
-            </p>
-            <p>
-              All these experiences have shaped the way I see the world and,
-              perhaps more importantly, the way I connect with people.
-            </p>
-            <details class="group">
-              <summary
-                lang={lang}
-                class="inline-flex cursor-pointer list-none items-center gap-2 rounded-full bg-[#3c5546] px-5 py-3 font-semibold text-white transition-colors hover:bg-[#304538] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff5e00] [&::-webkit-details-marker]:hidden">
-                <span class="group-open:hidden">{i18n.MIKE_READ_MORE}</span>
-                <span class="hidden group-open:inline">{i18n.MIKE_READ_LESS}</span>
-                <svg class="h-4 w-4 group-open:rotate-180 motion-safe:transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="m6 9 6 6 6-6"></path>
-                </svg>
-              </summary>
-              <div class="mt-4 space-y-4">
-            <p>
-              For the past eight years, I've been working as a professional
-              mountain guide, leading hiking, trekking and cycling adventures.
-              Somewhere along the way, I realised that I had managed to turn my
-              passion into my profession – and I couldn't be happier about it.
-            </p>
-            <p>
-              Today, I'm still happiest outdoors, whether exploring the
-              mountains, taking on a new sporting challenge, heading off on
-              another adventure or simply enjoying time outside with my family.
-              I guess that adventurous spirit has never really left me!
-            </p>
-            <p>
-              Through Montaraz, I get to share a little piece of my world with
-              others. For me, guiding is about much more than following a route
-              or showing people beautiful places. It's about making people feel
-              welcome, sharing local knowledge and little discoveries, enjoying
-              good conversations and creating a relaxed atmosphere where
-              everyone feels part of the journey.
-            </p>
-            <p>
-              I like things to be well organised, but I also believe the best
-              moments are often the unexpected ones. A good laugh, a beautiful
-              hidden spot, a local meal or a conversation that makes you forget
-              about the time.
-            </p>
-            <p>
-              Ultimately, I want people to feel that they're not just joining a
-              tour, but travelling with someone who genuinely loves what he does
-              and cares about making their experience special.
-            </p>
-            <p>I look forward to welcoming you to Andalusia!</p>
-            <p class="border-t border-[#3c5546]/20 pt-4 text-lg font-semibold text-[#3c5546]">Michael (Mike)</p>
+            <div class="rounded-2xl border border-white/80 bg-white/75 p-6 shadow-lg shadow-[#3c5546]/5 backdrop-blur-md sm:p-8 lg:p-10">
+              <span
+                class="mb-5 block h-1 w-16 rounded-full bg-[#ff5e00]"
+                aria-hidden="true"></span>
+              <h2
+                id="mike-introduction-title"
+                class="text-3xl font-bold tracking-tight text-[#263e30] md:text-4xl xl:text-5xl">
+                Hola, I'm Michael!
+              </h2>
+              <div class="mt-5 space-y-4 text-base leading-relaxed text-neutral-700">
+                <p class="text-lg italic text-[#55705e]">
+                  Although most people call me Mike.
+                </p>
+                <p>
+                  I'm originally from Belgium, but Granada, in the heart of
+                  Andalusia, has been home for quite some time now. I'm a father
+                  of three boys, an outdoor enthusiast, a curious traveller who
+                  has always been curious about the world and eager to explore
+                  it.
+                </p>
+                <div class="hidden space-y-4 md:block">
+                  {mikeIntroduction.map((paragraph) => <p>{paragraph}</p>)}
+                </div>
+                <details class="group">
+                  <summary
+                    lang={lang}
+                    class="inline-flex cursor-pointer list-none items-center gap-2 rounded-full bg-[#3c5546] px-5 py-3 font-semibold text-white transition-colors hover:bg-[#304538] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff5e00] [&::-webkit-details-marker]:hidden">
+                    <span class="group-open:hidden">{i18n.MIKE_READ_MORE}</span>
+                    <span class="hidden group-open:inline">
+                      {i18n.MIKE_READ_LESS}
+                    </span>
+                    <svg
+                      class="h-4 w-4 group-open:rotate-180 motion-safe:transition-transform"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      aria-hidden="true">
+                      <path d="m6 9 6 6 6-6"></path>
+                    </svg>
+                  </summary>
+                  <div class="mt-4 space-y-4">
+                    <div class="space-y-4 md:hidden">
+                      {mikeIntroduction.map((paragraph) => <p>{paragraph}</p>)}
+                    </div>
+                    <p>
+                      For the past eight years, I've been working as a
+                      professional mountain guide, leading hiking, trekking and
+                      cycling adventures. Somewhere along the way, I realised
+                      that I had managed to turn my passion into my profession –
+                      and I couldn't be happier about it.
+                    </p>
+                    <p>
+                      Today, I'm still happiest outdoors, whether exploring the
+                      mountains, taking on a new sporting challenge, heading off
+                      on another adventure or simply enjoying time outside with
+                      my family. I guess that adventurous spirit has never
+                      really left me!
+                    </p>
+                    <p>
+                      Through Montaraz, I get to share a little piece of my
+                      world with others. For me, guiding is about much more than
+                      following a route or showing people beautiful places. It's
+                      about making people feel welcome, sharing local knowledge
+                      and little discoveries, enjoying good conversations and
+                      creating a relaxed atmosphere where everyone feels part of
+                      the journey.
+                    </p>
+                    <p>
+                      I like things to be well organised, but I also believe the
+                      best moments are often the unexpected ones. A good laugh,
+                      a beautiful hidden spot, a local meal or a conversation
+                      that makes you forget about the time.
+                    </p>
+                    <p>
+                      Ultimately, I want people to feel that they're not just
+                      joining a tour, but travelling with someone who genuinely
+                      loves what he does and cares about making their experience
+                      special.
+                    </p>
+                    <p>I look forward to welcoming you to Andalusia!</p>
+                    <p class="border-t border-[#3c5546]/20 pt-4 text-lg font-semibold text-[#3c5546]">
+                      Michael (Mike)
+                    </p>
+                  </div>
+                </details>
               </div>
-            </details>
-          </div>
-        </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="mb-10 md:mb-28">
-      <Hero />
-    </section>
-
-    <div>
-      <div
-        class="m-auto grid lg:grid w-full lg:grid-flow-col-dense lg:grid-cols-3 lg:gap-0 bg-center bg-no-repeat bg-[url('/bg_montaraz.webp')] bg-cover min-h-[400px] lg:min-h-full">
-        <div
-          class="sm:mt-2 lg:mt-0 lg:order-none flex justify-center items-center col-span-3 md:col-span-2">
-          <div
-            class="md:max-w-sm lg:max-w-none lg:h-full lg:px-0 flex justify-center">
-            <img
-              loading="lazy"
-              class="object-cover h-60 w-full md:w-80 md:h-60 lg:h-full lg:w-full"
-              style="color:transparent"
-              src="/andalucia.webp"
-              alt="andalucia"
-            />
-          </div>
-        </div>
-        <div
-          class="mx-auto max-w-xl lg:mx-0 lg:max-w-none lg:py-16 col-span-3 lg:px-10 p-4 flex flex-col justify-center h-full overflow-y-auto max-h-[60vh] lg:max-h-none">
-          <div class="p-6 flex flex-col justify-center h-full">
-            <div
-              class="mt-6 flex flex-col justify-center items-center lg:items-center text-center">
-              <p
-                class="max-w-2xl mb-4 text-2xl t font-bold tracking-tight leading-none md:text-3xl text-white italic m-auto">
-                {i18n.ABOUT.HERO_1}
-              </p>
-            </div>
-            <div
-              class="mt-6 flex flex-col justify-center items-center lg:items-center text-center">
-              <p class="max-w-2xl text-xl text-white italic m-auto">
-                {i18n.ABOUT.HERO_1_1}
-              </p>
             </div>
           </div>
-        </div>
-      </div>
-    </div>
-    <div>
-      <div
-        class="m-auto grid lg:grid w-full lg:grid-flow-col-dense lg:grid-cols-3 lg:gap-0 bg-center bg-no-repeat bg-[url('/bg_montaraz.webp')] bg-cover">
-        <div
-          class="mx-auto max-w-xl lg:mx-0 lg:max-w-none lg:py-16 lg:px-10 p-4 flex flex-col justify-center h-full col-start-1 col-span-1">
-          <div class="p-6 flex flex-col justify-center h-full">
-            <div
-              class="mt-6 flex flex-col justify-center items-center text-center">
-              <p
-                class="max-w-2xl mb-4 text-2xl t font-bold tracking-tight leading-none md:text-3xl text-white italic m-auto">
-                {i18n.ABOUT.HERO_5}
-              </p>
-            </div>
-            <div
-              class="mt-6 flex flex-col justify-center items-center lg:items-center text-center">
-              <p class="max-w-2xl text-xl text-white italic m-auto">
-                {i18n.ABOUT.HERO_5_1}
-              </p>
-            </div>
-          </div>
-        </div>
-        <div
-          class="sm:mt-2 lg:mt-0 justify-center items-center lg:col-start-2 col-span-3 md:col-span-2">
-          <div
-            class="w-full md:max-w-sm lg:max-w-none lg:h-full lg:px-0 justify-center">
-            <img
-              loading="lazy"
-              class="object-cover w-full h-60 sm:w-full sm:h-48 md:w-80 md:h-60 lg:h-full lg:w-full"
-              style="color:transparent"
-              src="/local-experts-guides.webp"
-              alt="guias"
-            />
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div>
-      <div
-        class="m-auto grid lg:grid w-full lg:grid-flow-col-dense lg:grid-cols-3 lg:gap-0 bg-center bg-no-repeat bg-[url('/bg_montaraz.webp')] bg-cover">
-        <div
-          class="sm:mt-2 lg:mt-0 lg:order-none flex justify-center items-center col-span-3 md:col-span-2">
-          <div
-            class="relative w-full md:max-w-sm lg:max-w-none lg:h-full lg:px-0 flex justify-center">
-            <img
-              loading="lazy"
-              class="object-cover w-full h-60 sm:w-full sm:h-48 md:w-80 md:h-60 lg:h-full lg:w-full"
-              style="color:transparent"
-              src="/small-groups.webp"
-              alt="small groups"
-            />
-          </div>
-        </div>
-        <div
-          class="mx-auto max-w-xl lg:mx-0 lg:max-w-none lg:py-16 col-span-3 lg:px-10 p-4 flex flex-col justify-center h-full">
-          <div class="p-6 flex flex-col justify-center h-full">
-            <div
-              class="mt-6 flex flex-col justify-center items-center lg:items-center text-center">
-              <p
-                class="max-w-2xl mb-4 text-2xl t font-bold tracking-tight leading-none md:text-3xl text-white italic m-auto">
-                {i18n.ABOUT.HERO_7}
-              </p>
-            </div>
-            <div
-              class="mt-6 flex flex-col justify-center items-center lg:items-center text-center">
-              <p class="max-w-2xl text-xl text-white italic m-auto">
-                {i18n.ABOUT.HERO_7_1}
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div>
-      <div
-        class="m-auto grid lg:grid w-full lg:grid-flow-col-dense lg:gap-0 bg-center bg-no-repeat bg-[url('/bg_montaraz.webp')] bg-cover rounded-2xl mt-8">
-        <div
-          class="mx-auto max-w-xl lg:mx-0 lg:max-w-none lg:py-16 lg:px-10 p-4 flex flex-col justify-center h-full">
-          <div class="p-6 flex flex-col justify-center h-full">
-            <div
-              class="mt-6 flex flex-col justify-center items-center lg:items-center text-center">
-              <p
-                class="max-w-2xl mb-4 text-2xl t font-bold tracking-tight leading-none md:text-3xl text-white italic m-auto">
-                {i18n.ABOUT.HERO_2}
-              </p>
-            </div>
-            <div
-              class="mt-6 flex flex-col justify-center items-center lg:items-center text-center">
-              <p class="max-w-2xl text-xl text-white italic m-auto">
-                {i18n.ABOUT.HERO_2_1}
-              </p>
-            </div>
-          </div>
-        </div>
-        <div
-          class="mx-auto max-w-xl lg:mx-0 lg:max-w-none lg:py-16 lg:px-10 p-4 flex flex-col justify-center h-full">
-          <div class="p-6 flex flex-col justify-center h-full">
-            <div
-              class="mt-6 flex flex-col justify-center items-center lg:items-center text-center">
-              <p
-                class="max-w-2xl mb-4 text-2xl t font-bold tracking-tight leading-none md:text-3xl text-white italic m-auto">
-                {i18n.ABOUT.HERO_4}
-              </p>
-            </div>
-            <div
-              class="mt-6 flex flex-col justify-center items-center lg:items-center text-center">
-              <p class="max-w-2xl text-xl text-white italic m-auto">
-                {i18n.ABOUT.HERO_4_1}
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="w-full">
-      <section class="pt-16 md:pt-24" aria-labelledby="home-experiences-title">
-        <CardHome />
-      </section>
-
-      <section class="relative mt-16 overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#f7f4ed] via-[#f9faf7] to-[#e6eee8] py-10 md:mt-24 md:py-14" aria-labelledby="exclusive-trips-title">
-        <div class="pointer-events-none absolute -right-20 top-0 h-64 w-64 rounded-full bg-[#b8d3c0]/40 blur-3xl" aria-hidden="true"></div>
-        <div class="relative text-center">
-          <h2
-            id="exclusive-trips-title"
-            class="text-3xl font-bold tracking-tight text-[#263e30] md:text-5xl">
-            {i18n.HOME_NEW_TOURS}
-          </h2>
-          <span class="mx-auto mt-5 block h-1 w-16 rounded-full bg-[#ff5e00]" aria-hidden="true"></span>
-        </div>
-        <div class="relative mt-3 md:mt-5">
-          <InfiniteCarousel items={ROADBIKEPRODUCTS} speed={30} />
         </div>
       </section>
 
-      <section class="mt-16 flex w-full justify-center md:mt-24">
-        <NewFaq title="What our clients<br />said about us?" faqs={faqs} />
+      <section class="mb-10 md:mb-28">
+        <Hero />
       </section>
-    </div>
+
+      <div>
+        <div class="m-auto grid lg:grid w-full lg:grid-flow-col-dense lg:grid-cols-3 lg:gap-0 bg-center bg-no-repeat bg-[url('/bg_montaraz.webp')] bg-cover min-h-[400px] lg:min-h-full">
+          <div class="sm:mt-2 lg:mt-0 lg:order-none flex justify-center items-center col-span-3 md:col-span-2">
+            <div class="md:max-w-sm lg:max-w-none lg:h-full lg:px-0 flex justify-center">
+              <img
+                loading="lazy"
+                class="object-cover h-60 w-full md:w-80 md:h-60 lg:h-full lg:w-full"
+                style="color:transparent"
+                src="/andalucia.webp"
+                alt="andalucia"
+              />
+            </div>
+          </div>
+          <div class="mx-auto max-w-xl lg:mx-0 lg:max-w-none lg:py-16 col-span-3 lg:px-10 p-4 flex flex-col justify-center h-full overflow-y-auto max-h-[60vh] lg:max-h-none">
+            <div class="p-6 flex flex-col justify-center h-full">
+              <div class="mt-6 flex flex-col justify-center items-center lg:items-center text-center">
+                <p class="max-w-2xl mb-4 text-2xl t font-bold tracking-tight leading-none md:text-3xl text-white italic m-auto">
+                  {i18n.ABOUT.HERO_1}
+                </p>
+              </div>
+              <div class="mt-6 flex flex-col justify-center items-center lg:items-center text-center">
+                <p class="max-w-2xl text-xl text-white italic m-auto">
+                  {i18n.ABOUT.HERO_1_1}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="m-auto grid lg:grid w-full lg:grid-flow-col-dense lg:grid-cols-3 lg:gap-0 bg-center bg-no-repeat bg-[url('/bg_montaraz.webp')] bg-cover">
+          <div class="mx-auto max-w-xl lg:mx-0 lg:max-w-none lg:py-16 lg:px-10 p-4 flex flex-col justify-center h-full col-start-1 col-span-1">
+            <div class="p-6 flex flex-col justify-center h-full">
+              <div class="mt-6 flex flex-col justify-center items-center text-center">
+                <p class="max-w-2xl mb-4 text-2xl t font-bold tracking-tight leading-none md:text-3xl text-white italic m-auto">
+                  {i18n.ABOUT.HERO_5}
+                </p>
+              </div>
+              <div class="mt-6 flex flex-col justify-center items-center lg:items-center text-center">
+                <p class="max-w-2xl text-xl text-white italic m-auto">
+                  {i18n.ABOUT.HERO_5_1}
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="sm:mt-2 lg:mt-0 justify-center items-center lg:col-start-2 col-span-3 md:col-span-2">
+            <div class="w-full md:max-w-sm lg:max-w-none lg:h-full lg:px-0 justify-center">
+              <img
+                loading="lazy"
+                class="object-cover w-full h-60 sm:w-full sm:h-48 md:w-80 md:h-60 lg:h-full lg:w-full"
+                style="color:transparent"
+                src="/local-experts-guides.webp"
+                alt="guias"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="m-auto grid lg:grid w-full lg:grid-flow-col-dense lg:grid-cols-3 lg:gap-0 bg-center bg-no-repeat bg-[url('/bg_montaraz.webp')] bg-cover">
+          <div class="sm:mt-2 lg:mt-0 lg:order-none flex justify-center items-center col-span-3 md:col-span-2">
+            <div class="relative w-full md:max-w-sm lg:max-w-none lg:h-full lg:px-0 flex justify-center">
+              <img
+                loading="lazy"
+                class="object-cover w-full h-60 sm:w-full sm:h-48 md:w-80 md:h-60 lg:h-full lg:w-full"
+                style="color:transparent"
+                src="/small-groups.webp"
+                alt="small groups"
+              />
+            </div>
+          </div>
+          <div class="mx-auto max-w-xl lg:mx-0 lg:max-w-none lg:py-16 col-span-3 lg:px-10 p-4 flex flex-col justify-center h-full">
+            <div class="p-6 flex flex-col justify-center h-full">
+              <div class="mt-6 flex flex-col justify-center items-center lg:items-center text-center">
+                <p class="max-w-2xl mb-4 text-2xl t font-bold tracking-tight leading-none md:text-3xl text-white italic m-auto">
+                  {i18n.ABOUT.HERO_7}
+                </p>
+              </div>
+              <div class="mt-6 flex flex-col justify-center items-center lg:items-center text-center">
+                <p class="max-w-2xl text-xl text-white italic m-auto">
+                  {i18n.ABOUT.HERO_7_1}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="m-auto grid lg:grid w-full lg:grid-flow-col-dense lg:gap-0 bg-center bg-no-repeat bg-[url('/bg_montaraz.webp')] bg-cover rounded-2xl mt-8">
+          <div class="mx-auto max-w-xl lg:mx-0 lg:max-w-none lg:py-16 lg:px-10 p-4 flex flex-col justify-center h-full">
+            <div class="p-6 flex flex-col justify-center h-full">
+              <div class="mt-6 flex flex-col justify-center items-center lg:items-center text-center">
+                <p class="max-w-2xl mb-4 text-2xl t font-bold tracking-tight leading-none md:text-3xl text-white italic m-auto">
+                  {i18n.ABOUT.HERO_2}
+                </p>
+              </div>
+              <div class="mt-6 flex flex-col justify-center items-center lg:items-center text-center">
+                <p class="max-w-2xl text-xl text-white italic m-auto">
+                  {i18n.ABOUT.HERO_2_1}
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="mx-auto max-w-xl lg:mx-0 lg:max-w-none lg:py-16 lg:px-10 p-4 flex flex-col justify-center h-full">
+            <div class="p-6 flex flex-col justify-center h-full">
+              <div class="mt-6 flex flex-col justify-center items-center lg:items-center text-center">
+                <p class="max-w-2xl mb-4 text-2xl t font-bold tracking-tight leading-none md:text-3xl text-white italic m-auto">
+                  {i18n.ABOUT.HERO_4}
+                </p>
+              </div>
+              <div class="mt-6 flex flex-col justify-center items-center lg:items-center text-center">
+                <p class="max-w-2xl text-xl text-white italic m-auto">
+                  {i18n.ABOUT.HERO_4_1}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="w-full">
+        <section
+          class="pt-16 md:pt-24"
+          aria-labelledby="home-experiences-title">
+          <CardHome />
+        </section>
+
+        <section
+          class="relative mt-16 overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#f7f4ed] via-[#f9faf7] to-[#e6eee8] py-10 md:mt-24 md:py-14"
+          aria-labelledby="exclusive-trips-title">
+          <div
+            class="pointer-events-none absolute -right-20 top-0 h-64 w-64 rounded-full bg-[#b8d3c0]/40 blur-3xl"
+            aria-hidden="true"></div>
+          <div class="relative text-center">
+            <h2
+              id="exclusive-trips-title"
+              class="text-3xl font-bold tracking-tight text-[#263e30] md:text-5xl">
+              {i18n.HOME_NEW_TOURS}
+            </h2>
+            <span
+              class="mx-auto mt-5 block h-1 w-16 rounded-full bg-[#ff5e00]"
+              aria-hidden="true"></span>
+          </div>
+          <div class="relative mt-3 md:mt-5">
+            <InfiniteCarousel items={ROADBIKEPRODUCTS} speed={30} />
+          </div>
+        </section>
+
+        <section class="mt-16 flex w-full justify-center md:mt-24">
+          <NewFaq title="What our clients<br />said about us?" faqs={faqs} />
+        </section>
+      </div>
     </div>
   </main>
 </Layout>
