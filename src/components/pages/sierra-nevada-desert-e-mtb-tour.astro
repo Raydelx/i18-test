@@ -6,7 +6,7 @@ import { getLangFromUrl, useTranslatedPath } from "../../i18n/utils";
 
 const lang = getLangFromUrl(Astro.url);
 const translatePath = useTranslatedPath(lang);
-const image = "/cycle-tour/montainbike/sierra-nevada-desert/snd-product.webp";
+const image = "/sierra-nevada-desert-experience/desert-6.webp";
 const content = {
   en: {
     back: "Nature & Adventure",
@@ -18,7 +18,7 @@ const content = {
       "Discover one of Granada's most extraordinary landscapes on a private mountain e-bike adventure. Explore the spectacular Gorafe Badlands, ride along ancient trails and discover the remarkable geological formations of the Granada Geopark.",
       "A unique outdoor experience combining adventure, nature and breathtaking landscapes, accompanied by a professional local guide.",
     ],
-    galleryTitle: "The desert tour in pictures",
+    galleryTitle: "Gallery",
     galleryLabel: "Sierra Nevada desert tour photo carousel",
     previousPhoto: "Previous photo",
     nextPhoto: "Next photo",
@@ -29,7 +29,6 @@ const content = {
       "A group of mountain bikers taking a break",
       "A group of cyclists with their mountain bikes",
       "Cyclists riding towards snow-covered mountains",
-      "A photographer overlooking a mountainous landscape",
     ],
     itineraryTitle: "Day trip itinerary",
     itinerary: [
@@ -63,14 +62,15 @@ const content = {
       "Mountain e-bike.",
       "Transfers to and from your hotel.",
       "Snack and water during the activity.",
+      "Outdoors Picnic.",
       "Helmet and cycling equipment.",
     ],
-    extras: "Meals, drinks and other additional services can be arranged depending on the selected package.",
+    extras: "Additional services can be arranged depending on the selected package.",
     infoTitle: "Tour information",
     info: [
       { label: "Location", value: "Gorafe Badlands, Granada Geopark." },
       { label: "Languages", value: "English / Spanish / Dutch / French" },
-      { label: "Duration", value: "Approximately 8 hours" },
+      { label: "Duration", value: "Approximately 7 hours" },
       { label: "Private transfer", value: "Available for groups of 2 to 7 people" },
       { label: "Group size", value: "Minimum 2 participants" },
       { label: "Distance", value: "45 km" },
@@ -89,7 +89,7 @@ const content = {
       "Ontdek een van de meest bijzondere landschappen van Granada tijdens een privéavontuur op een elektrische mountainbike. Verken de spectaculaire badlands van Gorafe, fiets over oude paden en ontdek de bijzondere geologische formaties van het Geopark van Granada.",
       "Een unieke buitenervaring vol avontuur, natuur en adembenemende landschappen, onder begeleiding van een professionele lokale gids.",
     ],
-    galleryTitle: "De woestijntocht in beeld",
+    galleryTitle: "Galerij",
     galleryLabel: "Fotocarrousel van de Sierra Nevada woestijntocht",
     previousPhoto: "Vorige foto",
     nextPhoto: "Volgende foto",
@@ -100,7 +100,6 @@ const content = {
       "Een groep mountainbikers tijdens een pauze",
       "Een groep fietsers met hun mountainbikes",
       "Fietsers op weg naar besneeuwde bergen",
-      "Een fotograaf kijkt uit over een berglandschap",
     ],
     itineraryTitle: "Programma van de dag",
     itinerary: [
@@ -134,14 +133,15 @@ const content = {
       "Elektrische mountainbike.",
       "Transfers van en naar je hotel.",
       "Een hapje en water tijdens de activiteit.",
+      "Picknick in de natuur.",
       "Helm en fietsuitrusting.",
     ],
-    extras: "Maaltijden, dranken en andere aanvullende diensten kunnen worden geregeld afhankelijk van het gekozen arrangement.",
+    extras: "Aanvullende diensten kunnen worden geregeld afhankelijk van het gekozen arrangement.",
     infoTitle: "Praktische informatie",
     info: [
       { label: "Locatie", value: "Badlands van Gorafe, Geopark van Granada." },
       { label: "Talen", value: "Engels / Spaans / Nederlands / Frans" },
-      { label: "Duur", value: "Ongeveer 8 uur" },
+      { label: "Duur", value: "Ongeveer 7 uur" },
       { label: "Privétransfer", value: "Beschikbaar voor groepen van 2 tot 7 personen" },
       { label: "Groepsgrootte", value: "Minimaal 2 deelnemers" },
       { label: "Afstand", value: "45 km" },
@@ -151,7 +151,7 @@ const content = {
     ],
   },
 }[lang];
-const photos = [4, 1, 2, 3, 5, 6, 7].map((number, index) => ({
+const photos = [4, 1, 2, 3, 5, 6].map((number, index) => ({
   src: `/sierra-nevada-desert-experience/desert-${number}.webp`,
   alt: content.photoAlts[index],
 }));

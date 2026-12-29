@@ -1,0 +1,297 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import BookButton from "../book-button.astro";
+import ExperiencePhotoCarousel from "../experience-photo-carousel.astro";
+import { getLangFromUrl, useTranslatedPath } from "../../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const translatePath = useTranslatedPath(lang);
+const image = "/gorafe-desert-4x4/product.jpg";
+const content = {
+  en: {
+    back: "Nature & Adventure",
+    location: "Gorafe, Granada UNESCO Global Geopark, Andalusia",
+    title: "Gorafe Desert 4x4 Adventure & Local Tasting",
+    subtitle: "Explore the Badlands of Granada UNESCO Global Geopark",
+    imageAlt: "The desert landscape of the Gorafe Badlands",
+    galleryTitle: "Gallery",
+    galleryLabel: "Gorafe Desert 4x4 photo carousel",
+    previousPhoto: "Previous photo",
+    nextPhoto: "Next photo",
+    photoAlts: [
+      "The 4x4 vehicle and a woman overlooking the Gorafe Badlands",
+      "The dry cliffs of the Gorafe Badlands",
+      "Rock formations and ravines in the Gorafe Desert",
+      "Panoramic view over the Gorafe landscape",
+      "The badlands seen from a mountain viewpoint",
+      "A panoramic view of the dry valleys of Gorafe",
+      "Visitors and a 4x4 vehicle in the Gorafe Badlands",
+      "A 4x4 vehicle overlooking the Gorafe landscape",
+    ],
+    intro: [
+      "Discover one of the most extraordinary landscapes in Andalusia on a private 4x4 adventure through the Gorafe Desert, in the heart of the Granada UNESCO Global Geopark.",
+      "Departing from Granada, this experience takes you into a spectacular semi-desert environment of deep ravines, winding gullies, dramatic cliffs and colourful geological formations shaped by millions of years of erosion.",
+      "Accompanied by a local guide, explore the heart of the Gorafe Badlands by 4x4, stopping at carefully selected viewpoints and places of geological and archaeological interest. Discover the area's remarkable landscape, learn about its prehistoric heritage and enjoy a different perspective on one of Granada's most fascinating territories.",
+      "After the adventure, return to El Atochal Orígenes, a traditional rural cave-house complex in Gorafe, for a relaxed local tasting experience featuring regional wine, beer and selected local products.",
+      "A private day trip combining nature, geology, history and gastronomy, away from the usual tourist routes.",
+    ],
+    privateTitle: "Private tours for individuals and small groups",
+    privateText: "All visits are exclusively private and personalised. Groups are never combined with other visitors.",
+    itineraryTitle: "Day Trip Itinerary",
+    itinerary: [
+      {
+        title: "1. Pick-up in Granada & Journey to Gorafe",
+        paragraphs: [
+          "Your experience begins with a pick-up at your hotel or an agreed meeting point in Granada.",
+          "Approximately 1 hour and 15 minutes towards Gorafe.",
+          "Upon arrival at the local base, you will change vehicles and get ready for your private 4x4 adventure.",
+        ],
+      },
+      {
+        title: "2. Explore the Gorafe Desert by 4x4",
+        paragraphs: [
+          "Set off with a local guide to discover the heart of the Gorafe Desert and its spectacular badlands.",
+          "During the approximately 2–3-hour excursion, visit several selected locations, including panoramic viewpoints, geological formations and areas of archaeological interest.",
+        ],
+        bullets: [
+          "The impressive geological formations and erosion patterns that shape the desert.",
+          "Spectacular viewpoints overlooking the Gorafe Badlands.",
+          "The prehistoric heritage of the area, including its remarkable megalithic landscape and dolmens.",
+          "The natural environment and geological history of the Granada UNESCO Global Geopark.",
+        ],
+        closing: "Water and binoculars are provided to help you enjoy the experience and observe the landscape in greater detail.",
+      },
+      {
+        title: "3. Local Tasting at El Atochal Orígenes & Return to Granada",
+        paragraphs: [
+          "Return to El Atochal Orígenes, a traditional rural cave-house complex in Gorafe.",
+          "Relax and enjoy a selection of regional products in a welcoming atmosphere, accompanied by local wine, regional beer and a tasting of traditional local specialities.",
+          "For those looking to enjoy an even more special experience, an outdoor picnic can also be arranged as an optional extra, allowing you to savour local flavours surrounded by the spectacular landscapes of Gorafe.",
+          "After the tasting, your driver will take you back to Granada, with an estimated journey time of 1 hour and 15 minutes.",
+        ],
+      },
+    ],
+    infoTitle: "Tour Information",
+    info: [
+      { label: "Location", value: "Gorafe Desert, Granada UNESCO Global Geopark, Andalusia." },
+      { label: "Departure point", value: "Hotel pick-up or agreed meeting point in Granada." },
+      { label: "Duration", value: "Approximately 6 hours, including transfers from Granada, the 4x4 excursion and local tasting." },
+      { label: "Activity type", value: "Private guided 4x4 excursion and local gastronomic experience." },
+      { label: "Group size", value: "Up to 4 participants per 4x4 vehicle." },
+      { label: "Larger groups", value: "Additional vehicle available on request, subject to availability and an additional cost." },
+      { label: "Season", value: "Available throughout the year, except during the summer months due to high temperatures." },
+      { label: "Languages", value: "English / Spanish" },
+      { label: "4x4 excursion", value: "Approximately 2–3 hours, including several stops at viewpoints and places of geological and archaeological interest." },
+      { label: "Gastronomic experience", value: "Regional wine, beer and a selection of local products at El Atochal Orígenes." },
+      { label: "Optional experience", value: "Outdoor picnic surrounded by the Gorafe landscape." },
+    ],
+    requirementsTitle: "Participation Requirements",
+    requirements: [
+      "Suitable for adults and children who meet the vehicle's safety requirements.",
+      "No previous 4x4 driving experience is required. The vehicle is driven by a local professional guide.",
+      "Participants should be comfortable travelling on uneven and off-road terrain.",
+      "Comfortable clothing is recommended.",
+      "Sun protection, sunglasses and a hat are recommended, particularly during warmer months.",
+      "Please inform us in advance of any mobility limitations, dietary requirements or food allergies.",
+      "Child safety seats are not currently provided. Children requiring an approved child restraint must travel with an appropriate compatible seat arranged in advance. Please contact us before booking.",
+    ],
+    includedTitle: "What's Included",
+    included: [
+      "Private pick-up and drop-off in Granada.",
+      "Transport from Granada to Gorafe and return.",
+      "Private 4x4 excursion through the Gorafe Desert.",
+      "Local professional 4x4 guide.",
+      "Interpretative and educational explanations about the geology, landscape and archaeological heritage.",
+      "Several stops at selected viewpoints and places of interest.",
+      "Water during the 4x4 excursion.",
+      "Binoculars for landscape observation.",
+      "Local tasting at El Atochal Orígenes.",
+      "Regional wine and beer.",
+      "Selection of local gastronomic products.",
+    ],
+    optionalTitle: "Optional Extras",
+    optional: [
+      "Outdoor picnic experience.",
+      "Additional 4x4 vehicle for larger groups, subject to availability and an additional cost.",
+    ],
+  },
+  nl: {
+    back: "Natuur & Avontuur",
+    location: "Gorafe, UNESCO Global Geopark Granada, Andalusië",
+    title: "4x4-avontuur in de Gorafewoestijn & lokale proeverij",
+    subtitle: "Verken de badlands van het UNESCO Global Geopark Granada",
+    imageAlt: "Het woestijnlandschap van de Gorafebadlands",
+    galleryTitle: "Galerij",
+    galleryLabel: "Fotocarrousel van de 4x4-avontuur in de Gorafewoestijn",
+    previousPhoto: "Vorige foto",
+    nextPhoto: "Volgende foto",
+    photoAlts: [
+      "Het 4x4-voertuig en een vrouw boven de Gorafebadlands",
+      "De droge kliffen van de Gorafebadlands",
+      "Rotsformaties en ravijnen in de Gorafewoestijn",
+      "Panoramisch uitzicht over het landschap van Gorafe",
+      "De badlands vanaf een berguitzichtpunt",
+      "Een panoramisch uitzicht over de droge valleien van Gorafe",
+      "Bezoekers en een 4x4-voertuig in de Gorafebadlands",
+      "Een 4x4-voertuig boven het landschap van Gorafe",
+    ],
+    intro: [
+      "Ontdek een van de bijzonderste landschappen van Andalusië tijdens een privéavontuur per 4x4 door de Gorafewoestijn, in het hart van het UNESCO Global Geopark Granada.",
+      "Vertrekkend vanuit Granada brengt deze ervaring je naar een spectaculaire semiwoestijnomgeving met diepe ravijnen, kronkelende geulen, imposante kliffen en kleurrijke geologische formaties die miljoenen jaren erosie ondergingen.",
+      "Onder begeleiding van een lokale gids ontdek je het hart van de Gorafebadlands per 4x4, met stops bij zorgvuldig geselecteerde uitzichtpunten en plaatsen van geologisch en archeologisch belang.",
+      "Na het avontuur keer je terug naar El Atochal Orígenes, een traditioneel landelijk grotwoningencomplex in Gorafe, voor een ontspannen lokale proeverij met streekwijn, bier en geselecteerde lokale producten.",
+      "Een privé daguitstap die natuur, geologie, geschiedenis en gastronomie combineert, buiten de gebruikelijke toeristische routes.",
+    ],
+    privateTitle: "Privétours voor individuen en kleine groepen",
+    privateText: "Alle bezoeken zijn uitsluitend privé en persoonlijk. Groepen worden nooit gecombineerd met andere bezoekers.",
+    itineraryTitle: "Dagprogramma",
+    itinerary: [
+      { title: "1. Ophalen in Granada & reis naar Gorafe", paragraphs: ["We halen je op bij je hotel of een afgesproken ontmoetingspunt in Granada.", "Ongeveer 1 uur en 15 minuten naar Gorafe.", "Bij aankomst op de lokale basis wissel je van voertuig en maak je je klaar voor het privéavontuur per 4x4."] },
+      { title: "2. Ontdek de Gorafewoestijn per 4x4", paragraphs: ["Vertrek met een lokale gids om het hart van de Gorafewoestijn en de spectaculaire badlands te ontdekken.", "Tijdens de excursie van ongeveer 2 tot 3 uur bezoek je verschillende geselecteerde locaties, waaronder panoramische uitzichtpunten, geologische formaties en gebieden van archeologisch belang."], bullets: ["De indrukwekkende geologische formaties en erosiepatronen.", "Spectaculaire uitzichtpunten over de Gorafebadlands.", "Het prehistorische erfgoed, waaronder het megalithische landschap en hunebedden.", "De natuurlijke omgeving en geologische geschiedenis van het UNESCO Global Geopark Granada."], closing: "Water en verrekijkers worden verstrekt." },
+      { title: "3. Lokale proeverij bij El Atochal Orígenes & terug naar Granada", paragraphs: ["Keer terug naar El Atochal Orígenes, een traditioneel landelijk grotwoningencomplex in Gorafe.", "Ontspan en geniet van een selectie regionale producten, lokale wijn, streekbier en traditionele specialiteiten.", "Een buitenpicknick kan op aanvraag als optionele extra worden geregeld.", "Na de proeverij brengt je chauffeur je terug naar Granada, ongeveer 1 uur en 15 minuten."] },
+    ],
+    infoTitle: "Praktische informatie",
+    info: [
+      { label: "Locatie", value: "Gorafewoestijn, UNESCO Global Geopark Granada, Andalusië." },
+      { label: "Vertrekpunt", value: "Ophalen bij het hotel of een afgesproken ontmoetingspunt in Granada." },
+      { label: "Duur", value: "Ongeveer 6 uur, inclusief transfers, 4x4-excursie en lokale proeverij." },
+      { label: "Activiteit", value: "Privé 4x4-excursie met gids en lokale gastronomische ervaring." },
+      { label: "Groepsgrootte", value: "Tot 4 deelnemers per 4x4-voertuig." },
+      { label: "Grotere groepen", value: "Extra voertuig op aanvraag, afhankelijk van beschikbaarheid en tegen meerprijs." },
+      { label: "Seizoen", value: "Het hele jaar door beschikbaar, behalve in de zomer vanwege hoge temperaturen." },
+      { label: "Talen", value: "Engels / Spaans" },
+    ],
+    requirementsTitle: "Deelnamevoorwaarden",
+    requirements: [
+      "Geschikt voor volwassenen en kinderen die voldoen aan de veiligheidsvoorwaarden van het voertuig.",
+      "Geen eerdere ervaring met 4x4-rijden vereist.",
+      "Deelnemers moeten comfortabel rijden over ongelijke en onverharde wegen.",
+      "Draag comfortabele kleding.",
+      "Zonbescherming, een zonnebril en een hoed worden aanbevolen.",
+      "Geef mobiliteitsproblemen, dieetwensen of voedselallergieën vooraf door.",
+      "Kinderzitjes worden niet verstrekt. Breng zelf een geschikte goedgekeurde zitverhoger mee.",
+    ],
+    includedTitle: "Wat is inbegrepen",
+    included: [
+      "Privé ophalen en afzetten in Granada.",
+      "Vervoer van Granada naar Gorafe en terug.",
+      "Privé 4x4-excursie door de Gorafewoestijn.",
+      "Professionele lokale 4x4-gids.",
+      "Uitleg over geologie, landschap en archeologisch erfgoed.",
+      "Stops bij geselecteerde uitzichtpunten.",
+      "Water tijdens de excursie.",
+      "Verrekijkers.",
+      "Lokale proeverij bij El Atochal Orígenes.",
+      "Regionale wijn en bier.",
+      "Selectie lokale gastronomische producten.",
+    ],
+    optionalTitle: "Optionele extra's",
+    optional: ["Buitenpicknick.", "Extra 4x4-voertuig voor grotere groepen."],
+  },
+}[lang];
+const photos = [
+  "DSF0335.jpg",
+  "DSF0314.jpg",
+  "DSF0253.jpg",
+  "DSF0092.jpg",
+  "DSF0186.jpg",
+  "DSF0203.jpg",
+  "DSF0055.jpg",
+  "DSF0139.jpg",
+].map((name, index) => ({
+  src: `/gorafe-desert-4x4/${name}`,
+  alt: content.photoAlts[index],
+}));
+---
+
+<Layout title={content.title} description={content.subtitle} image={image} imageAlt={content.imageAlt}>
+  <main>
+    <section class="relative isolate flex min-h-[460px] items-end overflow-hidden bg-[#263e30] text-white md:min-h-[560px]">
+      <img src={image} alt={content.imageAlt} class="absolute inset-0 -z-20 h-full w-full object-cover" />
+      <div class="absolute inset-0 -z-10 bg-gradient-to-t from-[#17271d]/95 via-[#17271d]/65 to-[#17271d]/20"></div>
+      <div class="mx-auto w-full max-w-screen-xl px-5 pb-12 pt-20 md:pb-16">
+        <a href={translatePath("private-experiences-andalusia/nature-adventure")} class="inline-block text-sm font-bold text-white underline underline-offset-4 hover:text-[#ffc7a6]">← {content.back}</a>
+        <p class="mt-10 text-sm font-bold uppercase tracking-[0.18em] text-[#ffd0b5]">{content.location}</p>
+        <h1 class="mt-4 max-w-4xl text-4xl font-bold leading-tight md:text-6xl">{content.title}</h1>
+        <p class="mt-4 max-w-3xl text-xl leading-relaxed md:text-2xl">{content.subtitle}</p>
+      </div>
+    </section>
+
+    <div class="mx-auto max-w-screen-xl px-5 py-12 md:py-20">
+      <div class="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-16">
+        <div class="min-w-0">
+          <section aria-label={content.title}>
+            <div class="space-y-4 text-lg leading-relaxed text-neutral-700">
+              {content.intro.map((paragraph) => <p>{paragraph}</p>)}
+            </div>
+          </section>
+
+          <ExperiencePhotoCarousel
+            id="gorafe-gallery"
+            title={content.galleryTitle}
+            galleryLabel={content.galleryLabel}
+            previousPhoto={content.previousPhoto}
+            nextPhoto={content.nextPhoto}
+            photos={photos}
+          />
+
+          <section class="mt-14 rounded-3xl bg-[#eef3ed] p-6 md:p-10" aria-labelledby="gorafe-private-title">
+            <h2 id="gorafe-private-title" class="text-2xl font-bold text-[#263e30]">{content.privateTitle}</h2>
+            <p class="mt-3 leading-relaxed text-neutral-700">{content.privateText}</p>
+          </section>
+
+          <section class="mt-14 md:mt-20" aria-labelledby="gorafe-itinerary-title">
+            <h2 id="gorafe-itinerary-title" class="text-3xl font-bold text-[#263e30]">{content.itineraryTitle}</h2>
+            <ol class="mt-8 space-y-8">
+              {content.itinerary.map((step, index) => (
+                <li class="flex gap-5">
+                  <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#3c5546] font-bold text-white">{index + 1}</span>
+                  <div>
+                    <h3 class="pt-1 text-xl font-bold text-[#263e30]">{step.title}</h3>
+                    <div class="mt-3 space-y-3 leading-relaxed text-neutral-700">
+                      {step.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+                      {"bullets" in step && (
+                        <ul class="list-disc space-y-2 pl-5">
+                          {step.bullets.map((item) => <li>{item}</li>)}
+                        </ul>
+                      )}
+                      {"closing" in step && <p>{step.closing}</p>}
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <section class="mt-14" aria-labelledby="gorafe-requirements-title">
+            <h2 id="gorafe-requirements-title" class="text-2xl font-bold text-[#263e30]">{content.requirementsTitle}</h2>
+            <ul class="mt-5 list-disc space-y-3 pl-5 leading-relaxed text-neutral-700">
+              {content.requirements.map((item) => <li>{item}</li>)}
+            </ul>
+          </section>
+        </div>
+
+        <aside class="rounded-3xl border border-[#3c5546]/10 bg-[#f7f8f5] p-6 shadow-lg shadow-[#3c5546]/10 md:p-8 lg:sticky lg:top-6">
+          <h2 class="text-2xl font-bold text-[#263e30]">{content.infoTitle}</h2>
+          <dl class="mt-6 space-y-4">
+            {content.info.map((item) => (
+              <div class="border-b border-[#3c5546]/15 pb-4">
+                <dt class="text-sm font-bold text-[#3c5546]">{item.label}</dt>
+                <dd class="mt-1 text-neutral-700">{item.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <h2 class="mt-7 text-xl font-bold text-[#263e30]">{content.includedTitle}</h2>
+          <ul class="mt-4 space-y-3 text-neutral-700">
+            {content.included.map((item) => <li class="flex gap-3"><span class="font-bold text-[#ff5e00]" aria-hidden="true">✓</span><span>{item}</span></li>)}
+          </ul>
+          <h2 class="mt-7 text-xl font-bold text-[#263e30]">{content.optionalTitle}</h2>
+          <ul class="mt-4 space-y-3 text-neutral-700">
+            {content.optional.map((item) => <li class="flex gap-3"><span class="font-bold text-[#ff5e00]" aria-hidden="true">✓</span><span>{item}</span></li>)}
+          </ul>
+          <div class="mt-8"><BookButton /></div>
+        </aside>
+      </div>
+    </div>
+  </main>
+</Layout>

@@ -1,0 +1,228 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import BookButton from "../book-button.astro";
+import { getLangFromUrl, useTranslatedPath } from "../../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const translatePath = useTranslatedPath(lang);
+const image = "/discover-the-alpujarras/portal.jpeg";
+const content = {
+  en: {
+    back: "Nature & Adventure",
+    location: "Alpujarras, Sierra Nevada",
+    title: "Discover the Alpujarras",
+    subtitle: "Whitewashed villages, culture and local flavours.",
+    imageAlt: "A village and church in the mountains of the Alpujarras",
+    overviewTitle: "Explore mountain trails, traditional villages and the authentic culture of the Alpujarras",
+    intro: [
+      "The Alpujarras, nestled on the southern slopes of Sierra Nevada, offer a unique landscape where nature, traditional architecture and rural customs remain an important part of everyday life.",
+      "Discover its walking trails, whitewashed villages, mountain scenery and local gastronomy through an experience that combines nature, culture and local traditions.",
+    ],
+    itineraryTitle: "Day trip itinerary",
+    itinerary: [
+      { title: "Hotel pick-up and transfer", text: "Pick-up at your hotel or an agreed meeting point in Granada, followed by a transfer to the Alpujarras (approximately 1 hour 30 minutes)." },
+      { title: "A cultural walk through La Taha", text: "Discover the heart of the Alpujarras on a hiking route of approximately 9 km through La Taha, an area of small villages, ancient paths, traditional irrigation channels and landscapes that preserve the essence of rural Alpujarran life. Explore its traditional architecture, cultural heritage and hidden corners while enjoying the peaceful mountain surroundings." },
+      { title: "Discovering the Poqueira Gorge", text: "Continue towards one of the most iconic landscapes of the Alpujarras: the Poqueira Gorge, surrounded by whitewashed villages and spectacular views of Sierra Nevada." },
+      { title: "Tasting local products in Pampaneira", text: "Enjoy a gastronomic stop in Pampaneira, one of the most emblematic villages in the area, with a selection of traditional local products and some of the most characteristic flavours of the Alpujarras." },
+      { title: "Free time in Pampaneira", text: "Take some time to stroll through the village, explore its artisan shops, buy local products or simply relax and enjoy a drink on a terrace." },
+      { title: "Return transfer", text: "After a day discovering the landscapes, culture and gastronomy of the Alpujarras, transfer back to Granada." },
+    ],
+    privateTitle: "Private tour",
+    privateSubtitle: "Private tours for individuals and small groups",
+    privateText: "All visits are exclusively private and personalised. Groups are never combined with other visitors.",
+    requirementsTitle: "Participation requirements",
+    requirements: [
+      { title: "Personal responsibility", text: "Participants are responsible for their own health, physical condition and any pre-existing medical conditions." },
+      { title: "Physical fitness", text: "A basic level of physical fitness is required." },
+      { title: "Clothing and what to bring", text: "Comfortable sportswear and suitable walking shoes are recommended. Bring sun protection and extra snacks. Optionally, you may bring a change of clothes and footwear for after the walk." },
+      { title: "Suitability", text: "The activity can be adapted to different ages and fitness levels, making it an ideal experience to enjoy with the family." },
+    ],
+    optionalTitle: "Optional: Alpujarras Relaxed",
+    optionalSubtitle: "Pampaneira: tradition and gastronomy",
+    optionalText: [
+      "Explore the streets of Pampaneira, one of the most iconic villages in the Poqueira Gorge. Discover its traditional architecture, artisan shops and distinctive atmosphere.",
+      "Enjoy a tasting of local products, an opportunity to discover the gastronomy and traditional flavours of the Alpujarras.",
+    ],
+    optionalActivitiesTitle: "Make the most of your experience",
+    optionalActivitiesIntro: "The day can be complemented with visits and activities tailored to each visitor's interests:",
+    optionalActivities: [
+      "Visit to the Lanjarón Honey Museum.",
+      "Visit to a traditional ham-drying facility in Trevélez.",
+      "Visit to a traditional Alpujarran house.",
+      "Free time to stroll around, shop for local products or enjoy a drink on a terrace.",
+    ],
+    infoTitle: "Tour information",
+    info: [
+      { label: "Activity", value: "Cultural hiking experience – approximately 3 hours." },
+      { label: "Difficulty", value: "Easy." },
+      { label: "Location", value: "The Alpujarras." },
+      { label: "Group size", value: "2 to 7 people." },
+      { label: "Duration", value: "8–10 hours." },
+      { label: "Distance", value: "9 km." },
+      { label: "Season", value: "Spring, autumn and winter." },
+    ],
+    includedTitle: "What's included?",
+    included: [
+      "Public liability and assistance insurance.",
+      "Professional guide.",
+      "A gastronomic stop in Pampaneira.",
+      "Small backpack.",
+      "Transfers to and from the hotel.",
+    ],
+  },
+  nl: {
+    back: "Natuur & Avontuur",
+    location: "Alpujarras, Sierra Nevada",
+    title: "Ontdek de Alpujarras",
+    subtitle: "Witgekalkte dorpen, cultuur en lokale smaken.",
+    imageAlt: "Een dorp en kerk in de bergen van de Alpujarras",
+    overviewTitle: "Verken bergpaden, traditionele dorpen en de authentieke cultuur van de Alpujarras",
+    intro: [
+      "De Alpujarras liggen op de zuidelijke hellingen van de Sierra Nevada en bieden een uniek landschap waar natuur, traditionele architectuur en landelijke gebruiken een belangrijk onderdeel van het dagelijks leven zijn.",
+      "Ontdek wandelpaden, witgekalkte dorpen, berglandschappen en lokale gastronomie tijdens een ervaring die natuur, cultuur en lokale tradities combineert.",
+    ],
+    itineraryTitle: "Programma van de dag",
+    itinerary: [
+      { title: "Ophalen bij het hotel en transfer", text: "We halen je op bij je hotel of een afgesproken ontmoetingspunt in Granada en brengen je naar de Alpujarras (ongeveer 1 uur en 30 minuten)." },
+      { title: "Een culturele wandeling door La Taha", text: "Ontdek het hart van de Alpujarras tijdens een wandelroute van ongeveer 9 km door La Taha, een gebied met kleine dorpen, oude paden, traditionele irrigatiekanalen en landschappen die het landelijke leven in de Alpujarras weerspiegelen. Ontdek traditionele architectuur, cultureel erfgoed en verborgen plekjes in de rustige bergomgeving." },
+      { title: "De Poqueirakloof ontdekken", text: "We vervolgen de tocht naar een van de bekendste landschappen van de Alpujarras: de Poqueirakloof, omringd door witgekalkte dorpen en met spectaculaire uitzichten op de Sierra Nevada." },
+      { title: "Lokale producten proeven in Pampaneira", text: "Geniet van een gastronomische stop in Pampaneira, een van de bekendste dorpen van de streek, met een selectie traditionele lokale producten en karakteristieke smaken van de Alpujarras." },
+      { title: "Vrije tijd in Pampaneira", text: "Wandel door het dorp, bezoek ambachtelijke winkels, koop lokale producten of ontspan met een drankje op een terras." },
+      { title: "Terugtransfer", text: "Na een dag vol landschappen, cultuur en gastronomie van de Alpujarras brengen we je terug naar Granada." },
+    ],
+    privateTitle: "Privétour",
+    privateSubtitle: "Privétours voor individuen en kleine groepen",
+    privateText: "Alle bezoeken zijn uitsluitend privé en persoonlijk. Groepen worden nooit gecombineerd met andere bezoekers.",
+    requirementsTitle: "Deelnamevoorwaarden",
+    requirements: [
+      { title: "Persoonlijke verantwoordelijkheid", text: "Deelnemers zijn zelf verantwoordelijk voor hun gezondheid, lichamelijke conditie en eventuele bestaande medische aandoeningen." },
+      { title: "Lichamelijke conditie", text: "Een basisconditie is vereist." },
+      { title: "Kleding en wat mee te nemen", text: "Comfortabele sportkleding en geschikte wandelschoenen worden aanbevolen. Neem zonbescherming en extra snacks mee. Eventueel kun je schone kleding en schoenen voor na de wandeling meenemen." },
+      { title: "Geschiktheid", text: "De activiteit kan worden aangepast aan verschillende leeftijden en conditieniveaus en is daardoor geschikt voor het hele gezin." },
+    ],
+    optionalTitle: "Optioneel: Alpujarras Relaxed",
+    optionalSubtitle: "Pampaneira: traditie en gastronomie",
+    optionalText: [
+      "Verken de straten van Pampaneira, een van de bekendste dorpen in de Poqueirakloof. Ontdek de traditionele architectuur, ambachtelijke winkels en bijzondere sfeer.",
+      "Proef lokale producten en maak kennis met de gastronomie en traditionele smaken van de Alpujarras.",
+    ],
+    optionalActivitiesTitle: "Haal het meeste uit je ervaring",
+    optionalActivitiesIntro: "De dag kan worden aangevuld met bezoeken en activiteiten die aansluiten bij de interesses van de bezoekers:",
+    optionalActivities: [
+      "Bezoek aan het honingmuseum van Lanjarón.",
+      "Bezoek aan een traditionele hamdrogerij in Trevélez.",
+      "Bezoek aan een traditioneel huis in de Alpujarras.",
+      "Vrije tijd om rond te wandelen, lokale producten te kopen of op een terras van een drankje te genieten.",
+    ],
+    infoTitle: "Praktische informatie",
+    info: [
+      { label: "Activiteit", value: "Culturele wandelervaring – ongeveer 3 uur." },
+      { label: "Moeilijkheid", value: "Eenvoudig." },
+      { label: "Locatie", value: "De Alpujarras." },
+      { label: "Groepsgrootte", value: "2 tot 7 personen." },
+      { label: "Duur", value: "8–10 uur." },
+      { label: "Afstand", value: "9 km." },
+      { label: "Seizoen", value: "Lente, herfst en winter." },
+    ],
+    includedTitle: "Wat is inbegrepen?",
+    included: [
+      "Aansprakelijkheids- en bijstandsverzekering.",
+      "Professionele gids.",
+      "Een gastronomische stop in Pampaneira.",
+      "Kleine rugzak.",
+      "Transfers van en naar het hotel.",
+    ],
+  },
+}[lang];
+---
+
+<Layout title={content.title} description={content.subtitle} image={image} imageAlt={content.imageAlt}>
+  <main>
+    <section class="relative isolate flex min-h-[460px] items-end overflow-hidden bg-[#263e30] text-white md:min-h-[560px]">
+      <img src={image} alt={content.imageAlt} class="absolute inset-0 -z-20 h-full w-full object-cover" />
+      <div class="absolute inset-0 -z-10 bg-gradient-to-t from-[#17271d]/95 via-[#17271d]/65 to-[#17271d]/20"></div>
+      <div class="mx-auto w-full max-w-screen-xl px-5 pb-12 pt-20 md:pb-16">
+        <a href={translatePath("private-experiences-andalusia/nature-adventure")} class="inline-block text-sm font-bold text-white underline underline-offset-4 hover:text-[#ffc7a6]">← {content.back}</a>
+        <p class="mt-10 text-sm font-bold uppercase tracking-[0.18em] text-[#ffd0b5]">{content.location}</p>
+        <h1 class="mt-4 max-w-4xl text-4xl font-bold leading-tight md:text-6xl">{content.title}</h1>
+        <p class="mt-4 max-w-3xl text-xl leading-relaxed md:text-2xl">{content.subtitle}</p>
+      </div>
+    </section>
+
+    <div class="mx-auto max-w-screen-xl px-5 py-12 md:py-20">
+      <div class="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-16">
+        <div class="min-w-0">
+          <section aria-labelledby="alpujarras-overview-title">
+            <h2 id="alpujarras-overview-title" class="text-3xl font-bold text-[#263e30]">{content.overviewTitle}</h2>
+            <div class="mt-5 space-y-4 text-lg leading-relaxed text-neutral-700">
+              {content.intro.map((paragraph) => <p>{paragraph}</p>)}
+            </div>
+          </section>
+
+          <section class="mt-14 md:mt-20" aria-labelledby="alpujarras-itinerary-title">
+            <h2 id="alpujarras-itinerary-title" class="text-3xl font-bold text-[#263e30]">{content.itineraryTitle}</h2>
+            <ol class="mt-8 space-y-8">
+              {content.itinerary.map((step, index) => (
+                <li class="flex gap-5">
+                  <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#3c5546] font-bold text-white">{index + 1}</span>
+                  <div>
+                    <h3 class="pt-1 text-xl font-bold text-[#263e30]">{step.title}</h3>
+                    <p class="mt-3 leading-relaxed text-neutral-700">{step.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <section class="mt-14 rounded-3xl bg-[#eef3ed] p-6 md:p-10" aria-labelledby="alpujarras-private-title">
+            <h2 id="alpujarras-private-title" class="text-2xl font-bold text-[#263e30]">{content.privateTitle}</h2>
+            <h3 class="mt-4 text-xl font-bold text-[#263e30]">{content.privateSubtitle}</h3>
+            <p class="mt-3 leading-relaxed text-neutral-700">{content.privateText}</p>
+          </section>
+
+          <section class="mt-14" aria-labelledby="alpujarras-requirements-title">
+            <h2 id="alpujarras-requirements-title" class="text-2xl font-bold text-[#263e30]">{content.requirementsTitle}</h2>
+            <div class="mt-5 space-y-5">
+              {content.requirements.map((item) => (
+                <div>
+                  <h3 class="text-xl font-bold text-[#263e30]">{item.title}</h3>
+                  <p class="mt-2 leading-relaxed text-neutral-700">{item.text}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section class="mt-14 rounded-3xl bg-[#eef3ed] p-6 md:p-10" aria-labelledby="alpujarras-optional-title">
+            <h2 id="alpujarras-optional-title" class="text-2xl font-bold text-[#263e30]">{content.optionalTitle}</h2>
+            <h3 class="mt-5 text-xl font-bold text-[#263e30]">{content.optionalSubtitle}</h3>
+            <div class="mt-3 space-y-4 leading-relaxed text-neutral-700">
+              {content.optionalText.map((paragraph) => <p>{paragraph}</p>)}
+            </div>
+            <h3 class="mt-7 text-xl font-bold text-[#263e30]">{content.optionalActivitiesTitle}</h3>
+            <p class="mt-3 leading-relaxed text-neutral-700">{content.optionalActivitiesIntro}</p>
+            <ul class="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-neutral-700">
+              {content.optionalActivities.map((item) => <li>{item}</li>)}
+            </ul>
+          </section>
+        </div>
+
+        <aside class="rounded-3xl border border-[#3c5546]/10 bg-[#f7f8f5] p-6 shadow-lg shadow-[#3c5546]/10 md:p-8 lg:sticky lg:top-6">
+          <h2 class="text-2xl font-bold text-[#263e30]">{content.infoTitle}</h2>
+          <dl class="mt-6 space-y-4">
+            {content.info.map((item) => (
+              <div class="border-b border-[#3c5546]/15 pb-4">
+                <dt class="text-sm font-bold text-[#3c5546]">{item.label}</dt>
+                <dd class="mt-1 text-neutral-700">{item.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <h2 class="mt-7 text-xl font-bold text-[#263e30]">{content.includedTitle}</h2>
+          <ul class="mt-4 space-y-3 text-neutral-700">
+            {content.included.map((item) => <li class="flex gap-3"><span class="font-bold text-[#ff5e00]" aria-hidden="true">✓</span><span>{item}</span></li>)}
+          </ul>
+          <div class="mt-8"><BookButton /></div>
+        </aside>
+      </div>
+    </div>
+  </main>
+</Layout>

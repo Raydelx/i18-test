@@ -8,46 +8,84 @@ interface Props {
   photos: { src: string; alt: string }[];
 }
 
-const { id, title, galleryLabel, previousPhoto, nextPhoto, photos } = Astro.props;
+const { id, title, galleryLabel, previousPhoto, nextPhoto, photos } =
+  Astro.props;
 const titleId = `${id}-title`;
 const photosId = `${id}-photos`;
 ---
 
 <section class="mt-14 md:mt-20" aria-labelledby={titleId} data-photo-gallery>
   <div class="flex items-center justify-between gap-4">
-    <h2 id={titleId} class="text-3xl font-bold text-[#263e30]">{title}</h2>
+    <h2 id={titleId} class="text-3xl font-bold text-[#263e30]">
+      {title}
+    </h2>
     <div class="flex shrink-0 gap-2" data-gallery-controls hidden>
-      <button type="button" data-previous aria-label={previousPhoto} aria-controls={photosId} class="flex h-11 w-11 items-center justify-center rounded-full bg-[#3c5546] text-xl text-white hover:bg-[#304538] disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff5e00]">←</button>
-      <button type="button" data-next aria-label={nextPhoto} aria-controls={photosId} class="flex h-11 w-11 items-center justify-center rounded-full bg-[#3c5546] text-xl text-white hover:bg-[#304538] disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff5e00]">→</button>
+      <button
+        type="button"
+        data-previous
+        aria-label={previousPhoto}
+        aria-controls={photosId}
+        class="flex h-11 w-11 items-center justify-center rounded-full bg-[#3c5546] text-xl text-white hover:bg-[#304538] disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff5e00]">
+        ←
+      </button>
+      <button
+        type="button"
+        data-next
+        aria-label={nextPhoto}
+        aria-controls={photosId}
+        class="flex h-11 w-11 items-center justify-center rounded-full bg-[#3c5546] text-xl text-white hover:bg-[#304538] disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff5e00]">
+        →
+      </button>
     </div>
   </div>
-  <div id={photosId} data-gallery-track class="mt-6 flex snap-x snap-mandatory overflow-x-auto rounded-2xl bg-[#e7ece7] motion-safe:scroll-smooth focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff5e00]" tabindex="0" role="region" aria-label={galleryLabel}>
+  <div
+    id={photosId}
+    data-gallery-track
+    class="mt-6 flex snap-x snap-mandatory overflow-x-auto rounded-2xl bg-[#e7ece7] motion-safe:scroll-smooth focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff5e00]"
+    tabindex="0"
+    role="region"
+    aria-label={galleryLabel}>
     {photos.map((photo) => (
       <div class="aspect-[3/2] w-full shrink-0 snap-start">
-        <img src={photo.src} alt={photo.alt} loading="lazy" class="h-full w-full object-contain" />
+        <img
+          src={photo.src}
+          alt={photo.alt}
+          loading="lazy"
+          class="h-full w-full object-contain"
+        />
       </div>
     ))}
   </div>
 </section>
 
 <script>
-  document.querySelectorAll<HTMLElement>("[data-photo-gallery]").forEach((gallery) => {
-    const track = gallery.querySelector<HTMLElement>("[data-gallery-track]");
-    const controls = gallery.querySelector<HTMLElement>("[data-gallery-controls]");
-    const previous = gallery.querySelector<HTMLButtonElement>("[data-previous]");
-    const next = gallery.querySelector<HTMLButtonElement>("[data-next]");
-    if (!track || !controls || !previous || !next) return;
+  document
+    .querySelectorAll<HTMLElement>("[data-photo-gallery]")
+    .forEach((gallery) => {
+      const track = gallery.querySelector<HTMLElement>("[data-gallery-track]");
+      const controls = gallery.querySelector<HTMLElement>(
+        "[data-gallery-controls]",
+      );
+      const previous =
+        gallery.querySelector<HTMLButtonElement>("[data-previous]");
+      const next = gallery.querySelector<HTMLButtonElement>("[data-next]");
+      if (!track || !controls || !previous || !next) return;
 
-    const updateControls = () => {
-      previous.disabled = track.scrollLeft <= 1;
-      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
-    };
+      const updateControls = () => {
+        previous.disabled = track.scrollLeft <= 1;
+        next.disabled =
+          track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+      };
 
-    previous.addEventListener("click", () => track.scrollBy({ left: -track.clientWidth }));
-    next.addEventListener("click", () => track.scrollBy({ left: track.clientWidth }));
-    track.addEventListener("scroll", updateControls, { passive: true });
-    window.addEventListener("resize", updateControls);
-    updateControls();
-    controls.hidden = false;
-  });
+      previous.addEventListener("click", () =>
+        track.scrollBy({ left: -track.clientWidth }),
+      );
+      next.addEventListener("click", () =>
+        track.scrollBy({ left: track.clientWidth }),
+      );
+      track.addEventListener("scroll", updateControls, { passive: true });
+      window.addEventListener("resize", updateControls);
+      updateControls();
+      controls.hidden = false;
+    });
 </script>

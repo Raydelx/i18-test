@@ -6,12 +6,12 @@ export const categories = [
       en: "Explore the landscapes of Andalusia.",
       nl: "Ontdek de landschappen van Andalusië.",
     },
-    image: "/cycle-tour/montainbike/sierra-nevada-desert/snd-product.webp",
+    image: "/gorafe-desert-4x4/portal.jpg",
     experiences: [
       {
         title: { en: "Sierra Nevada Desert E-MTB Tour", nl: "Sierra Nevada Woestijntocht per E-MTB" },
         description: { en: "Wild Landscapes & Desert Scenery", nl: "Wilde landschappen en woestijngezichten" },
-        image: "/cycle-tour/montainbike/sierra-nevada-desert/snd-product.webp",
+        image: "/sierra-nevada-desert-experience/desert-6.webp",
         path: "private-experiences-andalusia/nature-adventure/sierra-nevada-desert-e-mtb-tour",
       },
       {
@@ -29,12 +29,13 @@ export const categories = [
         path: "private-experiences-andalusia/nature-adventure/hot-air-balloon-experience",
       },
       {
-        title: { en: "Gorafe 4x4 Desert Adventure", nl: "4x4-woestijnavontuur in Gorafe" },
+        title: { en: "Gorafe Desert 4x4 Adventure & Local Tasting", nl: "4x4-avontuur in de Gorafewoestijn & lokale proeverij" },
         description: {
-          en: "Explore remote desert landscapes and enjoy a picnic surrounded by nature",
-          nl: "Verken afgelegen woestijnlandschappen en geniet van een picknick midden in de natuur",
+          en: "Explore the Badlands of Granada UNESCO Global Geopark",
+          nl: "Verken de badlands van het Unesco Global Geopark Granada",
         },
-        image: "/cycle-tour/leisure-cycling/coast-to-cabo-de-gata/gorafe-desert.webp",
+        image: "/gorafe-desert-4x4/product.jpg",
+        path: "private-experiences-andalusia/nature-adventure/gorafe-desert-4x4-adventure-local-tasting",
       },
       {
         title: { en: "Sierra Nevada Snow Experience", nl: "Sneeuwervaring in de Sierra Nevada" },
@@ -42,8 +43,17 @@ export const categories = [
           en: "Enjoy the mountains in winter, with all the logistics taken care of",
           nl: "Geniet van de bergen in de winter, terwijl wij alle logistiek verzorgen",
         },
-        image: "/sierra-nevada-snow-experience/snow-exp-1.jpg",
+        image: "/sierra-nevada-snow-experience/snow-exp-2.jpg",
         path: "private-experiences-andalusia/nature-adventure/sierra-nevada-snow-experience",
+      },
+      {
+        title: { en: "Discover the Alpujarras", nl: "Ontdek de Alpujarras" },
+        description: {
+          en: "Whitewashed villages, culture and local flavours.",
+          nl: "Witgekalkte dorpen, cultuur en lokale smaken.",
+        },
+        image: "/discover-the-alpujarras/producto.jpeg",
+        path: "private-experiences-andalusia/nature-adventure/discover-the-alpujarras",
       },
     ],
   },
@@ -55,16 +65,7 @@ export const categories = [
       nl: "Ontdek de tradities en verhalen van Andalusië.",
     },
     image: "/hiking-and-trekking/trekking-alpujarras/ta-product.webp",
-    experiences: [
-      {
-        title: { en: "Alpujarras", nl: "Alpujarras" },
-        description: {
-          en: "Explore mountain trails, traditional villages and the authentic culture of the Alpujarras",
-          nl: "Verken bergpaden, traditionele dorpen en de authentieke cultuur van de Alpujarras",
-        },
-        image: "/hiking-and-trekking/trekking-alpujarras/ta-product.webp",
-      },
-    ],
+    experiences: [],
   },
   {
     slug: "taste-traditions",
@@ -73,7 +74,7 @@ export const categories = [
       en: "Experience the flavours of Andalusia.",
       nl: "Proef de smaken van Andalusië.",
     },
-    image: "/blogs/destinations/the-province-of-granada/dpog-1.webp",
+    image: "/blogs/destinations/the-province-of-granada/dpog-1.jpeg",
     experiences: [
       {
         title: { en: "Olive Oil Experience", nl: "Olijfolie-ervaring" },
@@ -81,7 +82,7 @@ export const categories = [
           en: "A Visit to a Family-Run Olive Mill",
           nl: "Een bezoek aan een olijfoliemolen van een familiebedrijf",
         },
-        image: "/blogs/destinations/the-province-of-granada/dpog-1.webp",
+        image: "/blogs/destinations/the-province-of-granada/dpog-2.jpeg",
         path: "private-experiences-andalusia/taste-traditions/olive-oil-experience",
       },
     ],
