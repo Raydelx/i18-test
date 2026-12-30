@@ -11,19 +11,17 @@ const content = {
   en: {
     back: "Taste & Traditions",
     location: "Sierra Nevada Natural Park",
-    hero: "Discover the secrets of Andalusian olive oil",
     title: "Olive Oil Experience – A Taste of Andalusian Tradition",
-    intro:
-      "Discover the world of extra virgin olive oil through a family-run mill, traditional olive groves and a guided tasting at the foothills of Sierra Nevada.",
+    subtitle: "Discover the secrets of Andalusian olive oil",
     imageAlt: "Andalusian landscape near Granada",
-    overviewTitle:
+    intro: [
+      "Discover the world of extra virgin olive oil through a family-run mill, traditional olive groves and a guided tasting at the foothills of Sierra Nevada.",
       "An experience among olive trees, tradition and flavour, at the foothills of Sierra Nevada.",
-    overview: [
       "Visit a family-run olive oil mill surrounded by nature, just a few kilometres from Granada, and discover the fascinating world of extra virgin olive oil.",
       "Learn about olive-growing culture, the olive oil production process and its secrets, guided by a family who have dedicated generations to cultivating the land and producing olive oil with its own distinctive identity.",
       "An encounter with the traditions, landscapes and flavours of Andalusia.",
     ],
-    galleryTitle: "The olive oil experience in pictures",
+    galleryTitle: "Gallery",
     galleryLabel: "Olive oil experience photo carousel",
     previousPhoto: "Previous photo",
     nextPhoto: "Next photo",
@@ -83,6 +81,7 @@ const content = {
       "Chocolates",
       "Drinks (wine, beer, juices and soft drinks)",
     ],
+    optionalTitle: "Optional Extras",
     includedTitle: "What's Included",
     included: [
       "Private transportation with comfortable vehicle",
@@ -93,31 +92,29 @@ const content = {
     infoTitle: "Tour information",
     info: [
       { label: "Location", value: "Dílar, Granada – Sierra Nevada" },
-      { label: "Languages", value: "English / Spanish" },
       { label: "Duration", value: "Approximately 3 hours" },
+      { label: "Group size", value: "Minimum 2 participants" },
       {
         label: "Private transfer",
         value: "Available for groups of 2 to 7 people",
       },
-      { label: "Group size", value: "Minimum 2 participants" },
+      { label: "Languages", value: "English / Spanish" },
     ],
   },
   nl: {
     back: "Smaak & Tradities",
     location: "Natuurpark Sierra Nevada",
-    hero: "Ontdek de geheimen van Andalusische olijfolie",
     title: "Olijfolie-ervaring – Proef de Andalusische traditie",
-    intro:
-      "Ontdek de wereld van extra vierge olijfolie tijdens een bezoek aan een familiebedrijf, traditionele olijfgaarden en een begeleide proeverij aan de voet van de Sierra Nevada.",
+    subtitle: "Ontdek de geheimen van Andalusische olijfolie",
     imageAlt: "Andalusisch landschap bij Granada",
-    overviewTitle:
+    intro: [
+      "Ontdek de wereld van extra vierge olijfolie tijdens een bezoek aan een familiebedrijf, traditionele olijfgaarden en een begeleide proeverij aan de voet van de Sierra Nevada.",
       "Een ervaring tussen olijfbomen, traditie en smaak, aan de voet van de Sierra Nevada.",
-    overview: [
       "Bezoek een olijfoliemolen van een familiebedrijf, midden in de natuur en op enkele kilometers van Granada, en ontdek de fascinerende wereld van extra vierge olijfolie.",
       "Leer over de olijventeelt, het productieproces en de geheimen ervan, onder begeleiding van een familie die zich al generaties lang wijdt aan het bewerken van het land en het produceren van olijfolie met een eigen karakter.",
       "Een kennismaking met de tradities, landschappen en smaken van Andalusië.",
     ],
-    galleryTitle: "De olijfolie-ervaring in beeld",
+    galleryTitle: "Galerij",
     galleryLabel: "Fotocarrousel van de olijfolie-ervaring",
     previousPhoto: "Vorige foto",
     nextPhoto: "Volgende foto",
@@ -177,6 +174,7 @@ const content = {
       "Chocolade",
       "Dranken (wijn, bier, vruchtensappen en frisdrank)",
     ],
+    optionalTitle: "Optionele extra's",
     includedTitle: "Wat is inbegrepen",
     included: [
       "Privévervoer in een comfortabel voertuig",
@@ -187,13 +185,13 @@ const content = {
     infoTitle: "Praktische informatie",
     info: [
       { label: "Locatie", value: "Dílar, Granada – Sierra Nevada" },
-      { label: "Talen", value: "Engels / Spaans" },
       { label: "Duur", value: "Ongeveer 3 uur" },
+      { label: "Groepsgrootte", value: "Minimaal 2 deelnemers" },
       {
         label: "Privétransfer",
         value: "Beschikbaar voor groepen van 2 tot 7 personen",
       },
-      { label: "Groepsgrootte", value: "Minimaal 2 deelnemers" },
+      { label: "Talen", value: "Engels / Spaans" },
     ],
   },
 }[lang];
@@ -205,7 +203,7 @@ const photos = [5, 1, 2, 3, 4].map((number, index) => ({
 
 <Layout
   title={content.title}
-  description={content.intro}
+  description={content.intro[0]}
   image={image}
   imageAlt={content.imageAlt}>
   <main>
@@ -226,29 +224,20 @@ const photos = [5, 1, 2, 3, 4].map((number, index) => ({
           {content.location}
         </p>
         <h1 class="mt-4 max-w-4xl text-4xl font-bold leading-tight md:text-6xl">
-          {content.hero}
+          {content.title}
         </h1>
+        <p class="mt-4 max-w-3xl text-xl leading-relaxed md:text-2xl">
+          {content.subtitle}
+        </p>
       </div>
     </section>
 
     <div class="mx-auto max-w-screen-xl px-5 py-12 md:py-20">
       <div class="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-16">
         <div class="min-w-0">
-          <section aria-labelledby="experience-title">
-            <h2
-              id="experience-title"
-              class="text-3xl font-bold leading-tight text-[#263e30] md:text-4xl">
-              {content.title}
-            </h2>
-            <p class="mt-6 text-xl leading-relaxed text-[#3c5546]">
-              {content.intro}
-            </p>
-            <div class="mt-10 h-1 w-16 rounded-full bg-[#ff5e00]"></div>
-            <h3 class="mt-8 text-2xl font-bold leading-snug text-[#263e30]">
-              {content.overviewTitle}
-            </h3>
-            <div class="mt-5 space-y-4 leading-relaxed text-neutral-700">
-              {content.overview.map((paragraph) => (
+          <section aria-label={content.title}>
+            <div class="space-y-4 text-lg leading-relaxed text-neutral-700">
+              {content.intro.map((paragraph) => (
                 <p>{paragraph}</p>
               ))}
             </div>
@@ -262,6 +251,19 @@ const photos = [5, 1, 2, 3, 4].map((number, index) => ({
             nextPhoto={content.nextPhoto}
             photos={photos}
           />
+
+          <section
+            class="mt-14 rounded-3xl bg-[#eef3ed] p-6 md:p-10"
+            aria-labelledby="private-visits-title">
+            <h2
+              id="private-visits-title"
+              class="text-2xl font-bold text-[#263e30]">
+              {content.privateTitle}
+            </h2>
+            <p class="mt-3 leading-relaxed text-neutral-700">
+              {content.privateText}
+            </p>
+          </section>
 
           <section class="mt-14 md:mt-20" aria-labelledby="itinerary-title">
             <h2 id="itinerary-title" class="text-3xl font-bold text-[#263e30]">
@@ -288,36 +290,12 @@ const photos = [5, 1, 2, 3, 4].map((number, index) => ({
             </ol>
           </section>
 
-          <section
-            class="mt-14 rounded-3xl bg-[#eef3ed] p-6 md:mt-20 md:p-10"
-            aria-labelledby="private-visits-title">
-            <h2
-              id="private-visits-title"
-              class="text-2xl font-bold text-[#263e30]">
-              {content.privateTitle}
-            </h2>
-            <p class="mt-4 leading-relaxed text-neutral-700">
-              {content.privateText}
-            </p>
-            <h3 class="mt-7 text-xl font-bold text-[#263e30]">
+          <section class="mt-14" aria-labelledby="availability-title">
+            <h2 id="availability-title" class="text-2xl font-bold text-[#263e30]">
               {content.availabilityTitle}
-            </h3>
-            <ul class="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-neutral-700">
-              {content.availability.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
-          </section>
-
-          <section class="mt-14" aria-labelledby="tapas-title">
-            <h2 id="tapas-title" class="text-2xl font-bold text-[#263e30]">
-              {content.tapasTitle}
             </h2>
-            <p class="mt-4 leading-relaxed text-neutral-700">
-              {content.tapasText}
-            </p>
-            <ul class="mt-4 grid list-disc gap-x-8 gap-y-2 pl-5 text-neutral-700 sm:grid-cols-2">
-              {content.tapas.map((item) => (
+            <ul class="mt-5 list-disc space-y-3 pl-5 leading-relaxed text-neutral-700">
+              {content.availability.map((item) => (
                 <li>{item}</li>
               ))}
             </ul>
@@ -339,6 +317,21 @@ const photos = [5, 1, 2, 3, 4].map((number, index) => ({
           </h2>
           <ul class="mt-4 space-y-3 text-neutral-700">
             {content.included.map((item) => (
+              <li class="flex gap-3">
+                <span class="font-bold text-[#ff5e00]" aria-hidden="true">
+                  ✓
+                </span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <h2 class="mt-7 text-xl font-bold text-[#263e30]">
+            {content.optionalTitle}
+          </h2>
+          <h3 class="mt-4 font-bold text-[#3c5546]">{content.tapasTitle}</h3>
+          <p class="mt-2 leading-relaxed text-neutral-700">{content.tapasText}</p>
+          <ul class="mt-4 space-y-3 text-neutral-700">
+            {content.tapas.map((item) => (
               <li class="flex gap-3">
                 <span class="font-bold text-[#ff5e00]" aria-hidden="true">
                   ✓

@@ -25,7 +25,7 @@ export const categories = [
           en: "Discover the extraordinary landscapes of Gorafe from the sky",
           nl: "Ontdek de buitengewone landschappen van Gorafe vanuit de lucht",
         },
-        image: "/hot-air-balloon-experience/balloon-4.jpg",
+        image: "/hot-air-balloon-experience/balloon-miniature.webp",
         path: "private-experiences-andalusia/nature-adventure/hot-air-balloon-experience",
       },
       {
@@ -34,7 +34,7 @@ export const categories = [
           en: "Explore the Badlands of Granada UNESCO Global Geopark",
           nl: "Verken de badlands van het Unesco Global Geopark Granada",
         },
-        image: "/gorafe-desert-4x4/product.jpg",
+        image: "/gorafe-desert-4x4/gorafe-hero.webp",
         path: "private-experiences-andalusia/nature-adventure/gorafe-desert-4x4-adventure-local-tasting",
       },
       {
@@ -84,6 +84,15 @@ export const categories = [
         },
         image: "/blogs/destinations/the-province-of-granada/dpog-2.jpeg",
         path: "private-experiences-andalusia/taste-traditions/olive-oil-experience",
+      },
+      {
+        title: { en: "A Fine Dining Experience at Cauce Restaurant", nl: "Een fine-dining-ervaring bij restaurant Cauce" },
+        description: {
+          en: "A memorable taste of Granada, where gastronomy, history and culture come together.",
+          nl: "Een gedenkwaardige smaak van Granada, waar gastronomie, geschiedenis en cultuur samenkomen.",
+        },
+        image: "/cauce-restaurant-experience/cauce-miniature.webp",
+        path: "private-experiences-andalusia/taste-traditions/cauce-restaurant-experience",
       },
     ],
   },

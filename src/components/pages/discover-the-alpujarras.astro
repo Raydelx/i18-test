@@ -1,6 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import BookButton from "../book-button.astro";
+import ExperiencePhotoCarousel from "../experience-photo-carousel.astro";
 import { getLangFromUrl, useTranslatedPath } from "../../i18n/utils";
 
 const lang = getLangFromUrl(Astro.url);
@@ -13,7 +14,14 @@ const content = {
     title: "Discover the Alpujarras",
     subtitle: "Whitewashed villages, culture and local flavours.",
     imageAlt: "A village and church in the mountains of the Alpujarras",
-    overviewTitle: "Explore mountain trails, traditional villages and the authentic culture of the Alpujarras",
+    galleryTitle: "Gallery",
+    galleryLabel: "Discover the Alpujarras photo carousel",
+    previousPhoto: "Previous photo",
+    nextPhoto: "Next photo",
+    photoAlts: [
+      "A village and church in the mountains of the Alpujarras",
+      "Whitewashed houses with flower-filled balconies in an Alpujarran village",
+    ],
     intro: [
       "The Alpujarras, nestled on the southern slopes of Sierra Nevada, offer a unique landscape where nature, traditional architecture and rural customs remain an important part of everyday life.",
       "Discover its walking trails, whitewashed villages, mountain scenery and local gastronomy through an experience that combines nature, culture and local traditions.",
@@ -27,8 +35,7 @@ const content = {
       { title: "Free time in Pampaneira", text: "Take some time to stroll through the village, explore its artisan shops, buy local products or simply relax and enjoy a drink on a terrace." },
       { title: "Return transfer", text: "After a day discovering the landscapes, culture and gastronomy of the Alpujarras, transfer back to Granada." },
     ],
-    privateTitle: "Private tour",
-    privateSubtitle: "Private tours for individuals and small groups",
+    privateTitle: "Private tours for individuals and small groups",
     privateText: "All visits are exclusively private and personalised. Groups are never combined with other visitors.",
     requirementsTitle: "Participation requirements",
     requirements: [
@@ -53,13 +60,13 @@ const content = {
     ],
     infoTitle: "Tour information",
     info: [
-      { label: "Activity", value: "Cultural hiking experience – approximately 3 hours." },
-      { label: "Difficulty", value: "Easy." },
       { label: "Location", value: "The Alpujarras." },
-      { label: "Group size", value: "2 to 7 people." },
       { label: "Duration", value: "8–10 hours." },
-      { label: "Distance", value: "9 km." },
+      { label: "Activity", value: "Cultural hiking experience." },
+      { label: "Group size", value: "2 to 7 people." },
       { label: "Season", value: "Spring, autumn and winter." },
+      { label: "Difficulty", value: "Easy." },
+      { label: "Distance", value: "9 km." },
     ],
     includedTitle: "What's included?",
     included: [
@@ -76,7 +83,14 @@ const content = {
     title: "Ontdek de Alpujarras",
     subtitle: "Witgekalkte dorpen, cultuur en lokale smaken.",
     imageAlt: "Een dorp en kerk in de bergen van de Alpujarras",
-    overviewTitle: "Verken bergpaden, traditionele dorpen en de authentieke cultuur van de Alpujarras",
+    galleryTitle: "Galerij",
+    galleryLabel: "Fotocarrousel van Ontdek de Alpujarras",
+    previousPhoto: "Vorige foto",
+    nextPhoto: "Volgende foto",
+    photoAlts: [
+      "Een dorp en kerk in de bergen van de Alpujarras",
+      "Witgekalkte huizen met bloembalkons in een dorp in de Alpujarras",
+    ],
     intro: [
       "De Alpujarras liggen op de zuidelijke hellingen van de Sierra Nevada en bieden een uniek landschap waar natuur, traditionele architectuur en landelijke gebruiken een belangrijk onderdeel van het dagelijks leven zijn.",
       "Ontdek wandelpaden, witgekalkte dorpen, berglandschappen en lokale gastronomie tijdens een ervaring die natuur, cultuur en lokale tradities combineert.",
@@ -90,8 +104,7 @@ const content = {
       { title: "Vrije tijd in Pampaneira", text: "Wandel door het dorp, bezoek ambachtelijke winkels, koop lokale producten of ontspan met een drankje op een terras." },
       { title: "Terugtransfer", text: "Na een dag vol landschappen, cultuur en gastronomie van de Alpujarras brengen we je terug naar Granada." },
     ],
-    privateTitle: "Privétour",
-    privateSubtitle: "Privétours voor individuen en kleine groepen",
+    privateTitle: "Privétours voor individuen en kleine groepen",
     privateText: "Alle bezoeken zijn uitsluitend privé en persoonlijk. Groepen worden nooit gecombineerd met andere bezoekers.",
     requirementsTitle: "Deelnamevoorwaarden",
     requirements: [
@@ -116,13 +129,13 @@ const content = {
     ],
     infoTitle: "Praktische informatie",
     info: [
-      { label: "Activiteit", value: "Culturele wandelervaring – ongeveer 3 uur." },
-      { label: "Moeilijkheid", value: "Eenvoudig." },
       { label: "Locatie", value: "De Alpujarras." },
-      { label: "Groepsgrootte", value: "2 tot 7 personen." },
       { label: "Duur", value: "8–10 uur." },
-      { label: "Afstand", value: "9 km." },
+      { label: "Activiteit", value: "Culturele wandelervaring." },
+      { label: "Groepsgrootte", value: "2 tot 7 personen." },
       { label: "Seizoen", value: "Lente, herfst en winter." },
+      { label: "Moeilijkheid", value: "Eenvoudig." },
+      { label: "Afstand", value: "9 km." },
     ],
     includedTitle: "Wat is inbegrepen?",
     included: [
@@ -134,6 +147,10 @@ const content = {
     ],
   },
 }[lang];
+const photos = ["portal", "producto"].map((name, index) => ({
+  src: `/discover-the-alpujarras/${name}.jpeg`,
+  alt: content.photoAlts[index],
+}));
 ---
 
 <Layout title={content.title} description={content.subtitle} image={image} imageAlt={content.imageAlt}>
@@ -152,11 +169,24 @@ const content = {
     <div class="mx-auto max-w-screen-xl px-5 py-12 md:py-20">
       <div class="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-16">
         <div class="min-w-0">
-          <section aria-labelledby="alpujarras-overview-title">
-            <h2 id="alpujarras-overview-title" class="text-3xl font-bold text-[#263e30]">{content.overviewTitle}</h2>
-            <div class="mt-5 space-y-4 text-lg leading-relaxed text-neutral-700">
+          <section aria-label={content.title}>
+            <div class="space-y-4 text-lg leading-relaxed text-neutral-700">
               {content.intro.map((paragraph) => <p>{paragraph}</p>)}
             </div>
+          </section>
+
+          <ExperiencePhotoCarousel
+            id="alpujarras-gallery"
+            title={content.galleryTitle}
+            galleryLabel={content.galleryLabel}
+            previousPhoto={content.previousPhoto}
+            nextPhoto={content.nextPhoto}
+            photos={photos}
+          />
+
+          <section class="mt-14 rounded-3xl bg-[#eef3ed] p-6 md:p-10" aria-labelledby="alpujarras-private-title">
+            <h2 id="alpujarras-private-title" class="text-2xl font-bold text-[#263e30]">{content.privateTitle}</h2>
+            <p class="mt-3 leading-relaxed text-neutral-700">{content.privateText}</p>
           </section>
 
           <section class="mt-14 md:mt-20" aria-labelledby="alpujarras-itinerary-title">
@@ -174,22 +204,11 @@ const content = {
             </ol>
           </section>
 
-          <section class="mt-14 rounded-3xl bg-[#eef3ed] p-6 md:p-10" aria-labelledby="alpujarras-private-title">
-            <h2 id="alpujarras-private-title" class="text-2xl font-bold text-[#263e30]">{content.privateTitle}</h2>
-            <h3 class="mt-4 text-xl font-bold text-[#263e30]">{content.privateSubtitle}</h3>
-            <p class="mt-3 leading-relaxed text-neutral-700">{content.privateText}</p>
-          </section>
-
           <section class="mt-14" aria-labelledby="alpujarras-requirements-title">
             <h2 id="alpujarras-requirements-title" class="text-2xl font-bold text-[#263e30]">{content.requirementsTitle}</h2>
-            <div class="mt-5 space-y-5">
-              {content.requirements.map((item) => (
-                <div>
-                  <h3 class="text-xl font-bold text-[#263e30]">{item.title}</h3>
-                  <p class="mt-2 leading-relaxed text-neutral-700">{item.text}</p>
-                </div>
-              ))}
-            </div>
+            <ul class="mt-5 list-disc space-y-3 pl-5 leading-relaxed text-neutral-700">
+              {content.requirements.map((item) => <li><strong>{item.title}:</strong> {item.text}</li>)}
+            </ul>
           </section>
 
           <section class="mt-14 rounded-3xl bg-[#eef3ed] p-6 md:p-10" aria-labelledby="alpujarras-optional-title">

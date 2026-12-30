@@ -2,10 +2,6 @@
     
     "cycleSardiniaEs": [   
       {
-        "name": "Price",
-        "text1": "The published price is based on a group of 10 participants. The final price per person may be adjusted depending on the final group size. For groups of more than 10 participants, the price per person will be reduced for everyone, while smaller groups may result in a price increase. Please contact us for a personalised quotation based on your group size and travel dates."
-      },
-      {
         "name": "Difficulty",
         "text1": "Our e-bike tours are specially designed for recreational cyclists who enjoy discovering the region at a relaxed pace. These tours focus on enjoying the landscape, cultural heritage, and history of the area. Thanks to electric assistance, these routes are accessible to almost everyone with a basic  level of fitness. However, it's important to note that we divide the tours into three difficulty levels, based on distance and elevation gain. While the e-bike takes much of the physical effort out of cycling, longer distances or greater elevation can still make for a more challenging ride. ",
         "text2": "To participate in these cycling holidays, it’s important that you have a good basic fitness level, cycle regularly, and are comfortable shifting gears efficiently when climbing, this will greatly enhance your enjoyment on the road.",
@@ -26,7 +22,13 @@
       },
       {
         "name": "Accommodations ",
-        "text1": "For this tour, we have carefully selected Alquería de los Lentos, a charming rural hotel located in Nigüelas, approximately 15 minutes from Granada. Set in the beautiful Lecrín Valley, at the foothills of Sierra Nevada, this former 16th-century flour mill offers a peaceful retreat surrounded by gardens, olive groves and mountain scenery. With its authentic Andalusian character, welcoming atmosphere and beautiful natural setting, it is the perfect place to relax and enjoy the slower pace of life in southern Spain. We have chosen this special accommodation to offer you a more authentic experience. Please note: The hotel is located outside Granada, so independent visits to the city are not possible on cycling days. You will have the opportunity to explore Granada during your free day, when you can enjoy the city and its famous Alhambra at your own pace."
+        "text1": "Throughout your cycling holiday, you will stay in carefully selected 3- and 4-star hotels, chosen for their location, comfort and quality. In Granada, this includes your first two nights at the beginning of the tour and your final two nights, giving you time to enjoy the city both before and after your cycling adventures.",
+        "text2": "In each destination, we work with a selection of trusted hotels. This allows us to maintain a consistent standard of accommodation while remaining flexible according to the number of participants and availability at the time of booking. The final hotel allocation will be confirmed closer to departure, always ensuring the same level of comfort and service.",
+        "text3": "All accommodations include breakfast and offer a welcoming atmosphere and attentive service. Depending on the hotel, facilities may include a restaurant, bar, garden or swimming pool.",
+        "text4": "We pay particular attention to room comfort and, wherever possible, prioritise comfortable double rooms.",
+        "text5": "Room arrangements: If you are travelling with a partner, friend or family member and wish to share a room, please indicate this when making your pre-reservation so that we can arrange the appropriate room allocation.",
+        "text6": "Single travellers are not paired with other participants they do not know. A single room must therefore be booked if you are travelling alone.",
+        "text7": "Additional nights at our selected hotels can be arranged, but must be requested in advance."
       },
       {
         "name": "Transport",
@@ -37,7 +39,15 @@
       },
       {
         "name": "Flight Information ",
-        "text1": "At the start of the tour, participants arrive either at the airport or trainstation in Málaga or Granada, where a private transfer will be waiting to take them to their hotel."
+        "text1": "Easy access to Granada: Granada is well connected with direct flights from Amsterdam and London Luton. Alternatively, Málaga Airport offers a wider choice of international connections, making it easy to reach the starting point of your Andalusian adventure.",
+        "text2": "Granada Airport (GRX) is the closest airport to the tour's starting point, while Málaga Airport (AGP) offers an additional option with a wider range of international connections.",
+        "text3": "Amsterdam – Granada: Direct flights with Transavia. London Luton – Granada: Direct flights with Wizz Air UK. For guests from other UK airports, Málaga Airport is a convenient alternative.",
+        "text4": "For guests travelling from the Netherlands, Transavia operates direct flights from Amsterdam, with a flight time of approximately 2 hours 55 minutes. From the UK, Wizz Air offers direct flights from London Luton, with a flight time of approximately 2 hours 45 minutes.",
+        "text5": "Flight schedules and availability vary depending on travel dates. We recommend checking flights before booking your trip."
+      },
+      {
+        "name": "Airport pick-up",
+        "text1": "At the start of the tour, participants arrive either at the airport or train station in Málaga or Granada, where a private transfer will be waiting to take them to their hotel."
       },
       {
         "name": "Optional Activities ",

@@ -10,7 +10,7 @@ import 'swiper/css/navigation';
 import {Autoplay, Pagination, Navigation } from 'swiper/modules';
 import './style.css';
 
-export default function App({IMG}) {
+export default function App({ IMG, className = "", longSwipesRatio = 0.5 }) {
  
    return (
     <>
@@ -18,6 +18,7 @@ export default function App({IMG}) {
         slidesPerView={1}
         spaceBetween={30}
         loop={true}
+        longSwipesRatio={longSwipesRatio}
         autoplay={{
           delay: 5000,
           disableOnInteraction: false,
@@ -28,11 +29,21 @@ export default function App({IMG}) {
         }}
         navigation={true}
         modules={[Autoplay, Pagination, Navigation]}
-        className="mySwiper rounded-3xl mx-8 "
+        className={`mySwiper rounded-3xl mx-8 ${className}`}
         
       >
        {IMG.map(function(i, index) {
-          return <SwiperSlide key={index}><img className="m-auto h-[300px]  lg:h-[550px]  object-contain" src={i.src}/></SwiperSlide>;
+          return (
+            <SwiperSlide key={`${i.src}-${index}`}>
+              <img
+                className="m-auto h-[300px] lg:h-[550px] object-contain"
+                src={i.src}
+                alt={i.alt || `Product photo ${index + 1}`}
+                loading="lazy"
+                draggable={false}
+              />
+            </SwiperSlide>
+          );
         })}      
       </Swiper>
     </>

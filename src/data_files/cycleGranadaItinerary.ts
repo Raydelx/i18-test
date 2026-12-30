@@ -1,0 +1,85 @@
+export const cycleGranadaItinerary = [
+  {
+    day: 2,
+    title: "Excursion 1 – La Vega and the Mountains",
+    paragraphs: [
+      "We begin our cycling holiday with a ride through the beautiful rural landscapes of La Vega de Granada, a fertile agricultural plain stretching out around the city of Granada.",
+      "Following quiet country roads, we cycle past fields, olive groves, fruit orchards and almond trees, with the impressive peaks of the Sierra Nevada providing a spectacular backdrop. Along the way, we pass through traditional villages and discover the peaceful rhythm of everyday rural life in Andalusia.",
+      "Our ride takes us towards a beautiful lake nestled in the Natural Park of Tejeda, Almijara y Alhama, where a picnic lunch awaits in a picturesque natural setting.",
+      "For those who would like to extend their cycling adventure, there is also the possibility of continuing further into the natural park and taking on the spectacular Carretera de la Cabra (Goat Road). This scenic mountain road offers a long and memorable descent through rugged mountain landscapes towards the Mediterranean coast.",
+    ],
+    stats: { distance: "45 km", ascent: "540 m", descent: "425 m", duration: "4 hours", difficulty: "1" },
+  },
+  {
+    day: 3,
+    title: "Excursion 2 – The Gorafe Desert",
+    paragraphs: [
+      "Today we leave our hotel behind and travel towards our next destination: the extraordinary Gorafe Desert, where we will spend the night in a unique cave hotel, offering a very special way to experience this remarkable landscape.",
+      "After arriving in the area, we head to a small traditional village, where our cycling adventure begins.",
+      "Located in the heart of the Granada UNESCO Global Geopark, the Gorafe Desert is one of Andalusia's most unexpected landscapes. Vast open spaces, dramatic canyons, dry riverbeds, rugged badlands and high plateaus create an environment that feels more like another continent than southern Spain.",
+      "Our route follows quiet roads through ever-changing scenery of red and ochre-coloured cliffs, striking rock formations, deep ravines and panoramic viewpoints. Sculpted by millions of years of erosion, this spectacular landscape is often compared to the canyon country of the American Southwest and offers some of the most impressive cycling scenery in Spain.",
+      "As we ride through this remarkable environment, we also discover its rich human history. The Gorafe area is home to more than 200 dolmens, prehistoric megalithic tombs dating back over 5,000 years, making it one of Europe's most important concentrations of prehistoric monuments.",
+      "After our ride, we settle into our cave hotel, where we can relax and enjoy the unique atmosphere of this extraordinary destination.",
+      "The combination of dramatic scenery, geological wonders, ancient history and a memorable overnight stay makes today a true highlight of our cycling holiday.",
+    ],
+    stats: { distance: "60 km", ascent: "530 m", descent: "475 m", duration: "5 hours", difficulty: "2" },
+  },
+  {
+    day: 4,
+    title: "Excursion 3 – The High Alpujarras",
+    paragraphs: [
+      "Today we leave our cave hotel in Gorafe and travel towards our next destination: Las Alpujarras, one of the most beautiful and culturally distinctive regions of Andalusia. Here, we will stay in a traditional rural cortijo, surrounded by the peaceful mountain landscapes and rural atmosphere of the Alpujarras.",
+      "After a scenic drive of approximately 40 minutes, we reach Puerto de la Ragua, a mountain pass situated at an altitude of 2,000 metres on the border between the provinces of Granada and Almería. From here, we begin our spectacular cycling adventure, following a predominantly downhill route along the southern slopes of the Sierra Nevada.",
+      "Along the way, we enjoy breathtaking views over deep valleys, terraced farmland and traditional mountain villages. On clear days, the Mediterranean Sea and even the distant outline of Africa can be seen on the horizon.",
+      "Las Alpujarras is a region where time seems to stand still. Following the Reconquista, it became the last refuge of the Moriscos, the Muslim inhabitants of Spain. Their legacy remains visible today in the harmonious relationship between people and nature, reflected in the ancient irrigation channels, agricultural terraces and traditional architecture that characterise the area.",
+      "Throughout our ride, we pass through picturesque whitewashed villages of Berber influence, whose appearance evokes the landscapes of North Africa. Clinging to the mountainsides, these villages feature cubic houses with flat roofs and distinctive chimney pots, connected by narrow, winding streets that invite exploration and offer a glimpse into the region's fascinating cultural heritage.",
+      "After our cycling excursion, we arrive at our traditional cortijo, where we can relax and enjoy the peaceful surroundings of this beautiful mountain region.",
+    ],
+    stats: { distance: "65 km", ascent: "1150 m", descent: "1700 m", duration: "5 hours", difficulty: "3" },
+  },
+  {
+    day: 5,
+    title: "Excursion 4 – The High Alpujarras: Trevélez and Capileira",
+    paragraphs: [
+      "Today we continue our cycling adventure through the Alpujarras, exploring more of its spectacular mountain scenery, traditional villages and rich rural heritage.",
+      "Leaving our cortijo in the area of Bérchules, we follow scenic mountain roads towards Trevélez, one of the most famous villages in the Alpujarras. Situated at approximately 1,476 metres above sea level, Trevélez is recognised as one of the highest villages in Spain and is particularly renowned for its traditional mountain-cured ham, Jamón de Trevélez.",
+      "The village's altitude, cool mountain air and distinctive microclimate create ideal conditions for the natural curing process. For those interested, there is the opportunity to enjoy an optional visit and tasting, discovering how the famous ham is traditionally produced, from the careful salting of the meat to the long curing and maturation process in natural drying rooms.",
+      "After this gastronomic stop, we continue our ride through the beautiful landscapes of the Alpujarras, passing terraced fields, ancient irrigation channels and small whitewashed villages scattered across the mountainsides.",
+      "Our destination is Capileira, one of the most emblematic villages of the Poqueira Valley, nestled high in the southern slopes of the Sierra Nevada at approximately 1,436 metres above sea level. Together with Bubión and Pampaneira, it forms part of one of the most beautiful and culturally significant village landscapes in Andalusia.",
+      "These villages are particularly valued for their traditional Berber-influenced architecture, narrow cobbled streets, flat-roofed houses and distinctive chimneys. Their location along the steep slopes of the Poqueira Ravine creates a spectacular setting, with impressive views across the valley and towards the high peaks of the Sierra Nevada.",
+      "Here, surrounded once again by the mountains, we settle into our accommodation in Capileira and enjoy another evening in the peaceful atmosphere of the Alpujarras.",
+    ],
+    stats: { distance: "42 km", ascent: "840 m", descent: "745 m", duration: "5 hours", difficulty: "2" },
+  },
+  {
+    day: 6,
+    title: "Excursion 5 – La Costa Tropical",
+    paragraphs: [
+      "Today we leave our accommodation in the Alpujarras and travel towards our next and final destination outside Granada: the beautiful Lecrín Valley. This fertile valley, nestled between the southern slopes of the Sierra Nevada and the Mediterranean coast, will be the starting point for our final cycling adventure.",
+      "Our last day on the bike takes us on a memorable journey from the foothills of the Sierra Nevada to the shores of the Mediterranean Sea. As we cycle, the landscape gradually changes from rugged mountain scenery to lush valleys filled with citrus orchards, olive groves and almond trees.",
+      "Following scenic roads, we make our way towards the Costa Tropical, eventually reaching the picturesque coastal town of Salobreña. Here, we leave our bikes behind and enjoy one of the highlights of the tour: a relaxed lunch by the beach, with the Mediterranean Sea just a few steps away. There is also time to unwind, enjoy the seaside atmosphere and, for those who wish, take a refreshing swim.",
+      "After our time at the coast, we travel back to Granada, where we will spend our final two nights of the tour.",
+    ],
+    stats: { distance: "50 km", ascent: "450 m", descent: "1350 m", duration: "6 hours", difficulty: "2" },
+  },
+  {
+    day: 7,
+    title: "Free Day – Explore Granada at Your Own Pace",
+    paragraphs: [
+      "Today is yours to relax and discover Granada at your own pace. After several days of cycling through the diverse landscapes of the region, this is the perfect opportunity to explore one of Spain's most fascinating cities or simply take some time to unwind and enjoy its unique atmosphere.",
+      "Wander through Granada's historic centre, with its charming streets, lively squares and inviting cafés and terraces. Sample local tapas, browse the traditional markets or explore the enchanting Albaicín, the city's historic Moorish quarter, famous for its whitewashed houses, narrow winding streets and spectacular viewpoints overlooking the Alhambra and the Sierra Nevada.",
+      "A highlight of any visit to Granada is the world-famous Alhambra, the magnificent Moorish palace and fortress complex overlooking the city. Its remarkable architecture, beautiful gardens and fascinating history make it one of Spain's most treasured landmarks. Please note that entrance tickets are in very high demand and should ideally be booked several months in advance.",
+    ],
+    suggestions: [
+      "Arab Hammam: Relax in a traditional Arab bathhouse and enjoy a soothing spa experience inspired by Granada's Moorish heritage.",
+      "Flamenco Experience: Attend an authentic flamenco performance, perhaps in one of the atmospheric cave venues of the historic Sacromonte district.",
+      "Culture and Heritage: Visit some of Granada's museums, historic churches and hidden courtyards.",
+      "Local Gastronomy: Discover Granada's famous tapas culture and enjoy the city's many traditional bars and restaurants.",
+      "Olive Oil Experience: Visit a small family-run olive farm and discover the traditional process of olive oil production, from the olive groves to the final product. The visit includes an explanation of the different stages of production, followed by a tasting of locally produced olive oils.",
+    ],
+    closing: [
+      "Alternatively, simply take your time, enjoy a coffee on a sunny terrace and soak up the special atmosphere of Granada.",
+      "In the evening, we come together for an organised farewell dinner, celebrating the end of our cycling holiday and sharing memories of the wonderful landscapes, villages and experiences we have discovered throughout the week.",
+    ],
+  },
+];

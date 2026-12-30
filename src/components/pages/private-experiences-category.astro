@@ -28,12 +28,16 @@ const i18n = getI18N({ currentLocale: Astro.currentLocale });
         {
           category.experiences.map((experience) => (
             <li class="overflow-hidden rounded-2xl border border-[#3c5546]/10 bg-white shadow-md">
-              <img
-                src={experience.image}
-                alt=""
-                class="aspect-[4/3] w-full object-cover"
-                loading="lazy"
-              />
+              {experience.image ? (
+                <img
+                  src={experience.image}
+                  alt=""
+                  class="aspect-[4/3] w-full object-cover"
+                  loading="lazy"
+                />
+              ) : (
+                <div class="aspect-[4/3] w-full bg-[#e7ece7]" />
+              )}
               <div class="p-6">
                 <h2 class="text-xl font-bold text-[#3c5546]">
                   {experience.title[lang]}

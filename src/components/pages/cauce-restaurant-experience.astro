@@ -1,0 +1,264 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import BookButton from "../book-button.astro";
+import ExperiencePhotoCarousel from "../experience-photo-carousel.astro";
+import { getLangFromUrl, useTranslatedPath } from "../../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const translatePath = useTranslatedPath(lang);
+const image = "/cauce-restaurant-experience/cauce-hero.webp";
+const content = {
+  en: {
+    back: "Taste & Traditions",
+    location: "Granada – Albaicín",
+    title: "A Fine Dining Experience at Cauce Restaurant",
+    subtitle: "A memorable taste of Granada, where gastronomy, history and culture come together.",
+    imageAlt: "Cauce Restaurant in the Albaicín, Granada",
+    galleryTitle: "Gallery",
+    galleryLabel: "Cauce Restaurant photo carousel",
+    previousPhoto: "Previous photo",
+    nextPhoto: "Next photo",
+    photoAlts: [] as string[],
+    intro: [
+      "Discover the flavours of Granada through an exceptional dining experience in the heart of the historic Albaicín neighbourhood.",
+      "Step into Cauce, a distinctive restaurant where contemporary fine dining meets Granada's rich culinary heritage. Led by chef Chechu González, the kitchen draws inspiration from traditional local recipes, sauces and escabeches, reinterpreting them through a contemporary approach focused on flavour, acidity and seasonal ingredients.",
+      "Set within four historic buildings with more than eight centuries of history, Cauce offers more than a meal: it is an opportunity to discover Granada through its gastronomy, architecture and traditions.",
+      "An unforgettable culinary experience for those who appreciate fine food, local culture and exceptional settings.",
+    ],
+    privateTitle: "Private Experiences for Individuals and Small Groups",
+    privateText: [
+      "Ideal for couples, families and small groups looking to enjoy a special evening in Granada.",
+      "Reservations are subject to restaurant availability and confirmation.",
+    ],
+    availabilityLabel: "Availability",
+    availability: "Tuesday to Sunday. Closed on Mondays.",
+    itineraryTitle: "Dining Experience Itinerary",
+    itinerary: [
+      {
+        title: "Arrival at Cauce Restaurant",
+        paragraphs: ["Make your way to Cauce, located in the historic Albaicín neighbourhood of Granada. Discover a remarkable setting where centuries of history meet contemporary hospitality."],
+      },
+      {
+        title: "Discover the Setting",
+        paragraphs: ["Take in the atmosphere of this unique architectural complex, formed by four historic buildings dating from the Nasrid and Morisco periods. Restored using traditional craftsmanship, the space combines historic courtyards, gardens, stonework and the sound of flowing water."],
+      },
+      {
+        title: "A Gastronomic Journey",
+        paragraphs: ["Enjoy one of Cauce's tasting menus, created by chef Chechu González. Discover a contemporary interpretation of Granada's culinary traditions, with a particular focus on sauces, escabeches, acidity and seasonal produce."],
+      },
+      {
+        title: "Discover the Flavours of Granada",
+        paragraphs: [
+          "Much of the restaurant's produce comes from Cortijo del Alitaje, a historic agricultural estate near Granada. Additional ingredients are sourced from the surrounding region, including the mountains, the Alpujarra and the Granada coastline.",
+          "Each dish reflects the landscape, seasonal ingredients and culinary identity of the region.",
+        ],
+      },
+      {
+        title: "Wine Pairing (Optional)",
+        paragraphs: ["Enhance your dining experience with a carefully selected wine pairing. Cauce's wine selection includes Spanish and international wines, with a special focus on Andalusian wines, including traditionally aged fortified wines and high-altitude wines from Granada."],
+      },
+    ],
+    menusTitle: "The Gastronomic Experience",
+    menusIntro: "Cauce offers two tasting menus:",
+    menus: [
+      { name: "Zellige", text: "A shorter tasting menu offering an introduction to the restaurant's culinary philosophy." },
+      { name: "Cauce", text: "The longer tasting menu, offering a more extensive journey through the chef's cuisine." },
+    ],
+    menusNotes: [
+      "Both menus explore the restaurant's distinctive approach to sauces, acidity and Granada's culinary heritage.",
+      "Wine pairing options are also available for both menus.",
+    ],
+    infoTitle: "Tour Information",
+    info: [
+      { label: "Location", value: "Cauce Restaurant, Albaicín, Granada, Andalusia." },
+      { label: "Languages", value: "English / Spanish." },
+      { label: "Duration", value: "Approximately 2–3 hours (depending on the selected tasting menu and dining pace)." },
+      { label: "Experience type", value: "Restaurant dining experience." },
+      { label: "Group size", value: "Subject to restaurant availability." },
+      { label: "Dining options", value: "Zellige or Cauce tasting menu." },
+      { label: "Wine pairing", value: "Available as an optional addition." },
+      { label: "Opening hours", value: "Lunch: 13:00–16:00. Dinner: 20:00–23:00. Last seating: 14:30 and 21:30." },
+    ],
+    includedTitle: "What's Included",
+    included: [
+      "Restaurant reservation arranged by Montaraz Outdoors & Culture.",
+      "Selected tasting menu (according to the chosen package).",
+    ],
+    optionalTitle: "Optional Extras",
+    optional: "Wine pairing, additional drinks, transfers and other services can be arranged depending on the selected package.",
+  },
+  nl: {
+    back: "Smaak & Tradities",
+    location: "Granada – Albaicín",
+    title: "Een fine-dining-ervaring bij restaurant Cauce",
+    subtitle: "Een gedenkwaardige smaak van Granada, waar gastronomie, geschiedenis en cultuur samenkomen.",
+    imageAlt: "Restaurant Cauce in de Albaicín, Granada",
+    galleryTitle: "Galerij",
+    galleryLabel: "Fotocarrousel van restaurant Cauce",
+    previousPhoto: "Vorige foto",
+    nextPhoto: "Volgende foto",
+    photoAlts: [] as string[],
+    intro: [
+      "Ontdek de smaken van Granada tijdens een uitzonderlijke culinaire ervaring in het hart van de historische wijk Albaicín.",
+      "Stap binnen bij Cauce, een bijzonder restaurant waar eigentijdse fine dining samenkomt met het rijke culinaire erfgoed van Granada. Onder leiding van chef-kok Chechu González laat de keuken zich inspireren door traditionele lokale recepten, sauzen en escabeches, die op eigentijdse wijze worden geherinterpreteerd met de nadruk op smaak, zuren en seizoensproducten.",
+      "Cauce is gevestigd in vier historische gebouwen met meer dan acht eeuwen geschiedenis en biedt meer dan een maaltijd: het is een kans om Granada te ontdekken via zijn gastronomie, architectuur en tradities.",
+      "Een onvergetelijke culinaire ervaring voor wie houdt van goed eten, lokale cultuur en uitzonderlijke locaties.",
+    ],
+    privateTitle: "Privé-ervaringen voor individuen en kleine groepen",
+    privateText: [
+      "Ideaal voor koppels, gezinnen en kleine groepen die willen genieten van een bijzondere avond in Granada.",
+      "Reserveringen zijn afhankelijk van de beschikbaarheid en bevestiging van het restaurant.",
+    ],
+    availabilityLabel: "Beschikbaarheid",
+    availability: "Dinsdag tot en met zondag. Op maandag gesloten.",
+    itineraryTitle: "Verloop van de culinaire ervaring",
+    itinerary: [
+      {
+        title: "Aankomst bij restaurant Cauce",
+        paragraphs: ["Ga naar Cauce, in de historische wijk Albaicín in Granada. Ontdek een bijzondere locatie waar eeuwen geschiedenis en eigentijdse gastvrijheid samenkomen."],
+      },
+      {
+        title: "Ontdek de omgeving",
+        paragraphs: ["Proef de sfeer van dit unieke architectonische complex, bestaande uit vier historische gebouwen uit de Nasridische en Moriscaanse periode. De ruimte is met traditioneel vakmanschap gerestaureerd en combineert historische binnenplaatsen, tuinen, metselwerk en het geluid van stromend water."],
+      },
+      {
+        title: "Een gastronomische reis",
+        paragraphs: ["Geniet van een van de proeverijmenu's van Cauce, samengesteld door chef-kok Chechu González. Ontdek een eigentijdse interpretatie van de culinaire tradities van Granada, met bijzondere aandacht voor sauzen, escabeches, zuren en seizoensproducten."],
+      },
+      {
+        title: "Ontdek de smaken van Granada",
+        paragraphs: [
+          "Veel producten van het restaurant komen van Cortijo del Alitaje, een historisch landbouwbedrijf bij Granada. Andere ingrediënten komen uit de omliggende streek, waaronder de bergen, de Alpujarra en de kust van Granada.",
+          "Elk gerecht weerspiegelt het landschap, de seizoensproducten en de culinaire identiteit van de streek.",
+        ],
+      },
+      {
+        title: "Wijnarrangement (optioneel)",
+        paragraphs: ["Verrijk je diner met een zorgvuldig samengesteld wijnarrangement. De wijnselectie van Cauce omvat Spaanse en internationale wijnen, met bijzondere aandacht voor Andalusische wijnen, waaronder traditioneel gerijpte versterkte wijnen en hooggebergtewijnen uit Granada."],
+      },
+    ],
+    menusTitle: "De gastronomische ervaring",
+    menusIntro: "Cauce biedt twee proeverijmenu's:",
+    menus: [
+      { name: "Zellige", text: "Een korter proeverijmenu als kennismaking met de culinaire filosofie van het restaurant." },
+      { name: "Cauce", text: "Het langere proeverijmenu, een uitgebreidere reis door de keuken van de chef-kok." },
+    ],
+    menusNotes: [
+      "Beide menu's verkennen de eigen benadering van het restaurant van sauzen, zuren en het culinaire erfgoed van Granada.",
+      "Voor beide menu's zijn ook wijnarrangementen beschikbaar.",
+    ],
+    infoTitle: "Praktische informatie",
+    info: [
+      { label: "Locatie", value: "Restaurant Cauce, Albaicín, Granada, Andalusië." },
+      { label: "Talen", value: "Engels / Spaans." },
+      { label: "Duur", value: "Ongeveer 2 tot 3 uur (afhankelijk van het gekozen proeverijmenu en het tempo)." },
+      { label: "Soort ervaring", value: "Culinaire restaurantervaring." },
+      { label: "Groepsgrootte", value: "Afhankelijk van de beschikbaarheid van het restaurant." },
+      { label: "Menukeuze", value: "Proeverijmenu Zellige of Cauce." },
+      { label: "Wijnarrangement", value: "Optioneel bij te boeken." },
+      { label: "Openingstijden", value: "Lunch: 13.00–16.00 uur. Diner: 20.00–23.00 uur. Laatste inloop: 14.30 en 21.30 uur." },
+    ],
+    includedTitle: "Wat is inbegrepen",
+    included: [
+      "Restaurantreservering geregeld door Montaraz Outdoors & Culture.",
+      "Gekozen proeverijmenu (volgens het gekozen arrangement).",
+    ],
+    optionalTitle: "Optionele extra's",
+    optional: "Wijnarrangement, extra drankjes, transfers en andere diensten kunnen worden geregeld afhankelijk van het gekozen arrangement.",
+  },
+}[lang];
+const photos: { src: string; alt: string }[] = [];
+---
+
+<Layout title={content.title} description={content.subtitle} image={image || undefined} imageAlt={content.imageAlt}>
+  <main>
+    <section class="relative isolate flex min-h-[460px] items-end overflow-hidden bg-[#263e30] text-white md:min-h-[560px]">
+      {image && <img src={image} alt={content.imageAlt} class="absolute inset-0 -z-20 h-full w-full object-cover" />}
+      <div class="absolute inset-0 -z-10 bg-gradient-to-t from-[#17271d]/95 via-[#17271d]/65 to-[#17271d]/20"></div>
+      <div class="mx-auto w-full max-w-screen-xl px-5 pb-12 pt-20 md:pb-16">
+        <a href={translatePath("private-experiences-andalusia/taste-traditions")} class="inline-block text-sm font-bold text-white underline underline-offset-4 hover:text-[#ffc7a6]">← {content.back}</a>
+        <p class="mt-10 text-sm font-bold uppercase tracking-[0.18em] text-[#ffd0b5]">{content.location}</p>
+        <h1 class="mt-4 max-w-4xl text-4xl font-bold leading-tight md:text-6xl">{content.title}</h1>
+        <p class="mt-4 max-w-3xl text-xl leading-relaxed md:text-2xl">{content.subtitle}</p>
+      </div>
+    </section>
+
+    <div class="mx-auto max-w-screen-xl px-5 py-12 md:py-20">
+      <div class="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-16">
+        <div class="min-w-0">
+          <section aria-label={content.title}>
+            <div class="space-y-4 text-lg leading-relaxed text-neutral-700">
+              {content.intro.map((paragraph) => <p>{paragraph}</p>)}
+            </div>
+          </section>
+
+          {photos.length > 0 && (
+            <ExperiencePhotoCarousel
+              id="cauce-gallery"
+              title={content.galleryTitle}
+              galleryLabel={content.galleryLabel}
+              previousPhoto={content.previousPhoto}
+              nextPhoto={content.nextPhoto}
+              photos={photos}
+            />
+          )}
+
+          <section class="mt-14 rounded-3xl bg-[#eef3ed] p-6 md:p-10" aria-labelledby="cauce-private-title">
+            <h2 id="cauce-private-title" class="text-2xl font-bold text-[#263e30]">{content.privateTitle}</h2>
+            <div class="mt-3 space-y-3 leading-relaxed text-neutral-700">
+              {content.privateText.map((paragraph) => <p>{paragraph}</p>)}
+              <p><strong>{content.availabilityLabel}:</strong> {content.availability}</p>
+            </div>
+          </section>
+
+          <section class="mt-14 md:mt-20" aria-labelledby="cauce-itinerary-title">
+            <h2 id="cauce-itinerary-title" class="text-3xl font-bold text-[#263e30]">{content.itineraryTitle}</h2>
+            <ol class="mt-8 space-y-8">
+              {content.itinerary.map((step, index) => (
+                <li class="flex gap-5">
+                  <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#3c5546] font-bold text-white">{index + 1}</span>
+                  <div>
+                    <h3 class="pt-1 text-xl font-bold text-[#263e30]">{step.title}</h3>
+                    <div class="mt-3 space-y-3 leading-relaxed text-neutral-700">
+                      {step.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <section class="mt-14" aria-labelledby="cauce-menus-title">
+            <h2 id="cauce-menus-title" class="text-2xl font-bold text-[#263e30]">{content.menusTitle}</h2>
+            <p class="mt-4 leading-relaxed text-neutral-700">{content.menusIntro}</p>
+            <ul class="mt-5 list-disc space-y-3 pl-5 leading-relaxed text-neutral-700">
+              {content.menus.map((menu) => <li><strong>{menu.name}:</strong> {menu.text}</li>)}
+            </ul>
+            <div class="mt-4 space-y-4 leading-relaxed text-neutral-700">
+              {content.menusNotes.map((paragraph) => <p>{paragraph}</p>)}
+            </div>
+          </section>
+        </div>
+
+        <aside class="rounded-3xl border border-[#3c5546]/10 bg-[#f7f8f5] p-6 shadow-lg shadow-[#3c5546]/10 md:p-8 lg:sticky lg:top-6">
+          <h2 class="text-2xl font-bold text-[#263e30]">{content.infoTitle}</h2>
+          <dl class="mt-6 space-y-4">
+            {content.info.map((item) => (
+              <div class="border-b border-[#3c5546]/15 pb-4">
+                <dt class="text-sm font-bold text-[#3c5546]">{item.label}</dt>
+                <dd class="mt-1 text-neutral-700">{item.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <h2 class="mt-7 text-xl font-bold text-[#263e30]">{content.includedTitle}</h2>
+          <ul class="mt-4 space-y-3 text-neutral-700">
+            {content.included.map((item) => <li class="flex gap-3"><span class="font-bold text-[#ff5e00]" aria-hidden="true">✓</span><span>{item}</span></li>)}
+          </ul>
+          <h2 class="mt-7 text-xl font-bold text-[#263e30]">{content.optionalTitle}</h2>
+          <p class="mt-4 leading-relaxed text-neutral-700">{content.optional}</p>
+          <div class="mt-8"><BookButton /></div>
+        </aside>
+      </div>
+    </div>
+  </main>
+</Layout>

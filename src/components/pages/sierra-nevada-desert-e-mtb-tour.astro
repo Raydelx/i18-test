@@ -29,6 +29,9 @@ const content = {
       "A group of mountain bikers taking a break",
       "A group of cyclists with their mountain bikes",
       "Cyclists riding towards snow-covered mountains",
+      "Panoramic view over the valleys and badlands of the desert",
+      "Tall sandstone cliffs under a blue sky",
+      "A deep ravine winding through the badlands",
     ],
     itineraryTitle: "Day trip itinerary",
     itinerary: [
@@ -54,7 +57,7 @@ const content = {
     ],
     privateTitle: "Private tours for individuals and small groups",
     privateText: "All visits are exclusively private and personalised. Groups are never combined with other visitors.",
-    availability: "Availability: Spring, autumn and winter.",
+    optionalTitle: "Optional Extras",
     includedTitle: "What's included",
     included: [
       "Civil liability and accident insurance.",
@@ -69,10 +72,11 @@ const content = {
     infoTitle: "Tour information",
     info: [
       { label: "Location", value: "Gorafe Badlands, Granada Geopark." },
-      { label: "Languages", value: "English / Spanish / Dutch / French" },
       { label: "Duration", value: "Approximately 7 hours" },
-      { label: "Private transfer", value: "Available for groups of 2 to 7 people" },
       { label: "Group size", value: "Minimum 2 participants" },
+      { label: "Private transfer", value: "Available for groups of 2 to 7 people" },
+      { label: "Availability", value: "Spring, autumn and winter." },
+      { label: "Languages", value: "English / Spanish / Dutch / French" },
       { label: "Distance", value: "45 km" },
       { label: "Ascent", value: "650 m" },
       { label: "Descent", value: "550 m" },
@@ -100,6 +104,9 @@ const content = {
       "Een groep mountainbikers tijdens een pauze",
       "Een groep fietsers met hun mountainbikes",
       "Fietsers op weg naar besneeuwde bergen",
+      "Panoramisch uitzicht over de valleien en badlands van de woestijn",
+      "Hoge zandsteenkliffen onder een blauwe lucht",
+      "Een diep ravijn dat door de badlands kronkelt",
     ],
     itineraryTitle: "Programma van de dag",
     itinerary: [
@@ -125,7 +132,7 @@ const content = {
     ],
     privateTitle: "Privétours voor individuen en kleine groepen",
     privateText: "Alle tours zijn uitsluitend privé en persoonlijk. Groepen worden nooit gecombineerd met andere bezoekers.",
-    availability: "Beschikbaarheid: lente, herfst en winter.",
+    optionalTitle: "Optionele extra's",
     includedTitle: "Wat is inbegrepen",
     included: [
       "Aansprakelijkheids- en ongevallenverzekering.",
@@ -140,10 +147,11 @@ const content = {
     infoTitle: "Praktische informatie",
     info: [
       { label: "Locatie", value: "Badlands van Gorafe, Geopark van Granada." },
-      { label: "Talen", value: "Engels / Spaans / Nederlands / Frans" },
       { label: "Duur", value: "Ongeveer 7 uur" },
-      { label: "Privétransfer", value: "Beschikbaar voor groepen van 2 tot 7 personen" },
       { label: "Groepsgrootte", value: "Minimaal 2 deelnemers" },
+      { label: "Privétransfer", value: "Beschikbaar voor groepen van 2 tot 7 personen" },
+      { label: "Beschikbaarheid", value: "Lente, herfst en winter." },
+      { label: "Talen", value: "Engels / Spaans / Nederlands / Frans" },
       { label: "Afstand", value: "45 km" },
       { label: "Stijging", value: "650 m" },
       { label: "Daling", value: "550 m" },
@@ -151,7 +159,7 @@ const content = {
     ],
   },
 }[lang];
-const photos = [4, 1, 2, 3, 5, 6].map((number, index) => ({
+const photos = [4, 1, 2, 3, 5, 6, 8, 9, 10].map((number, index) => ({
   src: `/sierra-nevada-desert-experience/desert-${number}.webp`,
   alt: content.photoAlts[index],
 }));
@@ -188,6 +196,11 @@ const photos = [4, 1, 2, 3, 5, 6].map((number, index) => ({
             photos={photos}
           />
 
+          <section class="mt-14 rounded-3xl bg-[#eef3ed] p-6 md:p-10" aria-labelledby="desert-private-title">
+            <h2 id="desert-private-title" class="text-2xl font-bold text-[#263e30]">{content.privateTitle}</h2>
+            <p class="mt-3 leading-relaxed text-neutral-700">{content.privateText}</p>
+          </section>
+
           <section class="mt-14 md:mt-20" aria-labelledby="desert-itinerary-title">
             <h2 id="desert-itinerary-title" class="text-3xl font-bold text-[#263e30]">{content.itineraryTitle}</h2>
             <ol class="mt-8 space-y-8">
@@ -203,23 +216,14 @@ const photos = [4, 1, 2, 3, 5, 6].map((number, index) => ({
             </ol>
           </section>
 
-          <section class="mt-14 rounded-3xl bg-[#eef3ed] p-6 md:mt-20 md:p-10" aria-labelledby="desert-requirements-title">
+          <section class="mt-14" aria-labelledby="desert-requirements-title">
             <h2 id="desert-requirements-title" class="text-2xl font-bold text-[#263e30]">{content.requirementsTitle}</h2>
             <p class="mt-4 leading-relaxed text-neutral-700">{content.requirementsIntro}</p>
-            <ul class="mt-6 grid gap-5 sm:grid-cols-2">
+            <ul class="mt-5 list-disc space-y-3 pl-5 leading-relaxed text-neutral-700">
               {content.requirements.map((item) => (
-                <li>
-                  <h3 class="font-bold text-[#263e30]">{item.title}</h3>
-                  {item.text && <p class="mt-1 leading-relaxed text-neutral-700">{item.text}</p>}
-                </li>
+                <li>{item.text ? <><strong>{item.title}:</strong> {item.text}</> : <strong>{item.title}</strong>}</li>
               ))}
             </ul>
-          </section>
-
-          <section class="mt-14" aria-labelledby="desert-private-title">
-            <h2 id="desert-private-title" class="text-2xl font-bold text-[#263e30]">{content.privateTitle}</h2>
-            <p class="mt-4 leading-relaxed text-neutral-700">{content.privateText}</p>
-            <p class="mt-4 font-semibold text-[#3c5546]">{content.availability}</p>
           </section>
         </div>
 
@@ -237,6 +241,7 @@ const photos = [4, 1, 2, 3, 5, 6].map((number, index) => ({
           <ul class="mt-4 space-y-3 text-neutral-700">
             {content.included.map((item) => <li class="flex gap-3"><span class="font-bold text-[#ff5e00]" aria-hidden="true">✓</span><span>{item}</span></li>)}
           </ul>
+          <h2 class="mt-7 text-xl font-bold text-[#263e30]">{content.optionalTitle}</h2>
           <p class="mt-4 leading-relaxed text-neutral-700">{content.extras}</p>
           <div class="mt-8"><BookButton /></div>
         </aside>

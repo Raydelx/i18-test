@@ -1,3 +1,11 @@
+---
+interface Props {
+  includeOliveOil?: boolean;
+}
+
+const { includeOliveOil = false } = Astro.props;
+---
+
 <button
   type="button"
   data-granada-experiences-open
@@ -33,6 +41,32 @@
 
     <div class="overflow-y-auto px-5 py-6 sm:px-8 sm:py-8">
       <div class="grid gap-5">
+        {includeOliveOil && (
+          <article class="border border-[#3c5546]/20 border-l-4 border-l-[#ff5e00] p-5">
+            <h3 class="text-xl font-bold text-[#3c5546]">
+              Oleotourism – A Visit to a Family Olive Mill
+            </h3>
+            <p class="mt-3 leading-relaxed">
+              Discover the world of Andalusian olive oil with a visit to a family-run
+              olive mill in Dílar, at the foothills of Sierra Nevada. Walk among the
+              olive trees, learn about the traditions of olive cultivation and
+              discover how extra virgin olive oil is produced. Enjoy an introduction
+              to olive oil tasting, exploring its aromas and flavours, followed by
+              a traditional Andalusian breakfast with artisan bread and a selection
+              of olive oils.
+            </p>
+            <dl class="mt-4 grid gap-2 border-t border-[#3c5546]/15 pt-4 text-sm sm:grid-cols-2">
+              <div><dt class="font-bold text-[#3c5546]">Duration</dt><dd>Approximately 3 hours</dd></div>
+              <div><dt class="font-bold text-[#3c5546]">Reservation</dt><dd>Advance booking required. Private visits are available for individuals and small groups, with a minimum of 2 participants. Private transfer is included.</dd></div>
+              <div><dt class="font-bold text-[#3c5546]">Price</dt><dd>Please contact us for a personalised quotation.</dd></div>
+            </dl>
+            <p class="mt-4 text-sm leading-relaxed">
+              <strong>Optional:</strong> You can also add a tapas tasting at the olive
+              mill, featuring local cheeses, cured meats, seasonal salad, olives,
+              chocolates and drinks.
+            </p>
+          </article>
+        )}
         <article
           class="border border-[#3c5546]/20 border-l-4 border-l-[#ff5e00] p-5">
           <h3 class="text-xl font-bold text-[#3c5546]">

@@ -80,12 +80,12 @@ const content = {
     infoTitle: "Tour information",
     info: [
       { label: "Destination", value: "Granada Geopark – Gorafe Desert." },
-      { label: "Activity", value: "Hot air balloon sightseeing flight." },
       { label: "Total duration", value: "Approximately 4 hours." },
+      { label: "Activity", value: "Hot air balloon sightseeing flight." },
+      { label: "Season", value: "Available throughout the year, subject to weather conditions." },
       { label: "Flight duration", value: "Approximately 1 hour." },
       { label: "Schedule", value: "At sunrise. Departure times vary depending on the time of year, ranging from approximately 6:30 am in summer to around 7:45–8:00 am during other seasons." },
       { label: "Transfer", value: "The journey from Granada takes approximately 45 minutes." },
-      { label: "Season", value: "Available throughout the year, subject to weather conditions." },
       { label: "Bookings", value: "We recommend booking at least two weeks in advance. For larger groups, a minimum of one month's notice is recommended." },
     ],
   },
@@ -161,12 +161,12 @@ const content = {
     infoTitle: "Praktische informatie",
     info: [
       { label: "Bestemming", value: "Geopark van Granada – Gorafewoestijn." },
-      { label: "Activiteit", value: "Panoramische ballonvaart." },
       { label: "Totale duur", value: "Ongeveer 4 uur." },
+      { label: "Activiteit", value: "Panoramische ballonvaart." },
+      { label: "Seizoen", value: "Het hele jaar beschikbaar, afhankelijk van de weersomstandigheden." },
       { label: "Vluchtduur", value: "Ongeveer 1 uur." },
       { label: "Tijdstip", value: "Bij zonsopgang. De vertrektijd varieert per seizoen, van ongeveer 6.30 uur in de zomer tot rond 7.45–8.00 uur in de andere seizoenen." },
       { label: "Transfer", value: "De reis vanuit Granada duurt ongeveer 45 minuten." },
-      { label: "Seizoen", value: "Het hele jaar beschikbaar, afhankelijk van de weersomstandigheden." },
       { label: "Reserveren", value: "Wij raden aan minstens twee weken vooraf te boeken. Voor grotere groepen wordt minstens één maand vooraf aanbevolen." },
     ],
   },
@@ -225,6 +225,17 @@ const photos = [5, 4, 3, 2, 1].map((number, index) => ({
             </ol>
           </section>
 
+          <section class="mt-14" aria-labelledby="balloon-conditions-title">
+            <h2 id="balloon-conditions-title" class="text-2xl font-bold text-[#263e30]">{content.conditionsTitle}</h2>
+            <ul class="mt-5 list-disc space-y-3 pl-5 leading-relaxed text-neutral-700">
+              {content.conditions.map((item) => <li>{item}</li>)}
+            </ul>
+            <h3 class="mt-7 text-xl font-bold text-[#263e30]">{content.recommendationsTitle}</h3>
+            <ul class="mt-3 list-disc space-y-3 pl-5 leading-relaxed text-neutral-700">
+              {content.recommendations.map((item) => <li>{item}</li>)}
+            </ul>
+          </section>
+
           <section class="mt-14 md:mt-20" aria-labelledby="balloon-options-title">
             <h2 id="balloon-options-title" class="text-3xl font-bold text-[#263e30]">{content.optionsTitle}</h2>
             <div class="mt-8 grid gap-5 sm:grid-cols-2">
@@ -244,17 +255,6 @@ const photos = [5, 4, 3, 2, 1].map((number, index) => ({
             <div class="mt-4 space-y-4 leading-relaxed text-neutral-700">
               {content.season.map((paragraph) => <p>{paragraph}</p>)}
             </div>
-          </section>
-
-          <section class="mt-14 rounded-3xl bg-[#eef3ed] p-6 md:p-10" aria-labelledby="balloon-conditions-title">
-            <h2 id="balloon-conditions-title" class="text-2xl font-bold text-[#263e30]">{content.conditionsTitle}</h2>
-            <div class="mt-4 space-y-4 leading-relaxed text-neutral-700">
-              {content.conditions.map((paragraph) => <p>{paragraph}</p>)}
-            </div>
-            <h3 class="mt-7 text-xl font-bold text-[#263e30]">{content.recommendationsTitle}</h3>
-            <ul class="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-neutral-700">
-              {content.recommendations.map((item) => <li>{item}</li>)}
-            </ul>
           </section>
         </div>
 
